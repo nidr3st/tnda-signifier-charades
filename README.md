@@ -11,18 +11,30 @@
 
 **給 AI 工具與接手組員：先讀 AGENTS.md，再讀 [技術與流程總覽](00_docs/OVERVIEW-tech-and-flow.md)（用了哪些技術、為什麼、現行流程、檔案地圖、待辦；附一頁圖）。** 版本號太多時看 [VERSIONS.md](VERSIONS.md)（每個 v 幾是做什麼、哪個是現行）。
 
+## 現行版一覽（只看這張；完整版本史見 VERSIONS.md）
+| 項目 | 現行版 | 位置 |
+|---|---|---|
+| 規格 | spec-v6＋v6.1 | `00_docs/proposal/spec-v6/` |
+| 交接單 | handoff-v3＋addendum | `00_docs/proposal/handoff-v3.md` |
+| 劇本 | script-v1（一天四段） | `00_docs/proposal/script-v1/` |
+| 流程圖 | v9.1 | `00_docs/flowcharts/v9-1/index.html` |
+| 網頁原型 | v9（含連線測試頁） | `01_proto-web/` |
+| 美術 | 紙片拼貼；造型庫 avatar-kit | `03_collage-render/avatar-kit/STYLE.md` |
+| 連線與額度 | PeerJS＋TURN 備援 | `00_docs/research/network-quota.md` |
+| 舊東西 | 已刪或只留摘要，可從 git 歷史（commit 2e6d7cc）還原 | `05_prototypes-archive/README.md` |
+
 ## 2. 資料夾
 | 資料夾 | 內容 |
 |---|---|
 | 00_docs/OVERVIEW-tech-and-flow.md | **技術與流程總覽**（接手第一份讀；一頁圖在 overview-images/） |
-| 00_docs/proposal/ | 現行：spec-v6、handoff-v3、concept-v1、meaning-v1（示意圖）、archive-candidates.md；舊版全在 archive/ |
+| 00_docs/proposal/ | 現行：spec-v6、handoff-v3、concept-v1、meaning-v1（示意圖）、archive-candidates.md（整理結果）；舊版只留 archive/ 內少數文字紀錄，其餘在 git 歷史 |
 | 00_docs/research/ | 技術查證（網路、鏡頭、費用）、真機測項 |
 | 00_docs/flowcharts/ | v9-1 流程圖（現行）；method/ 畫法（v3–v8 舊版已刪，見 git 歷史） |
 | 00_docs/data-sources/、art-direction/ | 資料來源；美術方向與參考圖 |
 | 01_proto-web/ | 網頁原型 v9（依 spec-v6；埠 8790） |
 | 03_collage-render/ | 拼貼渲染程式與造型庫 avatar-kit/ |
 | 04_tools/ | 輔助腳本（待放） |
-| 05_prototypes-archive/ | 舊版原型 v1–v8、concept-ab、事件卡題庫（舊玩法，僅供參考） |
+| 05_prototypes-archive/ | 只剩一頁摘要 README（舊原型已刪，可從 git 歷史還原） |
 
 ## 3. 執行方式
 在 repo 根目錄 `python3 01_proto-web/tools/server.py 8790`，細節見 AGENTS.md 第 5 節。
