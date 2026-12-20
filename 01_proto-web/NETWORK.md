@@ -42,5 +42,5 @@
 - 頁頂橘／紅條：這支裝置走中繼估計用掉額度 70%／90%（只是提早警示，準的在 TURN 後台）。數字與額度在 `nettest.html` 調。
 - 強制中繼 `?relay=1` 只在 `nettest.html`／`stresstest.html` 有效，遊戲頁忽略。
 - `nettest.html` 會逐組檢查 TURN（可用／過期或額度用完），可用「再加一組」放多個備援。
-- 壓力測試：`stresstest.html`（手動，見 `00_docs/research/stress-test-plan.md`）、`04_tools/stress_p2p.js`（自動，本機）。
-- 組員一頁手冊：`00_docs/research/test-guide-for-teammates.md`。
+- 壓力測試：`stresstest.html`（手動，見 `00_docs/research/testing.md`）、`04_tools/stress_p2p.js`（自動，本機）。
+- 組員一頁手冊：`00_docs/research/testing.md`。

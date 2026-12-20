@@ -18,7 +18,7 @@
 | 交接單 | handoff-v3＋addendum | `00_docs/proposal/handoff-v3.md` |
 | 劇本 | script-v1（一天四段） | `00_docs/proposal/script-v1/` |
 | 流程圖 | v9.1 | `00_docs/flowcharts/v9-1/index.html` |
-| 網頁原型 | v9（含連線測試頁） | `01_proto-web/` |
+| 網頁原型 | v11（含連線測試頁） | `01_proto-web/` |
 | 美術 | 紙片拼貼；造型庫 avatar-kit | `03_collage-render/avatar-kit/STYLE.md` |
 | 連線與額度 | PeerJS＋TURN 備援 | `00_docs/research/network-quota.md` |
 | 舊東西 | 已刪或只留摘要，可從 git 歷史（commit 2e6d7cc）還原 | `05_prototypes-archive/README.md` |
