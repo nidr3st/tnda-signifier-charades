@@ -9,7 +9,7 @@
 | 規格 | **spec-v6＋v6.1** | v6＝1v1 訪客完成對方城市的一天，缺一不可的牌，不評比；**v6.1＝翻牌後改「兩人同框演 10 秒」，會合＋帶著物件進下一段**（有出入以 v6.1 為準） | repo `00_docs/proposal/spec-v6/spec.md`、`spec-v6.1.md` |
 | 交接單 | **handoff-v3＋addendum** | 把 spec-v6 變成「先做什麼、怎麼驗收、失敗怎麼辦」；addendum 補 v6.1 的差異 | repo `00_docs/proposal/handoff-v3.md`、`handoff-v3-addendum.md` |
 | 提案文件 | Google 文件「提案整合」分頁 10 第 22 節 | 同 spec-v6 的文件版，加「演變脈絡」 | Google 文件；repo `00_docs/proposal/charades-spec-full-history.md`（第 22 節現行，其餘標舊版） |
-| 流程圖 | **v9.1** | 依 spec-v6.1（翻牌後兩人同框演 10 秒）的劇本式流程圖，21 頁加簡易 3 張，含失敗路徑；玩法串正在設計「人偶靠近操作」，之後還會更新 | repo `00_docs/flowcharts/v9-1/`；工作區 `flowcharts-v9-1/`。v3–v8 已移到 `00_docs/flowcharts/archive/` |
+| 流程圖 | **v9.1** | 依 spec-v6.1（翻牌後兩人同框演 10 秒）的劇本式流程圖，21 頁加簡易 3 張，含失敗路徑；玩法串正在設計「人偶靠近操作」，之後還會更新 | repo `00_docs/flowcharts/v9-1/`；工作區 `flowcharts-v9-1/`。v3–v8 已刪除（12/21 整理，只留 git 歷史 commit 2e6d7cc） |
 | 原型 | **v9**（repo）／**v10**（工作區） | v9＝依 spec-v6 的雙城一天；v10＝v9 加真正的 PeerJS 兩地連線與 `nettest.html` | v9：repo `01_proto-web/`；v10：工作區 `gesture-proto/v10/`，**尚未在 repo** |
 | 造型庫 | **avatar-kit v1**（repo）；**avatar-kit-v8**（工作區，新） | v1＝程式畫的初稿；v8＝「紙雕光影」重做版（@2x） | v1：repo `03_collage-render/avatar-kit/`；v8：工作區 `art-v8/avatar-kit-v8/`，**尚未在 repo** |
 | 美術方向 | **art-style-v7 選紙片拼貼 ＋ art-v8 紙雕光影** | v7 決定風格；v8 把質感做精 | repo `00_docs/art-direction/style-eval-v7/`；v8 在工作區 `art-v8/`，**尚未在 repo** |
@@ -78,14 +78,14 @@
 | 版本 | 一句話 | 狀態 | 位置 |
 |---|---|---|---|
 | avatar-kit v1（collage-style） | spec-v5 時的造型庫：部件、場景、事件圖示、貼紙；程式畫的替身 | 可用但偏醜；事件圖示、貼紙屬舊玩法 | repo `03_collage-render/avatar-kit/` |
-| art-v6 | 頭像地標替身 v1–v3、抵達的一刻拼貼化 v1–v2、片段卡外觀 | 舊（被 v8 取代） | repo `00_docs/art-direction/avatar-update-v6/`；工作區 `art-v6/` |
+| art-v6 | 頭像地標替身 v1–v3、抵達的一刻拼貼化 v1–v2、片段卡外觀 | 舊（被 v8 取代） | repo 已刪除（git 歷史 2e6d7cc）；工作區 `art-v6/` |
 | art-style-v7 | 比較六種風格，選「紙片拼貼」 | 風格結論現行 | repo `00_docs/art-direction/style-eval-v7/` |
 | **art-v8 紙雕光影** | 兩層陰影、單一光源、5 層同色系紙的鏡頭拼貼化；人偶與場景程式自畫 | **現行，未進 repo，組員未看過** | 工作區 `art-v8/` |
 
 ### 6. 題庫與牌
 | 版本 | 一句話 | 狀態 | 位置 |
 |---|---|---|---|
-| gesture-bank v1 | 比手畫腳 8 題（兩城演法） | 舊 | repo `02_gesture-bank/` |
+| gesture-bank v1 | 比手畫腳 8 題（兩城演法） | 舊 | 已刪除（12/21 整理，git 歷史 2e6d7cc） |
 | visitor-bank-v1 | spec-v5 事件卡，含固定應對 | 舊 | repo `05_prototypes-archive/visitor-bank-v1-event-cards/` |
 | **card-bank-skeleton** | v6 的牌：骨架欄位，內容待組員寫 | **現行（只有骨架）** | repo `00_docs/proposal/spec-v6/` |
 

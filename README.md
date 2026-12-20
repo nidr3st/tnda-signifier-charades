@@ -17,10 +17,9 @@
 | 00_docs/OVERVIEW-tech-and-flow.md | **技術與流程總覽**（接手第一份讀；一頁圖在 overview-images/） |
 | 00_docs/proposal/ | 現行：spec-v6、handoff-v3、concept-v1、meaning-v1（示意圖）、archive-candidates.md；舊版全在 archive/ |
 | 00_docs/research/ | 技術查證（網路、鏡頭、費用）、真機測項 |
-| 00_docs/flowcharts/ | v9-1 流程圖（現行）；archive/ 放 v3–v8 舊版；method/ 畫法 |
+| 00_docs/flowcharts/ | v9-1 流程圖（現行）；method/ 畫法（v3–v8 舊版已刪，見 git 歷史） |
 | 00_docs/data-sources/、art-direction/ | 資料來源；美術方向與參考圖 |
 | 01_proto-web/ | 網頁原型 v9（依 spec-v6；埠 8790） |
-| 02_gesture-bank/ | 舊比手畫腳題庫（舊玩法） |
 | 03_collage-render/ | 拼貼渲染程式與造型庫 avatar-kit/ |
 | 04_tools/ | 輔助腳本（待放） |
 | 05_prototypes-archive/ | 舊版原型 v1–v8、concept-ab、事件卡題庫（舊玩法，僅供參考） |

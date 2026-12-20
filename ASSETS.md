@@ -6,7 +6,6 @@
 | 檔案／資料夾 | 類型 | 來源網址或作者 | 授權 | 可公開？ | 進成品？ | 備註 |
 |---|---|---|---|---|---|---|
 | 03_collage-render/avatar-kit/parts、icons、stickers、scenes、previews（參考圖總圖除外） | 圖 | 美術以程式與手繪邏輯自製（本專案） | 本專案自有 | 是 | 是 | 頭是地標替身，非照片；逐檔來源待美術補 |
-| 00_docs/art-direction/images/ v1–v4 | 圖 | 本專案自製 | 本專案自有 | 是 | 否（探索稿） | |
 | 00_docs/proposal/meaning-v1/、archive/*（示意圖、截圖、影片） | 圖／影片 | 本專案自製 | 本專案自有 | 是 | 否 | 示意用 |
 | 01_proto-web/demo、05_prototypes-archive/*/demo（mp4） | 影片 | 本專案錄製 | 本專案自有 | 是 | 否 | |
 | 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | 同檔另在 05_prototypes-archive/v3/mp/ |
@@ -35,7 +34,6 @@
 ## 4. 美術串新增（風格評估與造型庫 v6 更新）
 | 檔案／資料夾 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
 |---|---|---|---|---|---|---|
-| 00_docs/art-direction/avatar-update-v6/heads/ | 圖 | 美術以程式自繪 | 本專案自有 | 是 | 待定 | 頭是地標替身 |
 | 00_docs/art-direction/style-eval-v7/src/ | 程式 | 美術自寫 | 本專案自有 | 是 | 否 | 腳本會讀測試照，測試照不在 repo，無法直接重跑 |
 未放入（含授權未確認的測試照）：style-eval-v7/images 全部、avatar-update-v6 的「抵達的一刻」與「片段卡」示意圖。
 
