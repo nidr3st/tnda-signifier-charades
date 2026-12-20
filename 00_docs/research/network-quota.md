@@ -8,14 +8,14 @@
 | 程式庫 | PeerJS 1.5.5（MIT，已放 `vendor/peerjs/`） | 兩端連線 | 免費，不需帳號 |
 | 總機（牽線） | PeerJS 免費公用總機 0.peerjs.com | 只幫兩端交換位址，不經手遊戲資料 | 免費、不需帳號、**無 SLA**【查到】https://peerjs.com/peerserver.html |
 | STUN（找出對外位址） | Google、Cloudflare、Twilio 的公用 STUN（寫在 `core/net.js`） | 直連打洞 | 免費，無帳號。Cloudflare STUN 官方寫免費無上限【查到】https://developers.cloudflare.com/realtime/turn/faq/ |
-| TURN（中繼站，直連失敗才用） | **建議 Metered 免費方案**（尚未註冊，待使用者決定） | 嚴格網路（4G／5G、學校、公司）轉送資料 | 見第 2 節 |
+| TURN（中繼站，直連失敗才用） | **建議 Metered 免費方案**（尚未註冊，待決定） | 嚴格網路（4G／5G、學校、公司）轉送資料 | 見第 2 節 |
 | 最後保底 | 大螢幕改播預錄 | 全部連線失敗時 | 無 |
 遊戲資料只有小訊息（牌 id、狀態 JSON、28 個數字的骨架）；唯一的影像是已拼貼化的小圖（抵達的一刻）。**沒有付費 API、沒有金鑰在 repo。**
 
 ## 2. 各家 TURN 額度與上限（官網，2026-12-20）
 | 服務 | 免費額度 | 信用卡 | 超額 | 手機網路用的埠 | 備註 |
 |---|---|---|---|---|---|
-| Metered 免費方案 https://metered.ca/pricing | **500 MB／月**（進出合計）；頁面標題寫「500 MB trial」；**使用者 12/20 的方案頁寫明「limited to 500 MB a month、Stops at the monthly limit, never charged、No uptime SLA」＝每月、到上限即停、不扣款** | 頁面寫不需要 | 頁面寫免費方案「硬上限、無超額費用」 | https://metered.ca/tools/openrelay/ 寫 80／443、turns＋TCP／UDP | Open Relay 頁另寫 20 GB／月，**兩頁不一致，以註冊後後台為準**；超額後是否直接停用文件沒寫 |
+| Metered 免費方案 https://metered.ca/pricing | **500 MB／月**（進出合計）；頁面標題寫「500 MB trial」；**12/20 的方案頁寫明「limited to 500 MB a month、Stops at the monthly limit, never charged、No uptime SLA」＝每月、到上限即停、不扣款** | 頁面寫不需要 | 頁面寫免費方案「硬上限、無超額費用」 | https://metered.ca/tools/openrelay/ 寫 80／443、turns＋TCP／UDP | Open Relay 頁另寫 20 GB／月，**兩頁不一致，以註冊後後台為準**；超額後是否直接停用文件沒寫 |
 | Cloudflare Realtime TURN https://developers.cloudflare.com/realtime/turn/faq/ 、https://developers.cloudflare.com/realtime/turn/ | FAQ 寫「前 1000 GB 免費」；另一頁寫「與 Realtime SFU 併用才免費，否則每 GB 美金 0.05」，**兩處說法不同** | 文件沒寫 | 每 GB 美金 0.05，**文件沒寫帳單上限**（不是硬上限） | 3478（UDP／TCP）、5349 與 443（TLS）、80（TCP）；帳密由金鑰產生，效期最長 48 小時 | 需要先用金鑰呼叫 API 產帳密 |
 | ExpressTURN https://www.expressturn.com/ | 每月 1000 GB | 官網沒寫 | 官網沒寫 | 免費確定有 3478；80／443／TLS 疑似付費 | 學校公司網路可能用不上 |
 結論：**主力 Metered（硬上限、不需信用卡）**。Cloudflare 沒有硬上限，只在有人願意設帳單警報時當備援；ExpressTURN 的 443 不確定，先不用。
@@ -44,14 +44,14 @@
 4. 展演前一天重新確認額度（見第 7 節），若用 Cloudflare 帳密（最長 48 小時）要在當天前重產。
 
 ## 6. 帳號與密碼放哪裡、誰負責
-- **帳密只存在使用者瀏覽器的 localStorage（`tnda_turn`），絕不進 repo、不貼公開處。** repo 是公開的（GitHub Pages）。
+- **帳密只存在各人瀏覽器的 localStorage（`tnda_turn`），絕不進 repo、不貼公開處。** repo 是公開的（GitHub Pages）。
 - 分享給組員：用 `nettest.html` 的「產生含 TURN 設定的連結」私訊對方。連結含帳密，只傳自己人。
 - 帳號持有人：**待確認**（建議由禹涵註冊並設 2 個提醒；組員各自再註冊一個備援）。
 - 換帳號或換家：重新貼新的 JSON 陣列到 `nettest.html`「進階」→儲存（每支手機都要貼一次，或用分享連結）。程式不用改。
 - 帳密外洩：到服務商後台刪掉該 API key 重產即可（Metered 硬上限，最壞是額度被用光）。
 
 ## 7. 待辦與日期（**1/13 壓力測試、1/14 評圖**）
-- [ ] **決定誰註冊 Metered 並貼帳密測試**（尚未註冊）。（已註冊；Dashboard 確認每月 500 MB、週期 12/20–1/20、超量即停不收費）仍待確認：`turns:443` 免費方案可用否、後台重置日。
+- [ ] **決定誰註冊 Metered 並貼帳密測試**（尚未註冊）。（已註冊；Dashboard 確認每月 500 MB、週期 12/20–1/20、超量即停不收費）turns:443 免費方案可用已實測（12/20 iPhone 5G）；兩端強制中繼實測約 3–4 分鐘用掉約 2 MB，Dashboard 有計量（同城，非跨國）。
 - [ ] 備援：另一位組員用自己的 email 再註冊一個 Metered（各用各的，不要一人開多個），兩組都貼進 `nettest.html`「進階」→「再加一組」。
 - [ ] **1/6**：登入後台看剩餘額度，用 `nettest.html` 看「TURN 備援狀態」兩組都「可用」，把後台已用 MB 填進頁面。
 - [ ] **1/12（壓力測試前一天）**：再看一次額度；若剩不到 60% 就換新帳號。月份交界（1/1 起算新月？以後台為準）。

@@ -1,10 +1,10 @@
 # Metered：取得 TURN 憑證並只放進瀏覽器（手機逐步）
-> 12/20，使用者已註冊並建立 App，方案頁顯示「Free Trial · Global 500 MB／Free」（其餘 Growth $99/月起）。
+> 12/20，禹涵已註冊並建立 App，方案頁顯示「Free Trial · Global 500 MB／Free」（其餘 Growth $99/月起）。
 > **憑證等於密碼：不貼聊天、不進 repo、不進討論串、不截圖外傳。**
 > 圖：![步驟](images/5_Metered取得憑證.png)
 
 ## 一、額度已確認：每月 500 MB，這個週期 12/20–1/20，中間不會重置
-使用者 12/20 的 TURN Server Dashboard 截圖：Plan「TURN TRIAL · 500 MB」、0 MB／500 MB used、**RENEWS Jan 20, 2027（31 天後）**、PRICE $0/mo、Overage rate $0.00/GB、Auto-reload Off、Top-up balance $30.00。Attention 寫：Free plan 超過每月額度，服務**停到下個週期**（不收費）。方案頁另寫「No uptime SLA」。
+禹涵 12/20 的 TURN Server Dashboard 截圖：Plan「TURN TRIAL · 500 MB」、0 MB／500 MB used、**RENEWS Jan 20, 2027（31 天後）**、PRICE $0/mo、Overage rate $0.00/GB、Auto-reload Off、Top-up balance $30.00。Attention 寫：Free plan 超過每月額度，服務**停到下個週期**（不收費）。方案頁另寫「No uptime SLA」。
 - **關鍵：1/6、1/12、1/13、1/14 全在同一個週期（到 1/20 才重置）**，12 月到現在的所有測試也算進去，共用這 500 MB。
 - Overview 另顯示的「QUOTA REMAINING 50 GB」**不採信**（與 Dashboard 的 500 MB 不符）；預算一律用 500 MB。
 - Top-up balance $30 與 Add funds：**不要按**，Auto-reload 保持 Off。Overage rate $0.00/GB 表示超量不會被收費，但我不確定 $30 餘額什麼情況會動用；保險起見不要綁卡、不要加值。
@@ -23,7 +23,7 @@
 1. **備援帳號要提早，且最好在 1/10 前後註冊**（它的週期從註冊日起算，這樣 1/13–1/14 會是它全新的 500 MB，不受前面測試影響）。誰註冊：另一位組員用自己的信箱。
 2. 每台走中繼的裝置在 `nettest.html` 把「額度」改成較小數字（例如 4 台中繼 → 各 100 MB），頁頂橘／紅警示才會在合計逼近 500 MB 前出現。
 3. 平常測試不勾「強制只走中繼」；每次測試前後看 Dashboard 的 used。
-4. 用到 **350 MB（70%）**：立刻改靠備援帳號與備援通道，通知使用者；到 450 MB（90%）停止所有非必要測試。
+4. 用到 **350 MB（70%）**：立刻改靠備援帳號與備援通道，通知禹涵；到 450 MB（90%）停止所有非必要測試。
 5. 到上限只是「中繼停用」不是收費；之後自動走第 3 道門（備援通道），再不行才預錄。
 
 ### 備援帳號的時程
@@ -38,7 +38,7 @@
 ## 三、取得憑證（只放進瀏覽器）
 1. **選方案**（已完成）：方案頁第一列「Free Trial · Global 500 MB」按 Select。若要求輸入信用卡就停手回報。
 1b. **出現「What are you building?」問卷頁（Realtime Messaging · Get started）**：這是即時訊息功能的開通頁，我們用不到（連線資料走 PeerJS，不走它）。**不要按「Enable Realtime Messaging」，直接離開這頁**回後台首頁；若一定要選才能離開，選「Multiplayer game」。不需信用卡。免費方案本來就含少量 Realtime Messaging 額度，不開不影響。
-2. **到 TURN Server 卡片建立憑證**（使用者 12/20 截圖確認位置）：離開問卷回後台 Overview，往下找「TURN Server」卡片（狀態 READY），按橘色 **Create your first credential**，或進 TURN Server Dashboard 按右上 **＋ New credential**。建立後頁面會顯示 `const iceServers = [ … ]` 一類的程式碼片段，**整段就是要複製的東西**；建立畫面的欄位我沒看過，卡住請截圖（遮住 Key）給我。
+2. **到 TURN Server 卡片建立憑證**（12/20 截圖確認位置）：離開問卷回後台 Overview，往下找「TURN Server」卡片（狀態 READY），按橘色 **Create your first credential**，或進 TURN Server Dashboard 按右上 **＋ New credential**。建立後頁面會顯示 `const iceServers = [ … ]` 一類的程式碼片段，**整段就是要複製的東西**；建立畫面的欄位我沒看過，卡住請截圖（遮住 Key）給我。
 3. **取得憑證**：官方文件記載憑證端點為 `https://App名稱.metered.live/api/v1/turn/credentials?apiKey=你的Key`，回傳 `iceServers` 陣列（來源：Metered Open Relay 頁，12/20 查）。在手機瀏覽器開這個網址，畫面會是一長串 `[{...}]`，全選拷貝。**不要截圖、不要貼聊天。** 若後台直接顯示「新增憑證（username／password）」也可使用，格式見下。
 4. **貼進測試頁**：開 `nettest.html`（同一支裝置）→ 貼進「TURN 設定」大框 → 「儲存 TURN 設定並重新載入」。`nettest.html` 能吃整段陣列、`{iceServers:[…]}`、單一物件，**也能直接吃 Metered 給的 `const iceServers = [ … ];` 或 `var myPeerConnection = new RTCPeerConnection({ iceServers: [ … ], });` 整段（含沒加引號的欄位名、註解）**，整段貼進去就可以，stun 那組會自動略過。若是 username／password：`[{"urls":["turn:主機:80","turn:主機:443?transport=tcp","turns:主機:443?transport=tcp"],"username":"…","credential":"…"}]`（主機名稱以後台為準）。
 5. **驗證**：TURN 清單該組要顯示「可用」。每個要走中繼的裝置（大螢幕電腦、阿姆斯特丹手機）都要各做一次。
@@ -51,3 +51,15 @@
 - 網站有快取（約 10 分鐘），手機可能還在用舊版頁面。**判斷方法**：新版的錯誤訊息開頭是「格式不對（解析器 v3）」。看到沒有「解析器 v3」就是舊頁面。
 - **強制換新**：網址最後加 `?v=3` 再開一次（例如 `…/nettest.html?v=3`）；iPhone Safari 也可長按重新整理鈕選「重新載入但不使用內容阻擋器／重新載入」，或關掉分頁重開。
 - 新版已處理手機貼上常見的怪字元：智慧引號（“ ”）、不換行空白、`&quot;` 這類 HTML 實體、零寬字元，以及 Metered 兩種範例（`const iceServers = [...]`、`new RTCPeerConnection({ iceServers: [...] })`）。
+
+## 六、實測紀錄
+- **12/20 18:24（台北時間）首次真手機＋真憑證**：iPhone（5G 行動網路）開 `nettest.html`，「TURN 備援狀態」四組全部「可用」：turn:…:80（219 ms）、turn:…:80 TCP（294 ms）、turn:…:443（217 ms）、turns:…:443（391 ms）。表示 **turn:80、turn:443、turns:443 在行動網路都能取得中繼位址**，免費方案可用 443 與 TLS，之前的疑問（`turns:443` 免費方案是否可用）已解。
+- 上面這項只證明「取得中繼位址」，用量極小。下一項才是真的兩端經中繼。
+
+### 12/20 18:32–18:35 兩端強制中繼實測（截圖）
+- 設定：iPhone（5G）在 nettest.html 開房 YGNW，Windows 電腦加入，**兩端都勾「強制只走中繼」**，總機連上 690／735 ms，兩端連上 1110／1313 ms。
+- 路徑：中繼（TURN／udp，本端 relay／對端 relay）。延遲（來回）平均約 160 ms、最小 134–141、95% 約 214–218、最大 217–313，掉 0/30；12 KB 影格 20/20 成功、平均 453 ms；60 秒穩定度異常 0 次。
+- **額度計量**：Dashboard 6:35 顯示 **2 MB／500 MB used**（測試前 0），Renews Jan 20, 2027、$0/mo、Top-up $30 沒動、Auto-reload Off。**確認：中繼真的有計量、額度確定是每月 500 MB。**
+- 校正預算：這次約 3–4 分鐘的 nettest 測試（30 次 ping、20 張 12 KB 影格來回、60 秒穩定度）用了約 2 MB，約 **0.5–0.7 MB／分鐘**；Dashboard 以整數 MB 顯示，實際可能 1.5–2.5 MB。nettest 的影格測試比遊戲重，遊戲本身預估更低（本機直連量測約 0.09 MB/分鐘，中繼計費常 2–4 倍，約 0.2–0.4 MB/分鐘，**尚未實測遊戲經中繼的用量**）。
+- 限制：兩端都在台灣同城同一種網路下測，**不是跨國**；沒有阿姆斯特丹端；也沒有備援帳號。
+- 預算結論：原預估上限約 380 MB 仍是保守上界（一局全中繼用 12 MB 假設偏高：15 分鐘一局以 0.2–0.4 MB/分鐘計約 3–6 MB）。若用 nettest 式重負載 0.6 MB/分鐘計，1/13 壓測 200 MB 約等於 330 分鐘中繼，足夠。**但仍以 500 MB／350 MB 警示線管理。**

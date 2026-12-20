@@ -40,7 +40,7 @@ function pick(role, id, src) {
   if (!G.vhand.includes(id)) return false; c.vcard = id; c.vsrc2 = src; c.lastEv = c.t; return true;
 }
 function unpick(role) { const c = G.c; if (G.phase !== 'cell' || !c || c.reveal >= 0 || c.done) return; if (role === 'local') { c.lcard = null; c.lsrc = null; } else { c.vcard = null; c.vsrc2 = null; } c.lastEv = c.t; }
-// ---- 移動與靠近（v11，使用者選定）：手機手指拖曳為主、點場景當備案；靠近後長按伸手、拖物件遞、同位置放開接 ----
+// ---- 移動與靠近（v11，已選定）：手機手指拖曳為主、點場景當備案；靠近後長按伸手、拖物件遞、同位置放開接 ----
 const clampX = x => Math.max(100, Math.min(1500, x));
 function moveInput(who) { // 回傳 {src, dx}：dx＝-1..1（往左／往右）
   const c = G.c, isV = who === 'v', mv = isV ? G.mvV : G.mvL, gt = isV ? c.gV : c.gL, x = isV ? c.x : c.lx, other = isV ? c.lx : c.x;
@@ -107,7 +107,7 @@ function txt(s, x, y, size, col = INK, al = 'center') { ctx.save(); ctx.font = `
 function drawVisitorAt(x, y, sc, pose, prop, alpha = 1) { return Doll.draw(ctx, { cx: x, cy: Scene.feetCy(sc) + y, s: sc }, pose, costume(S().visitor), null, { alpha, prop: prop || 0 }); }
 function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 const OFF = () => bannerOn() ? 70 : 0;
-function bannerList() { return null; } // v11：斷線警示只放在主持控台（使用者要求），大螢幕與手機不放紅色警示條
+function bannerList() { return null; } // v11：斷線警示只放在主持控台（已定），大螢幕與手機不放紅色警示條
 let _bn = false; const bannerOn = () => _bn;
 function drawBanner() { const b = bannerList(); _bn = !!b; if (!b) return; ctx.save(); ctx.fillStyle = RED; ctx.fillRect(0, 0, 1600, 76); ctx.restore(); txt(b[0], 40, 26, 34, '#fff', 'left'); txt(b[1], 40, 58, 24, '#ffe3e3', 'left'); }
 function topBar() {
