@@ -16,7 +16,7 @@
 |---|---|
 | 00_docs/proposal/ | 現行：spec-v6、handoff-v3、concept-v1、meaning-v1（示意圖）、archive-candidates.md；舊版全在 archive/ |
 | 00_docs/research/ | 技術查證（網路、鏡頭、費用）、真機測項 |
-| 00_docs/flowcharts/ | 流程圖 v3–v7（舊玩法，v8 待畫）、method/ 畫法 |
+| 00_docs/flowcharts/ | v8 流程圖（依 spec-v6，現行）；v3–v7 舊玩法；method/ 畫法 |
 | 00_docs/data-sources/、art-direction/ | 資料來源；美術方向與參考圖 |
 | 01_proto-web/ | 網頁原型 v8（舊玩法，技術底子）＋示意影片 |
 | 02_gesture-bank/ | 舊比手畫腳題庫（舊玩法） |

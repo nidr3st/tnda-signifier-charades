@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff"><canvas id=c width=1920 height=1080></canvas>
+<script src=runtime/motions.js></script><script src=runtime/avatar.js></script><script>
+const P=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const ctx=document.getElementById('c').getContext('2d');
+const im=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
+const CF={khh:{city:'khh',head:1,hat:3,torso:1,arm:1,leg:1,hand:1,foot:1,prop:0},ams:{city:'ams',head:1,hat:1,torso:2,arm:1,leg:1,hand:1,foot:1,prop:0}};
+(async()=>{const kit=await AvatarKit.load('.');
+ const L=await Promise.all(['far','mid','near'].map(l=>im(`scenes/${P.scene}_morning_${l}.png`)));
+ if(P.filter)ctx.filter=P.filter; ctx.drawImage(L[0],0,0);ctx.drawImage(L[1],0,0);ctx.filter='none';
+ for(const a of (P.actors||[])){
+  const k=a.k||1,S=400*k;
+  let j=a.motion?MOTIONS[a.motion].f(a.t||0.3):body(a.pose);
+  const cx=a.x,cy=900-0.44*S;const o={};for(const n in j)o[n]=[cx+j[n][0]*S,cy+j[n][1]*S];
+  const cfg=Object.assign({},CF[a.city],a.cfg||{});
+  ctx.save();if(a.flip){ctx.translate(cx*2,0);ctx.scale(-1,1);}
+  await kit.draw(ctx,o,cfg,{unit:k});ctx.restore();}
+ if(!P.nonear)ctx.drawImage(L[2],0,0);
+ document.title='done'})();
+</script>
