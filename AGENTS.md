@@ -27,14 +27,14 @@
 4. `00_docs/proposal/meaning-v1/`（1–6 號示意圖，6 號＝抵達的一刻）
 5. `00_docs/research/`（技術查證：網路、鏡頭、費用、金鑰；`feasibility-checklist-8-tests.md`＝真機要測的 8 項，舊版寫的但仍有用）
 6. 美術：`03_collage-render/avatar-kit/STYLE.md`、`README.md`
-7. 流程圖 v8：`00_docs/flowcharts/v8/flow-script.md`；畫法：`00_docs/flowcharts/method/`（劇本式：誰→動作→系統→畫面變化；一頁一觸發；切換前後兩格；補失敗路徑）
+7. 流程圖 v9.1：`00_docs/flowcharts/v9-1/index.html`（簡易版 `simple/`、與前版差異 `CHANGES.md`；舊版在 `archive/`）；畫法：`00_docs/flowcharts/method/`（劇本式：誰→動作→系統→畫面變化；一頁一觸發；切換前後兩格；補失敗路徑）
 8. 舊版處理建議：`00_docs/proposal/archive-candidates.md`
 
 ## 4. 現況：哪些已是新版、哪些還是舊版
 | 項目 | 狀態 |
 |---|---|
 | 規格 spec-v6、交接單 handoff-v3、概念錨點、示意圖、技術查證 | 新版（12/21） |
-| 流程圖 | **v8（依 spec-v6，現行）：`00_docs/flowcharts/v8/index.html` 與 `flow-script.md`**；v3–v7 是舊玩法，只當畫法範本 |
+| 流程圖 | **v9.1（現行）：`00_docs/flowcharts/v9-1/index.html`**，依 spec-v6.1；玩法串仍在調整，之後會更新；`archive/` 內 v3–v8 是舊版，只當畫法範本 |
 | 網頁原型 `01_proto-web/`（v9） | 新版，依 spec-v6；Chrome 桌機測過，真手機、真鏡頭、跨國連線都沒測 |
 | 造型庫 `03_collage-render/avatar-kit/` | 大致可用；頭是地標替身，不是人臉，待美術決定 |
 | 題庫 | 比手畫腳題庫（02_gesture-bank）與事件卡題庫（05_prototypes-archive/visitor-bank-v1-event-cards）都是舊玩法，不要用 |

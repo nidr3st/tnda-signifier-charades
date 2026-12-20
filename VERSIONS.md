@@ -9,7 +9,7 @@
 | 規格 | **spec-v6** | 唯一依據：1v1 訪客完成對方城市的一天，缺一不可的牌，不評比 | repo `00_docs/proposal/spec-v6/spec.md` |
 | 交接單 | **handoff-v3** | 把 spec-v6 變成「先做什麼、怎麼驗收、失敗怎麼辦」 | repo `00_docs/proposal/handoff-v3.md` |
 | 提案文件 | Google 文件「提案整合」分頁 10 第 22 節 | 同 spec-v6 的文件版，加「演變脈絡」 | Google 文件；repo `00_docs/proposal/charades-spec-full-history.md`（第 22 節現行，其餘標舊版） |
-| 流程圖 | **v8** | 依 spec-v6 重畫的劇本式流程圖，17 頁，含失敗路徑 | repo `00_docs/flowcharts/v8/`；工作區 `flowcharts-v8/` |
+| 流程圖 | **v9.1** | 依 spec-v6.1（翻牌後兩人同框演 10 秒）的劇本式流程圖，21 頁加簡易 3 張，含失敗路徑；玩法串正在設計「人偶靠近操作」，之後還會更新 | repo `00_docs/flowcharts/v9-1/`；工作區 `flowcharts-v9-1/`。v3–v8 已移到 `00_docs/flowcharts/archive/` |
 | 原型 | **v9**（repo）／**v10**（工作區） | v9＝依 spec-v6 的雙城一天；v10＝v9 加真正的 PeerJS 兩地連線與 `nettest.html` | v9：repo `01_proto-web/`；v10：工作區 `gesture-proto/v10/`，**尚未在 repo** |
 | 造型庫 | **avatar-kit v1**（repo）；**avatar-kit-v8**（工作區，新） | v1＝程式畫的初稿；v8＝「紙雕光影」重做版（@2x） | v1：repo `03_collage-render/avatar-kit/`；v8：工作區 `art-v8/avatar-kit-v8/`，**尚未在 repo** |
 | 美術方向 | **art-style-v7 選紙片拼貼 ＋ art-v8 紙雕光影** | v7 決定風格；v8 把質感做精 | repo `00_docs/art-direction/style-eval-v7/`；v8 在工作區 `art-v8/`，**尚未在 repo** |
