@@ -68,8 +68,6 @@
 - 即時鏡頭拼貼化：【推測】用 MediaPipe 人物分割＋自寫 WebGL 濾鏡（邊緣＋色塊＋紙紋＋白邊）比 AI 風格化輕；toonshader-webgl 是 **GPL-3.0**，只參考做法不要貼程式碼。傳影像要先過 canvas 再 `captureStream()`，iPhone 當送出端要真機測。三種送法見 research/net-diagrams/5：A 只傳骨架（底）、B 對岸先濾鏡再傳、C 傳原始鏡頭由高雄端濾鏡；B 或 C 只當「抵達的一刻」特效。
 - 不需要任何付費 AI API。
 
-**連線現況（12/20 更新）**：已做 PeerJS 連線（`01_proto-web/`，說明 `01_proto-web/NETWORK.md`），用了哪些服務、額度、上限與誰負責看，見 `00_docs/research/network-quota.md`（**TURN 額度有限，評圖前務必依該檔第 7 節確認**）。
-
 ## 6. 失敗路徑（必須做，每一個畫面都要標示）
 | 失敗 | 備案 |
 |---|---|
