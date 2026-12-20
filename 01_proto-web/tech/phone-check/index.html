@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>手機功能體檢</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:12px;background:#f4efe6;color:#222}
+h2{margin:18px 0 6px;font-size:17px}
+section{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:10px;box-shadow:0 1px 3px #0002}
+button{font-size:16px;padding:10px 14px;margin:4px 4px 4px 0;border:0;border-radius:8px;background:#2b6cb0;color:#fff}
+button.g{background:#666}
+pre{white-space:pre-wrap;word-break:break-all;background:#eee;padding:8px;border-radius:6px;font-size:12px;margin:6px 0 0}
+#pad{height:200px;background:#dfe9f3;border-radius:10px;position:relative;touch-action:none;overflow:hidden}
+.dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%}
+#me{background:#2b6cb0}#you{background:#d9534f;left:-50px}#you2{background:#d9534f55}
+input{font-size:16px;padding:8px;width:90px}
+.ok{color:#176b2c}.bad{color:#b00020}
+</style></head><body>
+<h1 style="font-size:19px">手機功能體檢 v2（兩支手機都開）</h1>
+<p>每一段按按鈕，最後按最下面「複製回報」貼回討論串。需要 https 網址（Pages 或其他 https），http 下方向感測與部分功能不會動。</p>
+
+<section><h2>0 環境</h2><pre id="env"></pre></section>
+
+<section><h2>1 震動／觸覺（Android 用 vibrate；iPhone 用 switch 觸覺做法）</h2>
+<div>目前環境：<span id="henv"></span></div>
+<h3 style="font-size:14px;margin:8px 0 2px">A 基準：直接點下面這顆原生開關（iPhone Safari 17.4 以上點它應該會「喀」一下）</h3>
+<label style="display:inline-block;padding:6px"><input type="checkbox" switch id="realsw" style="width:auto"> 點我</label>
+<div>有感覺嗎？<button class="g" onclick="hans('A','有感')">有</button><button class="g" onclick="hans('A','沒感覺')">沒有</button></div>
+<h3 style="font-size:14px;margin:8px 0 2px">B 按鈕觸發（程式在你點按鈕時去點隱藏開關；Android 會改用 vibrate）</h3>
+<button onclick="hap([300],'B')">一下</button><button onclick="hap([60,60,60],'B2')">兩下</button><button onclick="hap([40,80,40,80,40,80,40,80,40],'B3')">五下連續</button>
+<button class="g" onclick="hapLater()">延遲 3 秒再觸發</button>
+<div>有感覺嗎？<button class="g" onclick="hans('B','有感')">有</button><button class="g" onclick="hans('B','沒感覺')">沒有</button>　<button class="g" onclick="hans('B3','五下清楚')">五下清楚分開</button><button class="g" onclick="hans('B3','五下糊在一起')">五下糊在一起</button><button class="g" onclick="hans('Later','有感')">延遲有感</button><button class="g" onclick="hans('Later','延遲沒感')">延遲沒感</button></div>
+<h3 style="font-size:14px;margin:8px 0 2px">C 手指在下面灰藍區拖曳時，每 150ms 觸發一次（拖曳事件不是「點擊」，這是關鍵測試）</h3>
+<div id="hpad" style="height:90px;background:#e6e0f3;border-radius:10px;touch-action:none"></div>
+<div>拖曳時有感覺嗎？<button class="g" onclick="hans('C','拖曳有感')">有</button><button class="g" onclick="hans('C','拖曳沒感')">沒有</button></div>
+<pre id="vibo"></pre></section>
+
+<section><h2>2 傾斜（DeviceOrientation）</h2>
+<button onclick="ori()">開啟傾斜感測</button>
+<div>左右傾斜手機，看 gamma 是否變化（左右約 ±45）。</div>
+<pre id="orio">尚未開啟</pre></section>
+
+<section><h2>3 聲音（Web Audio）</h2>
+<button onclick="aud()">按我出聲（嗶）</button><button class="g" onclick="audLat()">測點擊到出聲時間</button>
+<button class="g" onclick="audVol()">用「播放模式」再嗶（iOS 靜音鍵測試）</button>
+<div>請各測：靜音鍵（側邊撥片）開／關。聽得到嗎？<button class="g" onclick="ans('audMuteOn','靜音鍵開：'+prompt2())">記錄</button></div>
+<pre id="audo"></pre></section>
+
+<section><h2>4 手指拖曳同步（PeerJS）</h2>
+<div>A 手機按「開房」；B 手機輸入房號按「加入」。兩邊一起拖曳下方灰藍區。</div>
+<button onclick="host()">開房</button>
+<input id="rc" placeholder="房號" maxlength="4"><button onclick="join()">加入</button>
+<div>傳送頻率：<select id="hz"><option>10</option><option selected>20</option><option>30</option><option>60</option></select> Hz
+通道：<select id="mode"><option value="rel">可靠（預設）</option><option value="unrel">不可靠不排序</option></select>
+　<label><input type="checkbox" id="smooth" checked style="width:auto">對方圓點插值平滑</label></div>
+<div id="pad"><div class="dot" id="me"></div><div class="dot" id="you"></div></div>
+<pre id="neto">未連線</pre></section>
+
+<section><button onclick="copyRep()">複製回報</button><pre id="rep"></pre></section>
+
+<script src="../../vendor/peerjs/peerjs.min.js"></script>
+<script>
+const R={ts:new Date().toISOString()},$=id=>document.getElementById(id);
+const ua=navigator.userAgent;
+R.ua=ua;R.secure=isSecureContext;R.vibrateFn=typeof navigator.vibrate;
+R.orientPerm=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission;
+R.audioSession=!!navigator.audioSession;R.touch=navigator.maxTouchPoints;
+$('env').textContent=JSON.stringify(R,null,1);
+function ans(k,v){R[k]=v;upd()}
+function prompt2(){return window.prompt?window.prompt('聽到了嗎？輸入 有/沒有')||'?':'?'}
+function upd(){$('rep').textContent=JSON.stringify(R,null,1)}
+function copyRep(){upd();const t=$('rep').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const r=document.createRange();r.selectNode($('rep'));getSelection().addRange(r);document.execCommand('copy')});alert('已複製（若沒成功，請手動長按選取下面文字）')}
+/* 1 haptics */
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+R.haptic={isIOS,hasVibrate:typeof navigator.vibrate==='function'};
+$('henv').textContent=(isIOS?'iOS（用 switch 觸覺）':'非 iOS')+'；navigator.vibrate：'+(R.haptic.hasVibrate?'有':'沒有');
+const hl=document.createElement('label');hl.style.cssText='position:fixed;left:0;top:0;width:44px;height:44px;opacity:.01;pointer-events:none;z-index:-1';
+const hi=document.createElement('input');hi.type='checkbox';hi.setAttribute('switch','');hl.appendChild(hi);document.body.appendChild(hl);
+let hlog=[];
+function hlogf(s){hlog.push(s);if(hlog.length>8)hlog.shift();$('vibo').textContent=hlog.join('\n');}
+// pattern = [震,停,震,停,...] 毫秒；Android 直接 vibrate；iOS 用一串 label.click()，震的段每段點一次
+function hap(p,tag){
+  if(navigator.vibrate){const r=navigator.vibrate(p);hlogf(tag+' vibrate('+JSON.stringify(p)+') 回傳 '+r);R.haptic['call_'+tag]=String(r);upd();return}
+  let t=0;p.forEach((d,i)=>{if(i%2===0){setTimeout(()=>{try{hl.click()}catch(e){hlogf('錯誤 '+e.message)}},t)}t+=d});
+  hlogf(tag+' iOS switch 點擊 '+Math.ceil(p.length/2)+' 次');upd();
+}
+function hapLater(){hlogf('3 秒後觸發…（離開手勢後的觸發）');setTimeout(()=>hap([300],'Later'),3000)}
+function hans(k,v){R.haptic['ans_'+k]=v;upd()}
+(function(){let last=0;const pd=$('hpad');pd.addEventListener('pointermove',e=>{const n=performance.now();if(n-last>150){last=n;hap([40],'C')}});
+ $('realsw').addEventListener('change',()=>{R.haptic.realSwitchChanged=(R.haptic.realSwitchChanged||0)+1;upd()})})();
+/* 2 orientation */
+let oc=0,og=[];
+async function ori(){
+  try{
+    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+      const p=await DeviceOrientationEvent.requestPermission();R.oriPerm=p;if(p!=='granted'){$('orio').textContent='權限：'+p;upd();return}
+    }else R.oriPerm='不需要授權（或沒有此 API）';
+  }catch(e){R.oriPerm='錯誤 '+e.name+' '+e.message;$('orio').textContent=R.oriPerm;upd();return}
+  let t0=performance.now(),n=0;
+  addEventListener('deviceorientation',e=>{n++;oc++;if(e.gamma!=null)og.push(e.gamma);
+    if(n%5==0)$('orio').textContent='事件 '+n+' 次\nalpha '+(e.alpha|0)+' beta '+(e.beta|0)+' gamma '+(e.gamma|0)+'\n約 '+(n/((performance.now()-t0)/1000)).toFixed(0)+' Hz';
+    R.oriEvents=oc;R.oriGammaRange=og.length?[Math.min(...og)|0,Math.max(...og)|0]:null;R.oriHz=+(n/((performance.now()-t0)/1000)).toFixed(0)});
+  setTimeout(()=>{if(!oc){R.oriNote='3 秒內沒事件';$('orio').textContent+='\n3 秒內沒收到事件（桌機或權限問題）'}upd()},3000);
+}
+/* 3 audio */
+let ac;function ctx(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();return ac}
+function beep(){const c=ctx(),o=c.createOscillator(),g=c.createGain();o.frequency.value=660;g.gain.value=.3;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.2);return c}
+async function aud(){const c=ctx();R.audState0=c.state;await c.resume();R.audState1=c.state;R.baseLatency=c.baseLatency;R.outputLatency=c.outputLatency;R.sampleRate=c.sampleRate;beep();$('audo').textContent=JSON.stringify({before:R.audState0,after:R.audState1,base:c.baseLatency,out:c.outputLatency,rate:c.sampleRate});upd()}
+function audVol(){try{if(navigator.audioSession){navigator.audioSession.type='playback';R.audioSessionSet='playback'}else R.audioSessionSet='不支援 navigator.audioSession'}catch(e){R.audioSessionSet='錯誤 '+e.message}beep();$('audo').textContent='audioSession：'+R.audioSessionSet;upd()}
+function audLat(){const c=ctx();c.resume();const t=performance.now();beep();const dl=(c.baseLatency||0)+(c.outputLatency||0);$('audo').textContent='呼叫到 start 的 JS 時間 '+(performance.now()-t).toFixed(1)+'ms；API 回報延遲 '+(dl*1000).toFixed(0)+'ms（只是估計，真實出聲時間需錄音量測）';R.audLatReported=+(dl*1000).toFixed(0)}
+/* 4 net */
+let peer,conn,role,lastSend=0,rt=[],owd=[],seq=0,got=0,miss=0,lastSeq=-1,jit=[],lastRx=0,tgt={x:-50,y:0},cur={x:-50,y:0},prev={t:0};
+const pad=$('pad'),me=$('me'),you=$('you');
+function log(s){$('neto').textContent=s}
+function mkPeer(id,cb){peer=new Peer(id,{config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]}});peer.on('open',cb);peer.on('error',e=>log('錯誤 '+e.type))}
+function host(){const c=Math.random().toString(36).slice(2,6).toUpperCase().replace(/[01OI]/g,'X');role='host';mkPeer('tnda-chk-'+c,()=>{log('房號 '+c+'，等對方加入');peer.on('connection',x=>setup(x))})}
+function join(){const c=$('rc').value.toUpperCase();role='join';mkPeer(undefined,()=>{setup(peer.connect('tnda-chk-'+c,{reliable:$('mode').value==='rel',serialization:'json'}))})}
+function setup(c){conn=c;c.on('open',()=>{log('已連上');R.netRole=role;route(c);setInterval(()=>conn.open&&conn.send({k:'p',ts:performance.now()}),2000)});
+  c.on('data',d=>{const now=performance.now();
+    if(d.k==='p')c.send({k:'q',ts:d.ts});
+    else if(d.k==='q'){rt.push(now-d.ts);if(rt.length>30)rt.shift();R.rttMs=stat(rt)}
+    else if(d.k==='m'){got++;if(lastSeq>=0&&d.s>lastSeq+1)miss+=d.s-lastSeq-1;lastSeq=d.s;if(lastRx)jit.push(now-lastRx);lastRx=now;if(jit.length>200)jit.shift();R.rxIntervalMs=stat(jit);R.rxCount=got;R.missingSeq=miss;
+      tgt={x:d.x*pad.clientWidth,y:d.y*pad.clientHeight}}});
+  c.on('close',()=>log('斷線'))}
+function stat(a){const s=[...a].sort((x,y)=>x-y);return{n:s.length,avg:+(s.reduce((x,y)=>x+y,0)/s.length).toFixed(1),p50:+s[s.length/2|0].toFixed(1),p95:+s[s.length*.95|0].toFixed(1),max:+s[s.length-1].toFixed(1)}}
+async function route(c){try{const st=await c.peerConnection.getStats();let pr;st.forEach(r=>{if(r.type==='transport'&&r.selectedCandidatePairId)pr=st.get(r.selectedCandidatePairId)});if(pr){const l=st.get(pr.localCandidateId),m=st.get(pr.remoteCandidateId);R.route=[l.candidateType,m.candidateType].join('/')}}catch(e){}upd()}
+pad.addEventListener('pointermove',e=>{const r=pad.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;me.style.left=x+'px';me.style.top=y+'px';
+  const now=performance.now(),iv=1000/+$('hz').value;if(conn&&conn.open&&now-lastSend>=iv){lastSend=now;conn.send({k:'m',s:seq++,x:x/r.width,y:y/r.height})}});
+(function loop(){if($('smooth').checked){cur.x+=(tgt.x-cur.x)*.25;cur.y+=(tgt.y-cur.y)*.25}else{cur.x=tgt.x;cur.y=tgt.y}you.style.left=cur.x+'px';you.style.top=cur.y+'px';requestAnimationFrame(loop)})();
+setInterval(()=>{if(conn&&conn.open){$('neto').textContent='已連上 '+(R.route||'')+'\nRTT '+JSON.stringify(R.rttMs||{})+'\n收到 '+got+' 筆，缺 '+miss+'\n間隔 '+JSON.stringify(R.rxIntervalMs||{});upd()}},1500);
+upd();
+</script></body></html>
