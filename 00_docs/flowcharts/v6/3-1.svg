@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">3 畫面流（2/3）觀眾手機 P1–P6：黃色＝這一刻可以點的</text>
+<text x="40" y="118.0" font-size="17" fill="#555" text-anchor="start">兩城同一組畫面。P2、P3、P4 每格重複；揭曉後自動回到下一格的 P2。</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v6 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">2/3</text>
+<text x="24" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">P1 加入</text>
+<rect x="24" y="250" width="200" height="370" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="124.0" y="280.0" font-size="16" fill="#ffffff" text-anchor="middle"></text>
+<text x="124.0" y="303.2" font-size="16" fill="#ffffff" text-anchor="middle">輸入暱稱</text>
+<rect x="38" y="570" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="124.0" y="591.25" font-size="15" fill="#1a1a1a" text-anchor="middle">加入</text>
+<rect x="38" y="526" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="124.0" y="547.25" font-size="15" fill="#1a1a1a" text-anchor="middle">暱稱輸入框</text>
+<polyline points="226,435 284,435" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="175" y="140" width="160" height="56" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="255.0" y="162.75" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">主持按</text>
+<text x="255.0" y="183.05" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">「下一題」</text>
+<polyline points="255,196 255,425" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="286" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">P2 ① 我自己會</text>
+<rect x="286" y="250" width="200" height="370" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="386.0" y="280.0" font-size="16" fill="#ffffff" text-anchor="middle">下雨時</text>
+<text x="386.0" y="303.2" font-size="16" fill="#ffffff" text-anchor="middle">你自己會怎麼做？</text>
+<text x="386.0" y="326.4" font-size="16" fill="#ffffff" text-anchor="middle">剩 10 秒</text>
+<rect x="300" y="570" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="386.0" y="591.25" font-size="15" fill="#1a1a1a" text-anchor="middle">照常走</text>
+<rect x="300" y="526" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="386.0" y="547.25" font-size="15" fill="#1a1a1a" text-anchor="middle">躲進店裡</text>
+<rect x="300" y="482" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="386.0" y="503.25" font-size="15" fill="#1a1a1a" text-anchor="middle">拉雨帽騎車</text>
+<rect x="300" y="438" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="386.0" y="459.25" font-size="15" fill="#1a1a1a" text-anchor="middle">撐傘走</text>
+<polyline points="488,435 546,435" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="437" y="140" width="160" height="56" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="517.0" y="172.9" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">點一張卡</text>
+<polyline points="517,196 517,425" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="548" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">P3 ② 猜對岸</text>
+<rect x="548" y="250" width="200" height="370" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="648.0" y="280.0" font-size="16" fill="#ffffff" text-anchor="middle">你猜對岸</text>
+<text x="648.0" y="303.2" font-size="16" fill="#ffffff" text-anchor="middle">多數人會怎麼做？</text>
+<text x="648.0" y="326.4" font-size="16" fill="#ffffff" text-anchor="middle">剩 10 秒</text>
+<rect x="562" y="570" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="648.0" y="591.25" font-size="15" fill="#1a1a1a" text-anchor="middle">照常走</text>
+<rect x="562" y="526" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="648.0" y="547.25" font-size="15" fill="#1a1a1a" text-anchor="middle">躲進店裡</text>
+<rect x="562" y="482" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="648.0" y="503.25" font-size="15" fill="#1a1a1a" text-anchor="middle">拉雨帽騎車</text>
+<rect x="562" y="438" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="648.0" y="459.25" font-size="15" fill="#1a1a1a" text-anchor="middle">撐傘走</text>
+<polyline points="750,435 808,435" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="699" y="140" width="160" height="56" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="779.0" y="162.75" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">點一張卡</text>
+<text x="779.0" y="183.05" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">倒數結束</text>
+<polyline points="779,196 779,425" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="810" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">P4 個人揭曉</text>
+<rect x="810" y="250" width="200" height="370" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="910.0" y="280.0" font-size="16" fill="#ffffff" text-anchor="middle">你自己：撐傘走</text>
+<text x="910.0" y="303.2" font-size="16" fill="#ffffff" text-anchor="middle">你猜對岸：拉雨帽騎車</text>
+<text x="910.0" y="326.4" font-size="16" fill="#ffffff" text-anchor="middle">實際：拉雨帽騎車</text>
+<text x="910.0" y="349.6" font-size="16" fill="#ffffff" text-anchor="middle">對上！（或：落差！）</text>
+<polyline points="1012,435 1070,435" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="961" y="140" width="160" height="56" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1041.0" y="162.75" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">4 格走完</text>
+<text x="1041.0" y="183.05" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">（自動）</text>
+<polyline points="1041,196 1041,425" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="1072" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">P5 貼紙（尾聲）</text>
+<rect x="1072" y="250" width="200" height="370" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="1172.0" y="280.0" font-size="16" fill="#ffffff" text-anchor="middle">選一張貼紙</text>
+<text x="1172.0" y="303.2" font-size="16" fill="#ffffff" text-anchor="middle">剩 20 秒</text>
+<rect x="1086" y="570" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1172.0" y="591.25" font-size="15" fill="#1a1a1a" text-anchor="middle">花　雨傘　船</text>
+<rect x="1086" y="526" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1172.0" y="547.25" font-size="15" fill="#1a1a1a" text-anchor="middle">麵包　單車　咖啡</text>
+<polyline points="1274,435 1332,435" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1223" y="140" width="160" height="56" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1303.0" y="162.75" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">貼完或</text>
+<text x="1303.0" y="183.05" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">20 秒到</text>
+<polyline points="1303,196 1303,425" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="1334" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">P6 結果卡</text>
+<rect x="1334" y="250" width="200" height="370" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="1434.0" y="280.0" font-size="16" fill="#ffffff" text-anchor="middle">你猜對岸</text>
+<text x="1434.0" y="303.2" font-size="16" fill="#ffffff" text-anchor="middle">4 格猜對 2 格</text>
+<rect x="1348" y="570" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1434.0" y="591.25" font-size="15" fill="#1a1a1a" text-anchor="middle">存下結果卡</text>
+<text x="38" y="699.0" font-size="16" fill="#333333" text-anchor="start">回復方式：P2、P3 在 10 秒到未選就略過；已選的卡鎖定（P2 可再點改一次）；P4 顯示 5 秒後自動進下一格的 P2。關掉頁面重掃同一 QR 即回到目前狀態。（設計，待組員確認）</text>
+<text x="38" y="722.2" font-size="16" fill="#333333" text-anchor="start">待定：站隊題與接縫點選要不要加（目前都不加）；P5 貼紙貼哪一格。</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplMDYwZDRiMS1lMjJkLTQyZWItOTYyMC1jOWRhMzQyMDM0NjUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaG1sVIyQTiV77igE3T7hph0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1YmNmMTlmYS03ZmRiLTRiNjAtOGQyNi03YTRjOTY5Yzg0NzBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonK1fq30PiEZRuyHzHj43fgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg3ftAVT89gw2IKAZPWuh9c+vvAMRAjjDAwSHRYHlyjmekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHFwEcYBoXAsyqRIAk3ImEIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICDoGAjGGq8knrllqB6djApsUecBu2uyJMLzD521gBOYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSq3Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmUwNjBkNGIxLWUyMmQtNDJlYi05NjIwLWM5ZGEzNDIwMzQ2NS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmYxNTllYTkzLTE2YTYtNGE3MC05NTY0LTYyOTY2ZjQzNDAzNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDd+0BVPz2DDYgoBk9a6H1z6+8AxECOMMDBIdFgeXKOZ6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggkQUF+Kk0qstwg1ztAxaMFHbl4zQIEhx4crWyXBe4GNKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggG/h0sXnBxmS+AdhTb/fd7jkv3SOPfBDqz0DB+7zZMEV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHxZ6LKZrd7lkVMO/a50oql79WJKPGb5FW9CLH1aG5RlqNTPD5LGR7ZohlAx0i1fuQNfwUe5cDHcPCZzp2ky0Rc=</c2pa:manifest></metadata></svg>

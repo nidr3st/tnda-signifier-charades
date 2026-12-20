@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">0 總地圖｜一場雙城比手畫腳怎麼走</text>
+<text x="40" y="118.0" font-size="17" fill="#555" text-anchor="start">每一頁只講一個觸發；每條線固定「角色 → 觸發 → 系統動作 → 畫面變化」。從總地圖找到要看的事件，翻到那一頁。</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v3 · 2026-12-19 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">0/8</text>
+<rect x="20" y="170" width="190" height="70" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="115.0" y="211.65" font-size="19" fill="#000000" text-anchor="middle" font-weight="700">掃 QR 碼</text>
+<polyline points="115,240 115,285" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="20" y="290" width="190" height="120" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="115.0" y="342.875" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">1 開場</text>
+<text x="115.0" y="370.425" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">觀眾掃 QR 加入</text>
+<polyline points="115,410 115,455" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="20" y="460" width="190" height="80" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="115.0" y="505.6" font-size="16" fill="#1a1a1a" text-anchor="middle">S1 等候 / P1</text>
+<polyline points="210,350 250,350" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="250" y="170" width="190" height="70" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="345.0" y="211.65" font-size="19" fill="#000000" text-anchor="middle" font-weight="700">按「下一題」</text>
+<polyline points="345,240 345,285" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="250" y="290" width="190" height="120" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="345.0" y="342.875" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">2 抽題</text>
+<text x="345.0" y="370.425" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">主持按下一題</text>
+<polyline points="345,410 345,455" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="250" y="460" width="190" height="80" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="345.0" y="505.6" font-size="16" fill="#1a1a1a" text-anchor="middle">A1 題目 / S2 / P2 鎖定</text>
+<polyline points="440,350 480,350" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="480" y="170" width="190" height="70" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="575.0" y="211.65" font-size="19" fill="#000000" text-anchor="middle" font-weight="700">按「開始」</text>
+<polyline points="575,240 575,285" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="480" y="290" width="190" height="120" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="575.0" y="342.875" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">3 表演</text>
+<text x="575.0" y="370.425" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">表演者錄 5 秒</text>
+<polyline points="575,410 575,455" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="480" y="460" width="190" height="80" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="575.0" y="505.6" font-size="16" fill="#1a1a1a" text-anchor="middle">A2 錄製 / S2</text>
+<polyline points="670,350 710,350" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="710" y="170" width="190" height="70" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="805.0" y="211.65" font-size="19" fill="#000000" text-anchor="middle" font-weight="700">錄滿自動送</text>
+<polyline points="805,240 805,285" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="710" y="290" width="190" height="120" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="805.0" y="342.875" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">4 傳送重播</text>
+<text x="805.0" y="370.425" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">骨架變化身</text>
+<polyline points="805,410 805,455" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="710" y="460" width="190" height="80" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="805.0" y="505.6" font-size="16" fill="#1a1a1a" text-anchor="middle">S3 重播</text>
+<polyline points="900,350 940,350" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="940" y="170" width="190" height="70" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1035.0" y="211.65" font-size="19" fill="#000000" text-anchor="middle" font-weight="700">點一張卡</text>
+<polyline points="1035,240 1035,285" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="940" y="290" width="190" height="120" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1035.0" y="342.875" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">5 選卡</text>
+<text x="1035.0" y="370.425" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">全場手機四選一</text>
+<polyline points="1035,410 1035,455" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="940" y="460" width="190" height="80" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1035.0" y="505.6" font-size="16" fill="#1a1a1a" text-anchor="middle">P2 選卡 / S3</text>
+<polyline points="1130,350 1170,350" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1170" y="170" width="190" height="70" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1265.0" y="211.65" font-size="19" fill="#000000" text-anchor="middle" font-weight="700">倒數到 0</text>
+<polyline points="1265,240 1265,285" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1170" y="290" width="190" height="120" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1265.0" y="342.875" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">6 揭曉</text>
+<text x="1265.0" y="370.425" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">正解與兩城答對率</text>
+<polyline points="1265,410 1265,455" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1170" y="460" width="190" height="80" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1265.0" y="505.6" font-size="16" fill="#1a1a1a" text-anchor="middle">S4 / P3</text>
+<polyline points="1360,350 1400,350" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1400" y="170" width="190" height="70" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1495.0" y="211.65" font-size="19" fill="#000000" text-anchor="middle" font-weight="700">8 秒或下一題</text>
+<polyline points="1495,240 1495,285" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1400" y="290" width="190" height="120" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1495.0" y="342.875" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">7 計分下一步</text>
+<text x="1495.0" y="370.425" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">合演、換邊或下一題</text>
+<polyline points="1495,410 1495,455" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1400" y="460" width="190" height="80" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1495.0" y="505.6" font-size="16" fill="#1a1a1a" text-anchor="middle">S5 / P3</text>
+<text x="20" y="158.0" font-size="15" fill="#555" text-anchor="start" font-weight="700">觸發</text>
+<polyline points="805,540 805,610" fill="none" stroke="#D9453B" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#fr)"/>
+<rect x="480" y="610" width="650" height="80" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="805.0" y="656.3" font-size="18" fill="#7a1c14" text-anchor="middle" font-weight="700">F 失敗路徑：連線中斷 → 自動改播預錄骨架（觀眾看不出差別）</text>
+<text x="20" y="740.0" font-size="18" fill="#333" text-anchor="start" font-weight="700">圖例</text>
+<rect x="20" y="760" width="170" height="60" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="105.0" y="796.3" font-size="18" fill="#1a1a1a" text-anchor="middle">角色</text>
+<rect x="210" y="760" width="170" height="60" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="295.0" y="796.3" font-size="18" fill="#000000" text-anchor="middle">觸發</text>
+<rect x="400" y="760" width="170" height="60" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="485.0" y="796.3" font-size="18" fill="#ffffff" text-anchor="middle">系統動作</text>
+<rect x="590" y="760" width="170" height="60" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="675.0" y="796.3" font-size="18" fill="#1a1a1a" text-anchor="middle">畫面</text>
+<rect x="780" y="760" width="170" height="60" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="865.0" y="796.3" font-size="18" fill="#1a1a1a" text-anchor="middle">可操作</text>
+<rect x="970" y="760" width="170" height="60" rx="14" fill="#555555" stroke="#555555" stroke-width="1"/>
+<text x="1055.0" y="796.3" font-size="18" fill="#ffffff" text-anchor="middle">鎖定</text>
+<rect x="1160" y="760" width="170" height="60" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="1245.0" y="796.3" font-size="18" fill="#7a1c14" text-anchor="middle">失敗備案</text>
+<rect x="1350" y="760" width="170" height="60" rx="4" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1435.0" y="796.3" font-size="18" fill="#000000" text-anchor="middle">待定</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2NjQ0NGUwYS1jZDIyLTRhYTktOGVlOS1lMGY1NGNjYzhhMjUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNx6fG/zeT5Eo5sZbSpMp/MAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5NmJiZDZmMS02ZDZkLTRhNDctYmRhNy1iZmE1NjhkNWNjNGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoobE7qGV+TxHXVkcSeixXmQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggekNgbZkRVBguWaLwFd+N8gqdQXmHhll8/Ny1UD8HomekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBnm1t8cl6Qvyw5GQvPbCrMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIF48eUy8nUSHE78/gc6YuQmy13ni1Y2zOmwsZpp06cCSZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GS7ZZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjY2NDQ0ZTBhLWNkMjItNGFhOS04ZWU5LWUwZjU0Y2NjOGEyNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQzZmJhMzkwLTc1MzUtNGQ3My04MDZjLTJkZTg3YmNmZGZlMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB6Q2BtmRFUGC5ZovAV343yCp1BeYeGWXz83LVQPweiZ6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggIojFovCDzWlZrUROMggnXyaBl6V/uBsDTjf4zpD0HmOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggy1lZkOEif8X033fQ6hnFoVbo/yowRA0gLAZg4ueIP3l0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDdqyb9LWw32FcoLH2AQix+YGUaKxoYdJjWl2cFZ3LB3QDkZAZpIcgJ2OX8jRQwS9+wZ82+eKfZlNUnRxhQBC+0=</c2pa:manifest></metadata></svg>

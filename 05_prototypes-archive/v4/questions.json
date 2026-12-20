@@ -1,0 +1,47 @@
+[
+ {
+  "clip": "moto",
+  "answer": "騎機車",
+  "distractors": [
+   "騎單車",
+   "刷牙",
+   "拍照"
+  ]
+ },
+ {
+  "clip": "bike",
+  "answer": "騎單車",
+  "distractors": [
+   "買早餐",
+   "拍照",
+   "打電話"
+  ]
+ },
+ {
+  "clip": "buy",
+  "answer": "買早餐",
+  "distractors": [
+   "撐傘走路",
+   "打電話",
+   "搭捷運"
+  ]
+ },
+ {
+  "clip": "umb",
+  "answer": "撐傘走路",
+  "distractors": [
+   "等紅綠燈",
+   "搭捷運",
+   "刷牙"
+  ]
+ },
+ {
+  "clip": "wait",
+  "answer": "等紅綠燈",
+  "distractors": [
+   "騎機車",
+   "刷牙",
+   "拍照"
+  ]
+ }
+]

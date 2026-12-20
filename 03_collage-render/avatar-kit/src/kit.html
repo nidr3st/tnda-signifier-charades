@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:transparent"><canvas id=c></canvas><script src=motions.js></script><script src=collage.js></script><script src=kit.js></script><script src=items.js></script><script src=scene.js></script><script>window.onerror=(m,s,l)=>{document.title="ERR "+m+" @"+s.split("/").pop()+":"+l}</script><script>
+const H=location.hash.slice(1).split(':');const mode=H[0];const cv=document.getElementById('c');const ctx=cv.getContext('2d');
+const COUNT={head:5,hat:4,torso:5,upperarm:4,forearm:4,hand:4,thigh:4,shin:4,foot:4,prop:6};
+const PAD=14;
+function layout(){const rows=[];let y=0;for(const s of Object.keys(SLOT)){const [w,h]=SLOT[s];rows.push({s,y,n:COUNT[s],w,h});y+=h+PAD}return{rows,H:y,W:6*(160+PAD)}}
+if(mode==='khh'||mode==='ams'){const L=layout();cv.width=L.W;cv.height=L.H;for(const r of L.rows){for(let i=0;i<r.n;i++){ctx.save();ctx.translate(i*(160+PAD),r.y);cellDraw(ctx,r.s,mode,i,3);ctx.restore()}}}
+if(mode==='icons'){cv.width=1536;cv.height=1536;const names=Object.keys(ICON);names.forEach((n,i)=>{ctx.save();ctx.translate((i%3)*512,Math.floor(i/3)*512);ICON[n](ctx,rng(i+9));ctx.restore()})}
+if(mode==='stickers'){cv.width=768;cv.height=512;Object.keys(STK).forEach((n,i)=>{ctx.save();ctx.translate((i%3)*256,Math.floor(i/3)*256);STK[n](ctx,rng(i+20));ctx.restore()})}
+if(mode.startsWith('scene')){const nm=H[1],ly=H[2];cv.width=1920;cv.height=1080;if(ly==='all'){['far','mid','near'].forEach(l=>scene(ctx,nm,l))}else scene(ctx,nm,ly)}
+document.title='done';
+</script>

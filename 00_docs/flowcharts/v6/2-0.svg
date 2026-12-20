@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">2 系統資料流｜兩條投票通道、板狀態、落差判定、預錄備案</text>
+<text x="40" y="118.0" font-size="17" fill="#555" text-anchor="start">上排＝系統怎麼流（深灰），白框＝範例值；紅色虛線＝備案。沒有鏡頭、骨架、代表端；全程本機，不呼叫付費 API。</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v6 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">1/1</text>
+<rect x="20" y="150" width="170" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="105.0" y="183.5" font-size="15" fill="#ffffff" text-anchor="middle">題庫 JSON</text>
+<text x="105.0" y="205.25" font-size="15" fill="#ffffff" text-anchor="middle">樹狀題庫</text>
+<text x="105.0" y="227.0" font-size="15" fill="#ffffff" text-anchor="middle">每格→對上／落差</text>
+<polyline points="190,200 215,200" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="215" y="150" width="170" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="300.0" y="194.375" font-size="15" fill="#ffffff" text-anchor="middle">本機伺服器</text>
+<text x="300.0" y="216.125" font-size="15" fill="#ffffff" text-anchor="middle">展演電腦</text>
+<polyline points="385,200 410,200" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="215" y="268" width="170" height="86" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="229" y="296.0" font-size="14" fill="#333333" text-anchor="start">ex. 同一 Wi-Fi 掃 QR</text>
+<text x="229" y="316.3" font-size="14" fill="#333333" text-anchor="start">10 支手機不卡</text>
+<rect x="410" y="150" width="170" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="495.0" y="194.375" font-size="15" fill="#ffffff" text-anchor="middle">觀眾手機</text>
+<text x="495.0" y="216.125" font-size="15" fill="#ffffff" text-anchor="middle">①②投票、貼紙</text>
+<polyline points="580,200 605,200" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="410" y="268" width="170" height="86" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="424" y="296.0" font-size="14" fill="#333333" text-anchor="start">ex. ① 撐傘走</text>
+<text x="424" y="316.3" font-size="14" fill="#333333" text-anchor="start">② 猜 拉雨帽騎車</text>
+<rect x="605" y="150" width="170" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="690.0" y="194.375" font-size="15" fill="#ffffff" text-anchor="middle">票數彙整</text>
+<text x="690.0" y="216.125" font-size="15" fill="#ffffff" text-anchor="middle">兩條通道 khh／ams</text>
+<polyline points="775,200 800,200" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="605" y="268" width="170" height="86" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="619" y="296.0" font-size="14" fill="#333333" text-anchor="start">ex. khh 42 人</text>
+<text x="619" y="316.3" font-size="14" fill="#333333" text-anchor="start">ams 3 人＋預錄 24</text>
+<rect x="800" y="150" width="170" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="885.0" y="183.5" font-size="15" fill="#ffffff" text-anchor="middle">板狀態</text>
+<text x="885.0" y="205.25" font-size="15" fill="#ffffff" text-anchor="middle">真相層／想像層</text>
+<text x="885.0" y="227.0" font-size="15" fill="#ffffff" text-anchor="middle">紅線、貼紙</text>
+<polyline points="970,200 995,200" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="995" y="150" width="170" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1080.0" y="183.5" font-size="15" fill="#ffffff" text-anchor="middle">落差判定</text>
+<text x="1080.0" y="205.25" font-size="15" fill="#ffffff" text-anchor="middle">最多票相同＝對上</text>
+<text x="1080.0" y="227.0" font-size="15" fill="#ffffff" text-anchor="middle">否則落差</text>
+<polyline points="1165,200 1190,200" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1190" y="150" width="170" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1275.0" y="194.375" font-size="15" fill="#ffffff" text-anchor="middle">大螢幕渲染</text>
+<text x="1275.0" y="216.125" font-size="15" fill="#ffffff" text-anchor="middle">同格堆疊、飛出動畫</text>
+<polyline points="1360,200 1385,200" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1385" y="150" width="170" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1470.0" y="194.375" font-size="15" fill="#ffffff" text-anchor="middle">揭曉與海報</text>
+<text x="1470.0" y="216.125" font-size="15" fill="#ffffff" text-anchor="middle">最高者浮上、整局紅線</text>
+<rect x="1385" y="268" width="170" height="86" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="1399" y="296.0" font-size="14" fill="#333333" text-anchor="start">ex. 4 格中</text>
+<text x="1399" y="316.3" font-size="14" fill="#333333" text-anchor="start">落差 2 格</text>
+<rect x="1190" y="268" width="170" height="86" rx="4" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1275.0" y="305.75" font-size="14" fill="#000000" text-anchor="middle">待定：拼貼風格</text>
+<text x="1275.0" y="326.05" font-size="14" fill="#000000" text-anchor="middle">照片／GIF</text>
+<polyline points="1080,250 1080,410 105,410 105,250" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<text x="665" y="402" font-size="15" fill="#000" text-anchor="middle">下一格：載入對上或落差的後續題</text>
+<text x="20" y="440.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">阿姆斯特丹側來源與備案</text>
+<rect x="605" y="470" width="170" height="100" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="690.0" y="514.0" font-size="16" fill="#1a1a1a" text-anchor="middle">對岸網頁 A3</text>
+<text x="690.0" y="537.2" font-size="16" fill="#1a1a1a" text-anchor="middle">3 位組員現場選</text>
+<rect x="995" y="470" width="170" height="100" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="1080.0" y="514.375" font-size="15" fill="#7a1c14" text-anchor="middle">預錄資料 JSON</text>
+<text x="1080.0" y="536.125" font-size="15" fill="#7a1c14" text-anchor="middle">24 人分布＋組員回答</text>
+<rect x="1190" y="470" width="170" height="100" rx="4" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1275.0" y="514.375" font-size="15" fill="#000000" text-anchor="middle">資料缺失</text>
+<text x="1275.0" y="536.125" font-size="15" fill="#000000" text-anchor="middle">示意數據（標示）</text>
+<polyline points="775,520 850,520 850,250" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<text x="820" y="545" font-size="15" fill="#000" text-anchor="middle">現場（WebRTC）</text>
+<polyline points="995,520 920,520 920,250" fill="none" stroke="#D9453B" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#fr)"/>
+<text x="915" y="588" font-size="15" fill="#D9453B" text-anchor="middle">斷線或預錄模式</text>
+<polyline points="1190,520 1165,520" fill="none" stroke="#D9453B" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#fr)"/>
+<text x="20" y="650.0" font-size="15" fill="#333" text-anchor="start">網址參數切角色：?role=player（觀眾手機）｜ ams（阿姆斯特丹側）｜ screen（大螢幕）｜ host（主持控台）</text>
+<text x="20" y="671.75" font-size="15" fill="#333" text-anchor="start">票數彙整把每個人的 ① 寫進該城「真相層」、② 寫進對方板「想像層」；落差判定每格跑一次，結果決定下一格題目並把紅線寫進板狀態。</text>
+<text x="20" y="693.5" font-size="15" fill="#333" text-anchor="start">阿姆斯特丹側只有 3 位組員，預錄資料是事先蒐集的受訪者（20–30 人，能否做到未知）；預錄「飛出」要在畫面標清楚。</text>
+<text x="20" y="715.25" font-size="15" fill="#333" text-anchor="start">驗收：預錄模式跑完 4 格與尾聲；斷網後預錄仍可用；手機同時 10 人不卡。</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphOTY4ZGJkNi02ODgwLTQ0MDktYWI0MS1kY2VlN2FjMzFkYTUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHLWp9ZvUnQEtOJf/DSyracAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphYTQ0NTUyOS1iZjQ4LTRhMjEtOTMxMy1jZWIzNWNlYmE4OTZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoqnwjXpdzdri5Hviss8UuEAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgggUebsGsLlAXvjekNHkCjXtAaojLIIL2q0KOvaZpAMNukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCDc/1LObWmmDqzExC2+rzUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBVN1lD5kGv82LMArLBRStajYc+YZWJdTf/WGGWow5JwZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSf7Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE5NjhkYmQ2LTY4ODAtNDQwOS1hYjQxLWRjZWU3YWMzMWRhNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRkMmM2N2ZlLTg0NjktNDE2Ny1hYmQ5LTM3ZjQyOWM5YThlOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCBR5uwawuUBe+N6Q0eQKNe0BqiMsggvarQo69pmkAw26JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+CcAVnNaNDQcU+Z8im/tkEQdqyckC74o5d7lTVZ4N3WiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg7559IeUuQgwlCVGVPvcoaEyRT+d4TCy5f6EwmcrwlMJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQETmps6bFFrxmzPMO29cbnxxFCaWuhEh38dvSa4MBp9A4aghDE4NLb4CVwICEn9IJq7EMj3G7kxKx2z4qAmmdac=</c2pa:manifest></metadata></svg>

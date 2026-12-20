@@ -1,0 +1,953 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>雙城比手畫腳 流程圖 v7</title><meta name="claude:search" content="雙城互動展演的三張流程圖第七版，共 16 頁。訪客形象進對方城市、鏡頭骨架走位、在地人丟事件卡、全場手機貼荒謬貼紙、時間到收格換邊、三格成一天。每頁一個觸發，含預錄失敗路徑。也稱流程圖、使用者流程、畫面流。"><style>body{font-family:sans-serif;margin:0;background:#eee;padding:16px}h1{margin:8px 0}h2{margin:40px 0 8px}figure{margin:12px 0;background:#fff;box-shadow:0 1px 4px #0003}figcaption{padding:6px 12px;color:#555;font-size:14px}svg{width:100%;height:auto;display:block}</style></head><body><h1>雙城互動 流程圖 v7（2026-12-20）｜訪客完成對方的一天</h1><p>每頁一個觸發：角色、觸發、系統動作、畫面變化。範例值只為說明。可編輯檔：v7-*.drawio（diagrams.net 開啟）。</p><h2>圖 1　玩家體驗流程</h2><figure><figcaption>0 總地圖（訪客完成對方的一天）</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">0 總地圖｜訪客進對方城市，在地人丟事件卡，全場貼紙亂入</text>
+<text x="40" y="118.0" font-size="17" fill="#555" text-anchor="start">一天＝3 回合（早上、中午、晚上，假設）；每回合 35 秒、換邊。不評比、不計分，時間到自動收格。</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">0/11</text>
+<rect x="20" y="150" width="285" height="54" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="162.5" y="182.95" font-size="17" fill="#000000" text-anchor="middle" font-weight="700">主持按「開始」</text>
+<polyline points="162,204 162,226" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="20" y="230" width="285" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="162.5" y="261.3" font-size="17" fill="#ffffff" text-anchor="middle">訪客入場（0–5 秒）</text>
+<text x="162.5" y="285.95" font-size="17" fill="#ffffff" text-anchor="middle">形象站在對方城市場景</text>
+<text x="162.5" y="310.6" font-size="17" fill="#ffffff" text-anchor="middle">頁 2</text>
+<polyline points="305,280 332,280" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="332" y="150" width="285" height="54" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="474.5" y="182.95" font-size="17" fill="#000000" text-anchor="middle" font-weight="700">訪客動身體</text>
+<polyline points="474,204 474,226" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="332" y="230" width="285" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="474.5" y="261.3" font-size="17" fill="#ffffff" text-anchor="middle">訪客走位（5–35 秒）</text>
+<text x="474.5" y="285.95" font-size="17" fill="#ffffff" text-anchor="middle">鏡頭骨架驅動人偶</text>
+<text x="474.5" y="310.6" font-size="17" fill="#ffffff" text-anchor="middle">頁 3</text>
+<polyline points="617,280 644,280" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="644" y="150" width="285" height="54" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="786.5" y="182.95" font-size="17" fill="#000000" text-anchor="middle" font-weight="700">點一張事件卡</text>
+<polyline points="786,204 786,226" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="644" y="230" width="285" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="786.5" y="261.3" font-size="17" fill="#ffffff" text-anchor="middle">在地人丟事件卡</text>
+<text x="786.5" y="285.95" font-size="17" fill="#ffffff" text-anchor="middle">每回合最多 3 張，立刻發生</text>
+<text x="786.5" y="310.6" font-size="17" fill="#ffffff" text-anchor="middle">頁 4</text>
+<polyline points="929,280 956,280" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="956" y="150" width="285" height="54" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1098.5" y="182.95" font-size="17" fill="#000000" text-anchor="middle" font-weight="700">點一張貼紙</text>
+<polyline points="1098,204 1098,226" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="956" y="230" width="285" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1098.5" y="261.3" font-size="17" fill="#ffffff" text-anchor="middle">全場貼紙亂入</text>
+<text x="1098.5" y="285.95" font-size="17" fill="#ffffff" text-anchor="middle">每人每回合 1 張</text>
+<text x="1098.5" y="310.6" font-size="17" fill="#ffffff" text-anchor="middle">頁 6</text>
+<polyline points="1241,280 1268,280" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1268" y="150" width="285" height="54" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1410.5" y="182.95" font-size="17" fill="#000000" text-anchor="middle" font-weight="700">倒數到 0</text>
+<polyline points="1410,204 1410,226" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1268" y="230" width="285" height="100" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1410.5" y="261.3" font-size="17" fill="#ffffff" text-anchor="middle">35 秒到收格</text>
+<text x="1410.5" y="285.95" font-size="17" fill="#ffffff" text-anchor="middle">自動收格，主持按「換邊」</text>
+<text x="1410.5" y="310.6" font-size="17" fill="#ffffff" text-anchor="middle">頁 7、8</text>
+<text x="20" y="360.0" font-size="17" fill="#333" text-anchor="start">訪客應對（頁 5）發生在事件之後，沒有單獨觸發：訪客用身體走、停、拿、舉手，系統只播動作，不判對錯。</text>
+<text x="20" y="400.0" font-size="18" fill="#333" text-anchor="start" font-weight="700">三格收成「一天」（誰演哪一格是範例，待定）</text>
+<rect x="20" y="430" width="470" height="100" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="255.0" y="461.3" font-size="17" fill="#1a1a1a" text-anchor="middle">1 早上</text>
+<text x="255.0" y="485.95" font-size="17" fill="#1a1a1a" text-anchor="middle">高雄訪客 → 阿姆斯特丹</text>
+<text x="255.0" y="510.6" font-size="17" fill="#1a1a1a" text-anchor="middle">目標：08:30 前到橋邊拿咖啡</text>
+<polyline points="490,480 540,480" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="540" y="430" width="470" height="100" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="775.0" y="461.3" font-size="17" fill="#1a1a1a" text-anchor="middle">2 中午</text>
+<text x="775.0" y="485.95" font-size="17" fill="#1a1a1a" text-anchor="middle">阿姆斯特丹訪客 → 高雄</text>
+<text x="775.0" y="510.6" font-size="17" fill="#1a1a1a" text-anchor="middle">目標：待組員寫</text>
+<polyline points="1010,480 1060,480" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1060" y="430" width="470" height="100" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="1295.0" y="461.3" font-size="17" fill="#1a1a1a" text-anchor="middle">3 晚上</text>
+<text x="1295.0" y="485.95" font-size="17" fill="#1a1a1a" text-anchor="middle">高雄訪客 → 阿姆斯特丹</text>
+<text x="1295.0" y="510.6" font-size="17" fill="#1a1a1a" text-anchor="middle">目標：待組員寫</text>
+<text x="20" y="566.0" font-size="17" fill="#333" text-anchor="start">開局前先做一次「造型」（頁 1）：每位訪客選形象、帽子、上衣色，之後整局都用這個形象。</text>
+<rect x="20" y="600" width="1550" height="56" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="795.0" y="633.95" font-size="17" fill="#ffffff" text-anchor="middle">尾聲：三格並排成「一天」，各自循環播放；字幕：訪客的應對動畫與標題（頁 8）</text>
+<rect x="20" y="672" width="505" height="60" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="272.5" y="706.9" font-size="14" fill="#7a1c14" text-anchor="middle">F1 對岸人不足或跨城斷線 → 預錄事件卡與機器人，標「示意」／各播本地預錄</text>
+<rect x="540" y="672" width="505" height="60" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="792.5" y="706.9" font-size="14" fill="#7a1c14" text-anchor="middle">F2 鏡頭或骨架失敗 → 形象播預錄骨架，標「預錄」</text>
+<rect x="1060" y="672" width="510" height="60" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="1315.0" y="706.9" font-size="14" fill="#7a1c14" text-anchor="middle">F3 全場手機連不上 → 控台「代按貼紙」＋機器人。網站全掛 → 播示意影片</text>
+<rect x="20" y="752" width="1550" height="70" rx="4" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="795.0" y="792.25" font-size="15" fill="#000000" text-anchor="middle">待定（假設，非組員確認）：一天 3 或 4 回合、第 3 回合誰當訪客、事件卡內容（阿姆斯特丹組員確認）、各回合目標、標題備選、貼紙效果。數值（35 秒、3 張卡、1 張貼紙）依規格 v5。</text>
+</svg></figure><figure><figcaption>1 造型：開局前選好形象，整局沿用</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">1 造型：開局前選好形象，整局沿用</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">1/11</text>
+<rect x="40" y="140" width="200" height="110" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="140.0" y="187.125" font-size="21" fill="#1a1a1a" text-anchor="middle">訪客</text>
+<text x="140.0" y="217.575" font-size="21" fill="#1a1a1a" text-anchor="middle">（高雄或阿姆斯特丹組員）</text>
+<polyline points="240,195 300,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="300" y="140" width="260" height="110" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="430.0" y="202.35" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">點「確定造型」</text>
+<rect x="300" y="262" width="260" height="92" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="314" y="291.0" font-size="15" fill="#333333" text-anchor="start">ex. 帽子：漁夫帽</text>
+<text x="314" y="312.75" font-size="15" fill="#333333" text-anchor="start">上衣：橘色</text>
+<text x="314" y="334.5" font-size="15" fill="#333333" text-anchor="start">配件：圍巾</text>
+<polyline points="560,195 620,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="750.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">鎖定形象設定</text>
+<text x="750.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">存在本機</text>
+<polyline points="880,195 930,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="930" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1060.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">人偶預覽</text>
+<text x="1060.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">用預設動作走一小段</text>
+<text x="40" y="372.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">↓ 使用者實際看到的畫面（前 → 後）</text>
+<text x="130.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">訪客端筆電 L1 造型</text>
+<rect x="130.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="280.0" y="460.0" font-size="16" fill="#1a1a1a" text-anchor="middle">帽子 4 款、上衣 4 色、配件 3 款</text>
+<rect x="144.0" y="680" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="280.0" y="701.25" font-size="15" fill="#1a1a1a" text-anchor="middle">確定造型</text>
+<rect x="144.0" y="636" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="280.0" y="657.25" font-size="15" fill="#1a1a1a" text-anchor="middle">漁夫帽　橘色　圍巾</text>
+<polyline points="436.0,580 494.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="500.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="650.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">造型已鎖定</text>
+<text x="650.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">漁夫帽／橘色／圍巾</text>
+<text x="650.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">等開始</text>
+<rect x="616.0" y="690" width="68" height="26" rx="14" fill="#555555" stroke="#555555" stroke-width="1"/>
+<text x="650.0" y="707.9" font-size="14" fill="#ffffff" text-anchor="middle">鎖定</text>
+<text x="840.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕 S1</text>
+<rect x="840.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="990.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">等候</text>
+<text x="990.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">兩城時鐘與人數</text>
+<polyline points="1146.0,580 1204.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1210.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1360.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">等候</text>
+<text x="1360.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">兩位訪客人偶待機</text>
+<text x="54" y="801.3" font-size="18" fill="#333333" text-anchor="start">預設：無帽子、上衣白色、無配件。回復：確定前可隨時改。素材數量是 v0 假設，美術可調；形象是分層紙娃娃（頭、身體、雙臂、雙腿）。待定：開局後是否允許改造型。</text>
+</svg></figure><figure><figcaption>2 開格：訪客形象出現在對方城市</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">2 開格：訪客形象出現在對方城市</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">2/11</text>
+<rect x="40" y="140" width="200" height="110" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="140.0" y="202.35" font-size="21" fill="#1a1a1a" text-anchor="middle">主持人</text>
+<polyline points="240,195 300,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="300" y="140" width="260" height="110" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="430.0" y="202.35" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">按「開始」</text>
+<rect x="300" y="262" width="260" height="70" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="314" y="291.0" font-size="15" fill="#333333" text-anchor="start">ex. 第 1 格</text>
+<text x="314" y="312.75" font-size="15" fill="#333333" text-anchor="start">高雄訪客 → 阿姆斯特丹</text>
+<polyline points="560,195 620,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="750.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">載入事件場景與目標</text>
+<text x="750.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">0–3 秒</text>
+<polyline points="880,195 930,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="930" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1060.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">訪客站定，人偶出現在</text>
+<text x="1060.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">場景左側（3–5 秒）</text>
+<text x="40" y="372.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">↓ 使用者實際看到的畫面（前 → 後）</text>
+<text x="130.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕 S1 → S2</text>
+<rect x="130.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="280.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">等候</text>
+<text x="280.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">QR 碼</text>
+<text x="280.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">兩城時鐘與人數</text>
+<polyline points="436.0,580 494.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="500.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="650.0" y="550.8000000000001" font-size="16" fill="#1a1a1a" text-anchor="middle">阿姆斯特丹的早上</text>
+<text x="650.0" y="574.0000000000001" font-size="16" fill="#1a1a1a" text-anchor="middle">訪客站在起點</text>
+<text x="650.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">目標：08:30 前到橋邊拿咖啡</text>
+<text x="650.0" y="620.4000000000001" font-size="16" fill="#1a1a1a" text-anchor="middle">倒數 35 秒</text>
+<text x="840.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">觀眾手機</text>
+<rect x="840.0" y="430" width="300" height="300" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="990.0" y="460.0" font-size="16" fill="#ffffff" text-anchor="middle">等候開格</text>
+<rect x="956.0" y="690" width="68" height="26" rx="14" fill="#555555" stroke="#555555" stroke-width="1"/>
+<text x="990.0" y="707.9" font-size="14" fill="#ffffff" text-anchor="middle">鎖定</text>
+<polyline points="1146.0,580 1204.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1210.0" y="430" width="300" height="300" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="1360.0" y="460.0" font-size="16" fill="#ffffff" text-anchor="middle">第 1 回合</text>
+<text x="1360.0" y="483.2" font-size="16" fill="#ffffff" text-anchor="middle">高雄訪客在阿姆斯特丹</text>
+<text x="1360.0" y="506.4" font-size="16" fill="#ffffff" text-anchor="middle">每人可貼 1 張</text>
+<rect x="1224.0" y="680" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1360.0" y="701.25" font-size="15" fill="#1a1a1a" text-anchor="middle">貼貼紙</text>
+<text x="54" y="801.3" font-size="18" fill="#333333" text-anchor="start">預設：S1 等候畫面。回復：主持控台可「回預錄」。待定：35 秒是規格假設，要試玩。目標（08:30 前走到橋邊拿咖啡）是假設，待組員確認。</text>
+</svg></figure><figure><figcaption>3 訪客走位：鏡頭骨架驅動人偶</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">3 訪客走位：鏡頭骨架驅動人偶</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">3/11</text>
+<rect x="40" y="140" width="200" height="110" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="140.0" y="187.125" font-size="21" fill="#1a1a1a" text-anchor="middle">訪客</text>
+<text x="140.0" y="217.575" font-size="21" fill="#1a1a1a" text-anchor="middle">（站在鏡頭前）</text>
+<polyline points="240,195 300,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="300" y="140" width="260" height="110" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="430.0" y="202.35" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">走、停、拿、舉手</text>
+<rect x="300" y="262" width="260" height="70" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="314" y="291.0" font-size="15" fill="#333333" text-anchor="start">ex. 往右走兩步</text>
+<text x="314" y="312.75" font-size="15" fill="#333333" text-anchor="start">再停下來</text>
+<polyline points="560,195 620,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="750.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">鏡頭本機分析</text>
+<text x="750.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">13 個關節，每秒 15 幀</text>
+<polyline points="880,195 930,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="930" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1060.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">關節→人偶</text>
+<text x="1060.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">平滑抖動</text>
+<polyline points="1190,195 1240,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1240" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1370.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">人偶在 2D 場景移動</text>
+<text x="1370.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">兩城互傳數值</text>
+<text x="40" y="372.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">↓ 使用者實際看到的畫面（前 → 後）</text>
+<text x="130.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">訪客端筆電 L2</text>
+<rect x="130.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="280.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">小窗：骨架（無真人影像）</text>
+<text x="280.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">人偶站在起點</text>
+<polyline points="436.0,580 494.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="500.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="650.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">小窗：骨架往右</text>
+<text x="650.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">人偶往橋邊走 2 步</text>
+<text x="840.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕 S2</text>
+<rect x="840.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="990.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">人偶在起點</text>
+<polyline points="1146.0,580 1204.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1210.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1360.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">人偶走到路中</text>
+<text x="1360.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">離橋邊還有一半</text>
+<text x="54" y="801.3" font-size="18" fill="#333333" text-anchor="start">畫面上不放真人影像，只傳數值。預設：人偶站在起點不動。回復：訪客退出鏡頭 → 人偶停住。待定：可辨識的動作只做走、停、拿、舉手，準確度沒實測。失敗路徑見 F2。</text>
+</svg></figure><figure><figcaption>4 在地人丟事件卡：事件立刻發生</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">4 在地人丟事件卡：事件立刻發生</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">4/11</text>
+<rect x="40" y="140" width="200" height="110" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="140.0" y="187.125" font-size="21" fill="#1a1a1a" text-anchor="middle">在地人</text>
+<text x="140.0" y="217.575" font-size="21" fill="#1a1a1a" text-anchor="middle">（對岸組員）</text>
+<polyline points="240,195 300,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="300" y="140" width="260" height="110" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="430.0" y="202.35" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">點一張事件卡</text>
+<rect x="300" y="262" width="260" height="70" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="314" y="291.0" font-size="15" fill="#333333" text-anchor="start">ex. 點「下雨了」</text>
+<text x="314" y="312.75" font-size="15" fill="#333333" text-anchor="start">每回合最多 3 張</text>
+<polyline points="560,195 620,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="750.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">事件寫進場景狀態</text>
+<text x="750.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">下雨：天氣改變</text>
+<polyline points="880,195 930,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="930" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1060.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">廣播給所有畫面</text>
+<text x="1060.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">兩城同時看到</text>
+<text x="40" y="372.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">↓ 使用者實際看到的畫面（前 → 後）</text>
+<text x="130.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">在地人端 E1</text>
+<rect x="130.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="280.0" y="460.0" font-size="16" fill="#1a1a1a" text-anchor="middle">你手上的事件卡（3 張）</text>
+<rect x="144.0" y="680" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="280.0" y="701.25" font-size="15" fill="#1a1a1a" text-anchor="middle">腳踏車衝來</text>
+<rect x="144.0" y="636" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="280.0" y="657.25" font-size="15" fill="#1a1a1a" text-anchor="middle">電車來了</text>
+<rect x="144.0" y="592" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="280.0" y="613.25" font-size="15" fill="#1a1a1a" text-anchor="middle">下雨了</text>
+<polyline points="436.0,580 494.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="500.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="650.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">下雨了　已丟（灰）</text>
+<text x="650.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">電車來了　可丟</text>
+<text x="650.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">腳踏車衝來　可丟</text>
+<text x="840.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕 S2 → S3</text>
+<rect x="840.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="990.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">晴天</text>
+<text x="990.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">訪客往橋邊走</text>
+<polyline points="1146.0,580 1204.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1210.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1360.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">下雨</text>
+<text x="1360.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">訪客頭上出現「？」</text>
+<text x="1360.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">雨滴落在場景</text>
+<text x="54" y="801.3" font-size="18" fill="#333333" text-anchor="start">預設：三張卡都可丟（回合中 8–30 秒）。丟出的卡變灰，不能重丟；下回合恢復。待定：事件卡內容（規格列了 5 張，每回合抽 3 張）要阿姆斯特丹組員確認。範例卡不是真實調查。</text>
+</svg></figure><figure><figcaption>5 訪客應對：自己想辦法，不判對錯</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">5 訪客應對：自己想辦法，不判對錯</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">5/11</text>
+<rect x="40" y="140" width="200" height="110" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="140.0" y="187.125" font-size="21" fill="#1a1a1a" text-anchor="middle">訪客</text>
+<text x="140.0" y="217.575" font-size="21" fill="#1a1a1a" text-anchor="middle">（站在鏡頭前）</text>
+<polyline points="240,195 300,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="300" y="140" width="260" height="110" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="430.0" y="187.125" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">依事件做動作</text>
+<text x="430.0" y="217.575" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">ex. 舉手撐傘、停下來</text>
+<rect x="300" y="262" width="260" height="70" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="314" y="291.0" font-size="15" fill="#333333" text-anchor="start">ex. 高雄訪客</text>
+<text x="314" y="312.75" font-size="15" fill="#333333" text-anchor="start">舉手＝撐傘</text>
+<polyline points="560,195 620,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="750.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">偵測到動作</text>
+<text x="750.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">人偶播對應動作</text>
+<polyline points="880,195 930,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="930" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1060.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">路人也做出當地反應</text>
+<text x="1060.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">（預錄的當地動畫）</text>
+<text x="40" y="372.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">↓ 使用者實際看到的畫面（前 → 後）</text>
+<text x="130.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕 S3</text>
+<rect x="130.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="280.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">下雨</text>
+<text x="280.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">訪客頭上「？」</text>
+<text x="280.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">路人穿雨衣走過</text>
+<polyline points="436.0,580 494.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="500.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="650.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">訪客撐傘</text>
+<text x="650.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">路人穿雨衣</text>
+<text x="650.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">兩種反應並排</text>
+<text x="840.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">訪客端筆電 L2</text>
+<rect x="840.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="990.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">小窗：骨架站著</text>
+<polyline points="1146.0,580 1204.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1210.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1360.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">小窗：骨架舉手</text>
+<text x="1360.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">人偶撐傘</text>
+<text x="54" y="801.3" font-size="18" fill="#333333" text-anchor="start">重點：落差靠畫面看見（撐傘 vs 雨衣），沒有人判對錯，也沒有文字解說。待定：「舉手＝撐傘」這種動作對應、路人當地反應動畫要誰提供；走位（繞開、停下）怎麼在畫面上看得出來，目前還沒解決。</text>
+</svg></figure><figure><figcaption>6 全場貼紙亂入：荒謬貼紙飛進場景</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">6 全場貼紙亂入：荒謬貼紙飛進場景</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">6/11</text>
+<rect x="40" y="140" width="200" height="110" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="140.0" y="187.125" font-size="21" fill="#1a1a1a" text-anchor="middle">觀眾</text>
+<text x="140.0" y="217.575" font-size="21" fill="#1a1a1a" text-anchor="middle">（全場手機）</text>
+<polyline points="240,195 300,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="300" y="140" width="260" height="110" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="430.0" y="202.35" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">點一張貼紙</text>
+<rect x="300" y="262" width="260" height="92" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="314" y="291.0" font-size="15" fill="#333333" text-anchor="start">ex. 點「小龍」</text>
+<text x="314" y="312.75" font-size="15" fill="#333333" text-anchor="start">6 種：傘、風、人潮、</text>
+<text x="314" y="334.5" font-size="15" fill="#333333" text-anchor="start">小龍、鬱金香、咖啡</text>
+<polyline points="560,195 620,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="750.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">手機只送</text>
+<text x="750.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">貼紙種類＋時間</text>
+<polyline points="880,195 930,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="930" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1060.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">中繼轉給大螢幕</text>
+<text x="1060.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">2 秒內出現</text>
+<polyline points="1190,195 1240,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1240" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1370.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">貼紙落在路上</text>
+<text x="1370.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">擋路、影響形象</text>
+<text x="40" y="372.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">↓ 使用者實際看到的畫面（前 → 後）</text>
+<text x="130.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">觀眾手機 P2</text>
+<rect x="130.0" y="430" width="300" height="300" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="280.0" y="460.0" font-size="16" fill="#ffffff" text-anchor="middle">亂入貼紙（6 種）</text>
+<text x="280.0" y="483.2" font-size="16" fill="#ffffff" text-anchor="middle">每回合 1 張</text>
+<rect x="144.0" y="680" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="280.0" y="701.25" font-size="15" fill="#1a1a1a" text-anchor="middle">小龍　鬱金香　咖啡</text>
+<rect x="144.0" y="636" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="280.0" y="657.25" font-size="15" fill="#1a1a1a" text-anchor="middle">傘　風　人潮</text>
+<polyline points="436.0,580 494.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="500.0" y="430" width="300" height="300" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="650.0" y="460.0" font-size="16" fill="#ffffff" text-anchor="middle">已貼：小龍</text>
+<text x="650.0" y="483.2" font-size="16" fill="#ffffff" text-anchor="middle">下回合解鎖</text>
+<rect x="616.0" y="690" width="68" height="26" rx="14" fill="#555555" stroke="#555555" stroke-width="1"/>
+<text x="650.0" y="707.9" font-size="14" fill="#ffffff" text-anchor="middle">鎖定</text>
+<text x="840.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕 S4</text>
+<rect x="840.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="990.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">下雨</text>
+<text x="990.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">訪客撐傘</text>
+<polyline points="1146.0,580 1204.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1210.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1360.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">小龍落在路上</text>
+<text x="1360.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">擋住訪客的路</text>
+<text x="1360.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">貼紙 7 張</text>
+<text x="54" y="801.3" font-size="18" fill="#333333" text-anchor="start">預設：每支手機可貼 1 張。回復：下回合解鎖。貼紙是城市的荒謬亂入，事件卡是真實事件，視覺要分得開。待定：貼紙效果細節；手機連不上見 F3。</text>
+</svg></figure><figure><figcaption>7 時間到：自動收格，不評比</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">7 時間到：自動收格，不評比</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">7/11</text>
+<rect x="40" y="140" width="200" height="110" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="140.0" y="187.125" font-size="21" fill="#1a1a1a" text-anchor="middle">系統</text>
+<text x="140.0" y="217.575" font-size="21" fill="#1a1a1a" text-anchor="middle">（倒數結束）</text>
+<polyline points="240,195 300,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="300" y="140" width="260" height="110" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="430.0" y="187.125" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">倒數到 0</text>
+<text x="430.0" y="217.575" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">自動收格</text>
+<rect x="300" y="262" width="260" height="60" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="314" y="291.0" font-size="15" fill="#333333" text-anchor="start">ex. 35 秒到</text>
+<polyline points="560,195 620,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="750.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">停止輸入</text>
+<text x="750.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">凍結場景</text>
+<polyline points="880,195 930,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="930" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1060.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">場景縮進底部</text>
+<text x="1060.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">「一天」的一格</text>
+<polyline points="1190,195 1240,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1240" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1370.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">標題暫由訪客</text>
+<text x="1370.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">從 3 個備選選一個</text>
+<text x="40" y="372.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">↓ 使用者實際看到的畫面（前 → 後）</text>
+<text x="130.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕 S4 → S5</text>
+<rect x="130.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="280.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">下雨</text>
+<text x="280.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">訪客撐傘</text>
+<text x="280.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">倒數 3 秒</text>
+<polyline points="436.0,580 494.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="500.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="650.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">這格收起來</text>
+<text x="650.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">「撐傘遇見穿雨衣的人」</text>
+<text x="650.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">沒有成功失敗</text>
+<text x="840.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">訪客端 L2 收格</text>
+<rect x="840.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="990.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">本格進行中</text>
+<text x="990.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">狀態：可動</text>
+<polyline points="1146.0,580 1204.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1210.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1360.0" y="460.0" font-size="16" fill="#1a1a1a" text-anchor="middle">狀態：已收格</text>
+<text x="1360.0" y="483.2" font-size="16" fill="#1a1a1a" text-anchor="middle">選一個標題</text>
+<rect x="1224.0" y="680" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1360.0" y="701.25" font-size="15" fill="#1a1a1a" text-anchor="middle">差點被小龍擋路</text>
+<rect x="1224.0" y="636" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1360.0" y="657.25" font-size="15" fill="#1a1a1a" text-anchor="middle">在雨裡拿咖啡</text>
+<rect x="1224.0" y="592" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1360.0" y="613.25" font-size="15" fill="#1a1a1a" text-anchor="middle">撐傘遇見穿雨衣的人</text>
+<text x="54" y="801.3" font-size="18" fill="#333333" text-anchor="start">重點：到達目標不算過關，時間到才收。closed 後不可再改。35 秒內沒選標題就用第 1 個備選。待定：標題是否改由兩邊說好；備選標題由誰寫。</text>
+</svg></figure><figure><figcaption>8 換邊與一天：三格收成一天</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">8 換邊與一天：三格收成一天</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">8/11</text>
+<rect x="40" y="140" width="200" height="110" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="140.0" y="202.35" font-size="21" fill="#1a1a1a" text-anchor="middle">主持人</text>
+<polyline points="240,195 300,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="300" y="140" width="260" height="110" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="430.0" y="187.125" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">按「換邊」</text>
+<text x="430.0" y="217.575" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">（35–40 秒）</text>
+<rect x="300" y="262" width="260" height="70" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="314" y="291.0" font-size="15" fill="#333333" text-anchor="start">ex. 第 1 格完</text>
+<text x="314" y="312.75" font-size="15" fill="#333333" text-anchor="start">換阿姆斯特丹訪客去高雄</text>
+<polyline points="560,195 620,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="750.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">交換訪客與在地人角色</text>
+<text x="750.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">載入另一城場景</text>
+<polyline points="880,195 930,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="930" y="140" width="260" height="110" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1060.0" y="188.25" font-size="18" fill="#ffffff" text-anchor="middle">第 3 格後把三格</text>
+<text x="1060.0" y="214.35" font-size="18" fill="#ffffff" text-anchor="middle">拼成「一天」</text>
+<text x="40" y="372.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">↓ 使用者實際看到的畫面（前 → 後）</text>
+<text x="130.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕 S5 → S1</text>
+<rect x="130.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="280.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">這格收起來</text>
+<text x="280.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">「撐傘遇見穿雨衣的人」</text>
+<polyline points="436.0,580 494.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="500.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="650.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">第 2 回合：高雄的中午</text>
+<text x="650.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">阿姆斯特丹訪客入場</text>
+<text x="650.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">在地人換成高雄組員</text>
+<text x="840.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕 S6 一天</text>
+<rect x="840.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="990.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">第 3 格收起來</text>
+<polyline points="1146.0,580 1204.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1210.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1360.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">三格並排循環播放</text>
+<text x="1360.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">早上｜中午｜晚上</text>
+<text x="1360.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">字幕：訪客的應對</text>
+<text x="54" y="801.3" font-size="18" fill="#333333" text-anchor="start">預設：S1 等候。第 3 回合收完進結尾頁（S6）。回復：S6 15 秒後回 S1 待機。待定：第 3 回合誰當訪客、一天是 3 還是 4 格。</text>
+</svg></figure><figure><figcaption>F1 失敗路徑：對岸人不足或跨城斷線，改播預錄與機器人</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">F1 失敗路徑：對岸人不足或跨城斷線，改播預錄與機器人</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">F1/11</text>
+<rect x="40" y="140" width="200" height="110" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="140.0" y="187.125" font-size="21" fill="#1a1a1a" text-anchor="middle">系統</text>
+<text x="140.0" y="217.575" font-size="21" fill="#1a1a1a" text-anchor="middle">（自動）</text>
+<polyline points="240,195 300,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="300" y="140" width="260" height="110" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="430.0" y="187.125" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">5 秒收不到</text>
+<text x="430.0" y="217.575" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">對岸資料</text>
+<rect x="300" y="262" width="260" height="70" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="314" y="291.0" font-size="15" fill="#333333" text-anchor="start">或主持按</text>
+<text x="314" y="312.75" font-size="15" fill="#333333" text-anchor="start">「回預錄」</text>
+<polyline points="560,195 620,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="140" width="260" height="110" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="750.0" y="188.25" font-size="18" fill="#7a1c14" text-anchor="middle">預錄事件卡</text>
+<text x="750.0" y="214.35" font-size="18" fill="#7a1c14" text-anchor="middle">與貼紙機器人</text>
+<polyline points="880,195 930,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="930" y="140" width="260" height="110" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="1060.0" y="188.25" font-size="18" fill="#7a1c14" text-anchor="middle">畫面標「示意」</text>
+<text x="1060.0" y="214.35" font-size="18" fill="#7a1c14" text-anchor="middle">斷線時兩側不同步</text>
+<text x="40" y="372.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">↓ 使用者實際看到的畫面（前 → 後）</text>
+<text x="130.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕（觀眾看到）</text>
+<rect x="130.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="280.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">對岸在地人丟事件卡</text>
+<text x="280.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">即時（直播）</text>
+<polyline points="436.0,580 494.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="500.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="650.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">事件卡改自動播放</text>
+<text x="650.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">角落小字：示意</text>
+<text x="840.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">主持控台角落</text>
+<rect x="840.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="990.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">● 直播</text>
+<polyline points="1146.0,580 1204.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1210.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1360.0" y="460.0" font-size="16" fill="#1a1a1a" text-anchor="middle">● 預錄</text>
+<rect x="1224.0" y="680" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1360.0" y="701.25" font-size="15" fill="#1a1a1a" text-anchor="middle">回預錄／回直播</text>
+<text x="54" y="801.3" font-size="18" fill="#333333" text-anchor="start">風險：預錄不是真的互動，要標清楚，不要讓人以為是真人。跨城斷線時各自播本地預錄、不同步。驗收：不需連線也能跑完 3 回合。</text>
+</svg></figure><figure><figcaption>F2 失敗路徑：鏡頭或骨架失敗，形象改播預錄骨架</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">F2 失敗路徑：鏡頭或骨架失敗，形象改播預錄骨架</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">F2/11</text>
+<rect x="40" y="140" width="200" height="110" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="140.0" y="187.125" font-size="21" fill="#1a1a1a" text-anchor="middle">系統</text>
+<text x="140.0" y="217.575" font-size="21" fill="#1a1a1a" text-anchor="middle">（自動）</text>
+<polyline points="240,195 300,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="300" y="140" width="260" height="110" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="430.0" y="187.125" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">3 秒收不到</text>
+<text x="430.0" y="217.575" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">關節數值</text>
+<rect x="300" y="262" width="260" height="70" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="314" y="291.0" font-size="15" fill="#333333" text-anchor="start">或鏡頭未授權</text>
+<text x="314" y="312.75" font-size="15" fill="#333333" text-anchor="start">（範例判定）</text>
+<polyline points="560,195 620,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="140" width="260" height="110" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="750.0" y="188.25" font-size="18" fill="#7a1c14" text-anchor="middle">訪客端提示「鏡頭不可用」</text>
+<text x="750.0" y="214.35" font-size="18" fill="#7a1c14" text-anchor="middle">改播預錄骨架</text>
+<polyline points="880,195 930,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="930" y="140" width="260" height="110" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="1060.0" y="188.25" font-size="18" fill="#7a1c14" text-anchor="middle">形象照預錄動作走</text>
+<text x="1060.0" y="214.35" font-size="18" fill="#7a1c14" text-anchor="middle">標「預錄」</text>
+<text x="40" y="372.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">↓ 使用者實際看到的畫面（前 → 後）</text>
+<text x="130.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">訪客端筆電 L2</text>
+<rect x="130.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="280.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">小窗：骨架追蹤中</text>
+<polyline points="436.0,580 494.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="500.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="650.0" y="562.4" font-size="16" fill="#1a1a1a" text-anchor="middle">小窗：鏡頭不可用</text>
+<text x="650.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">改播預錄骨架</text>
+<text x="650.0" y="608.8" font-size="16" fill="#1a1a1a" text-anchor="middle">標籤：預錄</text>
+<text x="840.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕 S3</text>
+<rect x="840.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="990.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">形象跟隨訪客</text>
+<polyline points="1146.0,580 1204.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1210.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1360.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">形象照預錄動作走</text>
+<text x="1360.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">角落小字：預錄</text>
+<text x="54" y="801.3" font-size="18" fill="#333333" text-anchor="start">預錄來源：gesture-proto/v5 的 13 段骨架 JSON。回復：鏡頭恢復後下一回合回到即時。驗收：不開鏡頭能完整跑 3 回合；鏡頭不可用時自動回預錄並顯示「預錄」。</text>
+</svg></figure><figure><figcaption>F3 失敗路徑：全場手機連不上，控台代按貼紙；網站全掛播示意影片</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">F3 失敗路徑：全場手機連不上，控台代按貼紙；網站全掛播示意影片</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">F3/11</text>
+<rect x="40" y="140" width="200" height="110" rx="4" fill="#C9D1DC" stroke="#9AA5B5" stroke-width="2"/>
+<text x="140.0" y="202.35" font-size="21" fill="#1a1a1a" text-anchor="middle">主持人</text>
+<polyline points="240,195 300,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="300" y="140" width="260" height="110" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="430.0" y="202.35" font-size="21" fill="#000000" text-anchor="middle" font-weight="700">點「代按貼紙」</text>
+<rect x="300" y="262" width="260" height="60" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="314" y="291.0" font-size="15" fill="#333333" text-anchor="start">ex. 點「人潮」</text>
+<polyline points="560,195 620,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="140" width="260" height="110" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="750.0" y="188.25" font-size="18" fill="#7a1c14" text-anchor="middle">以機器人身分</text>
+<text x="750.0" y="214.35" font-size="18" fill="#7a1c14" text-anchor="middle">送出貼紙事件</text>
+<polyline points="880,195 930,195" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="930" y="140" width="260" height="110" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="1060.0" y="188.25" font-size="18" fill="#7a1c14" text-anchor="middle">貼紙照常落在路上</text>
+<text x="1060.0" y="214.35" font-size="18" fill="#7a1c14" text-anchor="middle">標「示意」</text>
+<text x="40" y="372.0" font-size="18" fill="#555" text-anchor="start" font-weight="700">↓ 使用者實際看到的畫面（前 → 後）</text>
+<text x="130.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">主持控台 H1</text>
+<rect x="130.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="280.0" y="460.0" font-size="16" fill="#1a1a1a" text-anchor="middle">手機連線：0 人</text>
+<rect x="144.0" y="680" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="280.0" y="701.25" font-size="15" fill="#1a1a1a" text-anchor="middle">回預錄</text>
+<rect x="144.0" y="636" width="272" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="280.0" y="657.25" font-size="15" fill="#1a1a1a" text-anchor="middle">代按貼紙</text>
+<polyline points="436.0,580 494.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="500.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="650.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">已代按：人潮</text>
+<text x="650.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">機器人貼紙 3 張</text>
+<text x="840.0" y="412.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">大螢幕 S4</text>
+<rect x="840.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="990.0" y="585.6" font-size="16" fill="#1a1a1a" text-anchor="middle">沒有貼紙</text>
+<polyline points="1146.0,580 1204.0,580" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1210.0" y="430" width="300" height="300" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1360.0" y="574.0" font-size="16" fill="#1a1a1a" text-anchor="middle">人潮落在路上</text>
+<text x="1360.0" y="597.2" font-size="16" fill="#1a1a1a" text-anchor="middle">角落小字：示意</text>
+<text x="54" y="801.3" font-size="18" fill="#333333" text-anchor="start">網站全掛：改播示意影片（translate-v2 的影片）。範例判定與數量是假設。驗收：貼紙 6 種都能觸發效果。</text>
+</svg></figure><h2>圖 2　系統資料流</h2><figure><figcaption>2-1 系統資料流（骨架、事件卡、貼紙、預錄備案）</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">2 系統資料流｜鏡頭、事件卡、貼紙三路輸入，一個匯流點，大螢幕輸出</text>
+<text x="40" y="118.0" font-size="17" fill="#555" text-anchor="start">深灰＝系統；白框＝範例值（假設）；紅色＝預錄備案。手機不開鏡頭、不傳影片；兩城只傳關節數值與事件；全程不呼叫付費 API。</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">1/1</text>
+<rect x="20" y="150" width="270" height="96" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="155.0" y="180.4" font-size="16" fill="#ffffff" text-anchor="middle">造型庫</text>
+<text x="155.0" y="203.6" font-size="16" fill="#ffffff" text-anchor="middle">分層素材</text>
+<text x="155.0" y="226.8" font-size="16" fill="#ffffff" text-anchor="middle">帽 4、上衣 4 色、配件 3</text>
+<rect x="20" y="258" width="270" height="64" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="34" y="286.0" font-size="14" fill="#333333" text-anchor="start">ex. 2 形象</text>
+<text x="34" y="306.3" font-size="14" fill="#333333" text-anchor="start">先求夠用</text>
+<polyline points="155,322 155,358" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="320" y="150" width="270" height="96" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="455.0" y="180.4" font-size="16" fill="#ffffff" text-anchor="middle">訪客端筆電</text>
+<text x="455.0" y="203.6" font-size="16" fill="#ffffff" text-anchor="middle">鏡頭 → 本機姿態分析</text>
+<text x="455.0" y="226.8" font-size="16" fill="#ffffff" text-anchor="middle">13 關節，每秒 15 幀</text>
+<rect x="320" y="258" width="270" height="64" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="334" y="286.0" font-size="14" fill="#333333" text-anchor="start">ex. ≥15 幀／秒</text>
+<text x="334" y="306.3" font-size="14" fill="#333333" text-anchor="start">全身入鏡</text>
+<polyline points="455,322 455,358" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="150" width="270" height="96" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="755.0" y="180.4" font-size="16" fill="#ffffff" text-anchor="middle">在地人端</text>
+<text x="755.0" y="203.6" font-size="16" fill="#ffffff" text-anchor="middle">事件卡（每回合 3 張）</text>
+<text x="755.0" y="226.8" font-size="16" fill="#ffffff" text-anchor="middle">丟出後灰掉</text>
+<rect x="620" y="258" width="270" height="64" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="634" y="286.0" font-size="14" fill="#333333" text-anchor="start">ex. 點「下雨了」</text>
+<text x="634" y="306.3" font-size="14" fill="#333333" text-anchor="start">每回合最多 3 張</text>
+<polyline points="755,322 755,358" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="920" y="150" width="270" height="96" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1055.0" y="180.4" font-size="16" fill="#ffffff" text-anchor="middle">觀眾手機</text>
+<text x="1055.0" y="203.6" font-size="16" fill="#ffffff" text-anchor="middle">貼紙 6 種</text>
+<text x="1055.0" y="226.8" font-size="16" fill="#ffffff" text-anchor="middle">每人每回合 1 張</text>
+<rect x="920" y="258" width="270" height="64" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="934" y="286.0" font-size="14" fill="#333333" text-anchor="start">ex. 小龍 ＋ 時間</text>
+<text x="934" y="306.3" font-size="14" fill="#333333" text-anchor="start">10–20 支手機</text>
+<polyline points="1055,322 1055,358" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1220" y="150" width="270" height="96" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1355.0" y="180.4" font-size="16" fill="#ffffff" text-anchor="middle">主持控台</text>
+<text x="1355.0" y="203.6" font-size="16" fill="#ffffff" text-anchor="middle">開始、換邊、回預錄</text>
+<text x="1355.0" y="226.8" font-size="16" fill="#ffffff" text-anchor="middle">代按貼紙</text>
+<rect x="1220" y="258" width="270" height="64" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="1234" y="286.0" font-size="14" fill="#333333" text-anchor="start">ex. 開始訊號</text>
+<text x="1234" y="306.3" font-size="14" fill="#333333" text-anchor="start">兩城同時按</text>
+<polyline points="1355,322 1355,358" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="20" y="360" width="1490" height="76" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="765.0" y="391.625" font-size="17" fill="#ffffff" text-anchor="middle">匯流點（同一個中繼）：關節數值、事件卡、貼紙事件、開始訊號</text>
+<text x="765.0" y="416.275" font-size="17" fill="#ffffff" text-anchor="middle">筆電當區網伺服器，手機掃 QR 進入；備案：公用 PeerJS。兩城筆電之間用 WebRTC 互傳數值</text>
+<polyline points="135,436 135,480" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<polyline points="755,436 755,480" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="20" y="480" width="270" height="96" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="155.0" y="510.40000000000003" font-size="16" fill="#ffffff" text-anchor="middle">平滑＋人偶</text>
+<text x="155.0" y="533.6" font-size="16" fill="#ffffff" text-anchor="middle">關節→紙娃娃分層</text>
+<text x="155.0" y="556.8000000000001" font-size="16" fill="#ffffff" text-anchor="middle">走、停、拿、舉手</text>
+<polyline points="290,528 320,528" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="320" y="480" width="270" height="96" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="455.0" y="510.40000000000003" font-size="16" fill="#ffffff" text-anchor="middle">場景狀態</text>
+<text x="455.0" y="533.6" font-size="16" fill="#ffffff" text-anchor="middle">天氣、電車、腳踏車</text>
+<text x="455.0" y="556.8000000000001" font-size="16" fill="#ffffff" text-anchor="middle">事件立刻生效</text>
+<polyline points="590,528 620,528" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="620" y="480" width="270" height="96" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="755.0" y="510.40000000000003" font-size="16" fill="#ffffff" text-anchor="middle">大螢幕渲染</text>
+<text x="755.0" y="533.6" font-size="16" fill="#ffffff" text-anchor="middle">人偶＋事件＋貼紙</text>
+<text x="755.0" y="556.8000000000001" font-size="16" fill="#ffffff" text-anchor="middle">目標 ≥30 幀／秒</text>
+<polyline points="890,528 920,528" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="920" y="480" width="270" height="96" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1055.0" y="510.40000000000003" font-size="16" fill="#ffffff" text-anchor="middle">收格（35 秒）</text>
+<text x="1055.0" y="533.6" font-size="16" fill="#ffffff" text-anchor="middle">凍結、存收格資料</text>
+<text x="1055.0" y="556.8000000000001" font-size="16" fill="#ffffff" text-anchor="middle">標題：訪客選</text>
+<polyline points="1190,528 1220,528" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<rect x="1220" y="480" width="270" height="96" rx="4" fill="#8E9196" stroke="#6f7276" stroke-width="2"/>
+<text x="1355.0" y="510.40000000000003" font-size="16" fill="#ffffff" text-anchor="middle">一天拼接</text>
+<text x="1355.0" y="533.6" font-size="16" fill="#ffffff" text-anchor="middle">三格並排循環</text>
+<text x="1355.0" y="556.8000000000001" font-size="16" fill="#ffffff" text-anchor="middle">S6</text>
+<polyline points="455,436 455,480" fill="none" stroke="#000" stroke-width="3" marker-end="url(#fk)"/>
+<text x="20" y="606.0" font-size="18" fill="#D9453B" text-anchor="start" font-weight="700">備案（紅）</text>
+<rect x="20" y="626" width="270" height="84" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="155.0" y="662.375" font-size="15" fill="#7a1c14" text-anchor="middle">預錄骨架</text>
+<text x="155.0" y="684.125" font-size="15" fill="#7a1c14" text-anchor="middle">鏡頭失敗：13 段骨架 JSON</text>
+<rect x="320" y="626" width="270" height="84" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="455.0" y="662.375" font-size="15" fill="#7a1c14" text-anchor="middle">跨城斷線</text>
+<text x="455.0" y="684.125" font-size="15" fill="#7a1c14" text-anchor="middle">各播本地預錄、不同步</text>
+<rect x="620" y="626" width="270" height="84" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="755.0" y="662.375" font-size="15" fill="#7a1c14" text-anchor="middle">機器人事件與貼紙</text>
+<text x="755.0" y="684.125" font-size="15" fill="#7a1c14" text-anchor="middle">對岸人不足，標「示意」</text>
+<rect x="920" y="626" width="270" height="84" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="1055.0" y="662.375" font-size="15" fill="#7a1c14" text-anchor="middle">控台代按貼紙</text>
+<text x="1055.0" y="684.125" font-size="15" fill="#7a1c14" text-anchor="middle">手機連不上時</text>
+<rect x="1220" y="626" width="270" height="84" rx="4" fill="#FDE2E0" stroke="#D9453B" stroke-width="3"/>
+<text x="1355.0" y="662.375" font-size="15" fill="#7a1c14" text-anchor="middle">網站全掛</text>
+<text x="1355.0" y="684.125" font-size="15" fill="#7a1c14" text-anchor="middle">播示意影片</text>
+<polyline points="155,626 155,576" fill="none" stroke="#D9453B" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#fr)"/>
+<polyline points="755,626 755,576" fill="none" stroke="#D9453B" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#fr)"/>
+<text x="20" y="752.0" font-size="15" fill="#333" text-anchor="start">網址參數切角色：?role=visitor（訪客端）｜ local（在地人端）｜ player（觀眾手機）｜ screen（大螢幕）｜ host（主持控台）</text>
+<text x="20" y="773.75" font-size="15" fill="#333" text-anchor="start">手機只送「貼紙事件」，不開鏡頭；畫面上沒有真人影像。兩城同時感：用同一個開始訊號，不要求逐幀同步（差 2 秒內不影響）。</text>
+<text x="20" y="795.5" font-size="15" fill="#333" text-anchor="start">驗收：不開鏡頭、不連線也能單機跑完 3 回合；35 秒自動收格；畫面沒有分數、成功、失敗、排名。實測清單全部未實測（姿態 ≥15 幀、貼紙 2 秒內、畫面 ≥30 幀都是假設門檻）。</text>
+<text x="20" y="817.25" font-size="15" fill="#333" text-anchor="start">中繼待實測：A 筆電當區網伺服器、B PeerJS。展演場地網路、阿姆斯特丹現場人數與手機：目前未知。</text>
+</svg></figure><h2>圖 3　畫面流</h2><figure><figcaption>3-1 大螢幕 S1–S6</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">3 畫面流（1/3）大螢幕 S1–S6：全場看的，純顯示不操作</text>
+<text x="40" y="118.0" font-size="17" fill="#555" text-anchor="start">箭頭上方黑框＝切到下一個畫面的觸發。S2 到 S5 每回合重複一次，共 3 回合。</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">1/3</text>
+<text x="20" y="216.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">S1 等候</text>
+<rect x="20" y="230" width="232" height="230" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="136.0" y="327.40000000000003" font-size="16" fill="#1a1a1a" text-anchor="middle">QR 碼</text>
+<text x="136.0" y="350.6" font-size="16" fill="#1a1a1a" text-anchor="middle">兩城時鐘與人數</text>
+<text x="136.0" y="373.8" font-size="16" fill="#1a1a1a" text-anchor="middle">造型人偶待機</text>
+<polyline points="254,345 280,345" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="182" y="128" width="170" height="52" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="267.0" y="158.9" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">主持按「開始」</text>
+<polyline points="267,180 267,333" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="282" y="216.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">S2 開格</text>
+<rect x="282" y="230" width="232" height="230" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="398.0" y="327.40000000000003" font-size="16" fill="#1a1a1a" text-anchor="middle">標題＋目標</text>
+<text x="398.0" y="350.6" font-size="16" fill="#1a1a1a" text-anchor="middle">場景、訪客形象</text>
+<text x="398.0" y="373.8" font-size="16" fill="#1a1a1a" text-anchor="middle">底部：一天的格子</text>
+<polyline points="516,345 542,345" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="444" y="128" width="170" height="52" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="529.0" y="158.9" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">在地人丟事件卡</text>
+<polyline points="529,180 529,333" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="544" y="216.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">S3 事件發生</text>
+<rect x="544" y="230" width="232" height="230" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="660.0" y="327.40000000000003" font-size="16" fill="#1a1a1a" text-anchor="middle">下雨／電車／單車</text>
+<text x="660.0" y="350.6" font-size="16" fill="#1a1a1a" text-anchor="middle">訪客頭上「？」</text>
+<text x="660.0" y="373.8" font-size="16" fill="#1a1a1a" text-anchor="middle">訪客應對</text>
+<polyline points="778,345 804,345" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="706" y="128" width="170" height="52" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="791.0" y="158.9" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">觀眾點貼紙</text>
+<polyline points="791,180 791,333" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="806" y="216.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">S4 貼紙亂入</text>
+<rect x="806" y="230" width="232" height="230" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="922.0" y="327.40000000000003" font-size="16" fill="#1a1a1a" text-anchor="middle">全場貼紙飛入</text>
+<text x="922.0" y="350.6" font-size="16" fill="#1a1a1a" text-anchor="middle">小龍、風車…</text>
+<text x="922.0" y="373.8" font-size="16" fill="#1a1a1a" text-anchor="middle">貼紙計數</text>
+<polyline points="1040,345 1066,345" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="968" y="128" width="170" height="52" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1053.0" y="158.9" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">倒數到 0（自動）</text>
+<polyline points="1053,180 1053,333" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="1068" y="216.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">S5 收格</text>
+<rect x="1068" y="230" width="232" height="230" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1184.0" y="327.40000000000003" font-size="16" fill="#1a1a1a" text-anchor="middle">場景縮進底部</text>
+<text x="1184.0" y="350.6" font-size="16" fill="#1a1a1a" text-anchor="middle">「一天」的一格</text>
+<text x="1184.0" y="373.8" font-size="16" fill="#1a1a1a" text-anchor="middle">標題：撐傘遇見…</text>
+<polyline points="1302,345 1328,345" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1230" y="128" width="170" height="52" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1315.0" y="158.9" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">按「換邊」或第 3 回合後</text>
+<polyline points="1315,180 1315,333" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="1330" y="216.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">S6 結尾頁</text>
+<rect x="1330" y="230" width="232" height="230" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1446.0" y="327.40000000000003" font-size="16" fill="#1a1a1a" text-anchor="middle">三格並排循環</text>
+<text x="1446.0" y="350.6" font-size="16" fill="#1a1a1a" text-anchor="middle">早上｜中午｜晚上</text>
+<text x="1446.0" y="373.8" font-size="16" fill="#1a1a1a" text-anchor="middle">每格標題</text>
+<text x="34" y="547.95" font-size="17" fill="#333333" text-anchor="start">回復方式：S5 後主持按「換邊」回 S1；S6 結束 15 秒後回 S1 待機。（設計，待組員確認）</text>
+<rect x="20" y="600" width="1560" height="170" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="34" y="630.0" font-size="16" fill="#333333" text-anchor="start">可操作的元件：大螢幕沒有；只有主持控台有常駐按鈕。</text>
+<text x="34" y="653.2" font-size="16" fill="#333333" text-anchor="start">S3 的事件與 S4 的貼紙在 5–35 秒內可同時發生；貼紙荒謬亂入，事件卡是真實事件，視覺要分得開。</text>
+<text x="34" y="676.4" font-size="16" fill="#333333" text-anchor="start">不顯示分數、成功、失敗或排名；到達目標只是收格。色彩：橘＝阿姆斯特丹、藍＝高雄。</text>
+<text x="34" y="699.6" font-size="16" fill="#333333" text-anchor="start">阿姆斯特丹側改播預錄時，S2、S3 角落標「預錄」或「示意」。人偶與拼貼風格待定。</text>
+</svg></figure><figure><figcaption>3-2 訪客、在地人、觀眾手機</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">3 畫面流（2/3）三種操作端：黃色＝這一刻可以點的</text>
+<text x="40" y="118.0" font-size="17" fill="#555" text-anchor="start">左：訪客端筆電（造型、走位預覽）；中：在地人端（事件卡）；右：觀眾手機（貼紙）。三端各自獨立，不依序。</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">2/3</text>
+<text x="24" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">訪客端 L1 造型</text>
+<rect x="24" y="250" width="200" height="370" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="124.0" y="280.0" font-size="16" fill="#1a1a1a" text-anchor="middle">選帽子、上衣、配件</text>
+<rect x="38" y="570" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="124.0" y="591.25" font-size="15" fill="#1a1a1a" text-anchor="middle">確定造型</text>
+<rect x="38" y="526" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="124.0" y="547.25" font-size="15" fill="#1a1a1a" text-anchor="middle">漁夫帽　橘色　圍巾</text>
+<polyline points="226,435 284,435" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="175" y="140" width="160" height="56" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="255.0" y="172.9" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">點「確定造型」</text>
+<polyline points="255,196 255,425" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="286" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">訪客端 L2 走位</text>
+<rect x="286" y="250" width="200" height="370" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="386.0" y="417.40000000000003" font-size="16" fill="#1a1a1a" text-anchor="middle">小窗：骨架</text>
+<text x="386.0" y="440.6" font-size="16" fill="#1a1a1a" text-anchor="middle">（無真人影像）</text>
+<text x="386.0" y="463.8" font-size="16" fill="#1a1a1a" text-anchor="middle">狀態：可動</text>
+<text x="548" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">在地人端 E1 事件卡</text>
+<rect x="548" y="250" width="200" height="370" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="648.0" y="280.0" font-size="16" fill="#1a1a1a" text-anchor="middle">你手上的事件卡</text>
+<rect x="562" y="570" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="648.0" y="591.25" font-size="15" fill="#1a1a1a" text-anchor="middle">腳踏車衝來</text>
+<rect x="562" y="526" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="648.0" y="547.25" font-size="15" fill="#1a1a1a" text-anchor="middle">電車來了</text>
+<rect x="562" y="482" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="648.0" y="503.25" font-size="15" fill="#1a1a1a" text-anchor="middle">下雨了</text>
+<polyline points="750,435 808,435" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="699" y="140" width="160" height="56" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="779.0" y="172.9" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">點一張事件卡</text>
+<polyline points="779,196 779,425" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="810" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">在地人端 E2 已丟</text>
+<rect x="810" y="250" width="200" height="370" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="910.0" y="429.0" font-size="16" fill="#1a1a1a" text-anchor="middle">下雨了　已丟（灰）</text>
+<text x="910.0" y="452.2" font-size="16" fill="#1a1a1a" text-anchor="middle">其餘可丟</text>
+<text x="1072" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">觀眾手機 P1 貼紙</text>
+<rect x="1072" y="250" width="200" height="370" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="1172.0" y="280.0" font-size="16" fill="#ffffff" text-anchor="middle">6 個貼紙，點一次</text>
+<rect x="1086" y="570" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1172.0" y="591.25" font-size="15" fill="#1a1a1a" text-anchor="middle">咖啡</text>
+<rect x="1086" y="526" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1172.0" y="547.25" font-size="15" fill="#1a1a1a" text-anchor="middle">鬱金香</text>
+<rect x="1086" y="482" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1172.0" y="503.25" font-size="15" fill="#1a1a1a" text-anchor="middle">小龍</text>
+<rect x="1086" y="438" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1172.0" y="459.25" font-size="15" fill="#1a1a1a" text-anchor="middle">人潮</text>
+<rect x="1086" y="394" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1172.0" y="415.25" font-size="15" fill="#1a1a1a" text-anchor="middle">風</text>
+<rect x="1086" y="350" width="172" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="1172.0" y="371.25" font-size="15" fill="#1a1a1a" text-anchor="middle">傘</text>
+<polyline points="1274,435 1332,435" fill="none" stroke="#000" stroke-width="3" marker-end="url(#hk)"/>
+<rect x="1223" y="140" width="160" height="56" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1303.0" y="172.9" font-size="14" fill="#000000" text-anchor="middle" font-weight="700">點一張貼紙</text>
+<polyline points="1303,196 1303,425" fill="none" stroke="#000" stroke-width="2" marker-end="url(#fk)"/>
+<text x="1334" y="236.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">觀眾手機 P2 已貼</text>
+<rect x="1334" y="250" width="200" height="370" rx="14" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="1434.0" y="280.0" font-size="16" fill="#ffffff" text-anchor="middle">已貼：小龍</text>
+<text x="1434.0" y="303.2" font-size="16" fill="#ffffff" text-anchor="middle">下回合解鎖</text>
+<rect x="1400.0" y="580" width="68" height="26" rx="14" fill="#555555" stroke="#555555" stroke-width="1"/>
+<text x="1434.0" y="597.9" font-size="14" fill="#ffffff" text-anchor="middle">鎖定</text>
+<text x="38" y="699.0" font-size="16" fill="#333333" text-anchor="start">回復方式：造型確定前可改；E2 丟出的卡灰掉不可重丟，下回合三張恢復；P2 鎖定到下回合。L2 在收格後顯示「已收格」。關掉頁面重掃 QR 即回到目前狀態。（設計，待組員確認）</text>
+<text x="38" y="722.2" font-size="16" fill="#333333" text-anchor="start">待定：事件卡內容（規格列 5 張、每回合 3 張）、造型確定後是否可改、第 3 回合誰當訪客。</text>
+</svg></figure><figure><figcaption>3-3 主持控台與備案提示</figcaption><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK TC','Noto Sans TC','WenQuanYi Zen Hei','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="fk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#000"/></marker>
+<marker id="hk" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#000" stroke-width="2"/></marker>
+<marker id="fr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#D9453B"/></marker>
+<marker id="hr" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#D9453B" stroke-width="2"/></marker>
+<marker id="fg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#777"/></marker>
+<marker id="hg" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#777" stroke-width="2"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="28" width="980" height="62" rx="4" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="54" y="68.1" font-size="26" fill="#000000" text-anchor="start" font-weight="700">3 畫面流（3/3）主持控台 H1、鏡頭不可用提示、預錄標示</text>
+<text x="40" y="118.0" font-size="17" fill="#555" text-anchor="start">主持控台常駐按鈕；備案畫面一律標「預錄」或「示意」，不假裝是真人。</text>
+<text x="40" y="880.0" font-size="13" fill="#777" text-anchor="start">版本 v7 · 2026-12-20 · 範例值只為說明，不是定案　｜　藍灰＝角色　黑框＝觸發　深灰＝系統動作　白／黑＝使用者看到的畫面　黃＝可操作　灰鎖＝鎖定　紅＝失敗備案　虛線框＝待定</text>
+<text x="1560" y="60.0" font-size="18" fill="#777" text-anchor="end">3/3</text>
+<text x="30" y="186.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">H1 主持控台</text>
+<rect x="30" y="200" width="460" height="400" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="260.0" y="230.0" font-size="16" fill="#1a1a1a" text-anchor="middle">● 直播　（右上角小燈）</text>
+<text x="260.0" y="253.2" font-size="16" fill="#1a1a1a" text-anchor="middle">第 2 回合 / 3　倒數 12 秒</text>
+<text x="260.0" y="276.4" font-size="16" fill="#1a1a1a" text-anchor="middle">貼紙 12 張　事件 1 次</text>
+<rect x="44" y="550" width="432" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="260.0" y="571.25" font-size="15" fill="#1a1a1a" text-anchor="middle">代按貼紙</text>
+<rect x="44" y="506" width="432" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="260.0" y="527.25" font-size="15" fill="#1a1a1a" text-anchor="middle">回預錄</text>
+<rect x="44" y="462" width="432" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="260.0" y="483.25" font-size="15" fill="#1a1a1a" text-anchor="middle">換邊</text>
+<rect x="44" y="418" width="432" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="260.0" y="439.25" font-size="15" fill="#1a1a1a" text-anchor="middle">開始</text>
+<text x="550" y="186.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">L3 鏡頭不可用（訪客端）</text>
+<rect x="550" y="200" width="460" height="400" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="780.0" y="230.0" font-size="16" fill="#1a1a1a" text-anchor="middle">鏡頭不可用</text>
+<text x="780.0" y="253.2" font-size="16" fill="#1a1a1a" text-anchor="middle">改播預錄骨架</text>
+<text x="780.0" y="276.4" font-size="16" fill="#1a1a1a" text-anchor="middle">標籤：預錄</text>
+<rect x="564" y="550" width="432" height="32" rx="4" fill="#FFE98A" stroke="#D9B400" stroke-width="2"/>
+<text x="780.0" y="571.25" font-size="15" fill="#1a1a1a" text-anchor="middle">重試鏡頭</text>
+<text x="1070" y="186.0" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="700">S3 預錄標示（大螢幕角落）</text>
+<rect x="1070" y="200" width="460" height="400" rx="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1300.0" y="382.40000000000003" font-size="16" fill="#1a1a1a" text-anchor="middle">形象照預錄動作走</text>
+<text x="1300.0" y="405.6" font-size="16" fill="#1a1a1a" text-anchor="middle">角落小字：預錄</text>
+<text x="1300.0" y="428.8" font-size="16" fill="#1a1a1a" text-anchor="middle">（機器人貼紙：示意）</text>
+<rect x="30" y="640" width="1540" height="150" rx="4" fill="#ffffff" stroke="#b5b5b5" stroke-width="1"/>
+<text x="44" y="670.0" font-size="16" fill="#333333" text-anchor="start">回復方式：鏡頭恢復後按「重試鏡頭」，下一回合自動回到即時；主持控台可隨時手動切回直播。</text>
+<text x="44" y="693.2" font-size="16" fill="#333333" text-anchor="start">失敗路徑：對岸人不足或斷線 → 預錄事件卡與機器人（示意）；手機連不上 → 代按貼紙；網站全掛 → 播示意影片。</text>
+<text x="44" y="716.4" font-size="16" fill="#333333" text-anchor="start">待定：預錄骨架來源（gesture-proto/v5 的 13 段是否夠用）、阿姆斯特丹側人數。</text>
+</svg></figure></body></html>

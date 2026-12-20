@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><title>造型庫示範</title><body style="margin:0;background:#222"><canvas id=c width=1920 height=1080 style="width:100%"></canvas>
+<script src=runtime/motions.js></script><script src=runtime/avatar.js></script><script>
+// 開法：在 avatar-kit 資料夾 python3 -m http.server 8000，開 http://localhost:8000/demo.html?scene=ams&motion=umb&t=0.5
+const q=new URLSearchParams(location.search),sc=q.get('scene')||'ams',mo=q.get('motion')||'umb',t0=parseFloat(q.get('t')||'0.5');
+const ctx=document.getElementById('c').getContext('2d');
+const im=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
+(async()=>{const kit=await AvatarKit.load('.');const [far,mid,near]=await Promise.all(['far','mid','near'].map(l=>im(`scenes/${sc}_morning_${l}.png`)));
+ const cfgs={khh:{city:'khh',head:1,hat:3,torso:1,arm:1,leg:1,hand:1,foot:1,prop:1},ams:{city:'ams',head:1,hat:1,torso:2,arm:1,leg:1,hand:1,foot:1,prop:3}};
+ const draw=async t=>{ctx.drawImage(far,0,0);ctx.drawImage(mid,0,0);
+  const S=400,j=MOTIONS[mo].f(t);const place=(cx,cy)=>{const o={};for(const k in j)o[k]=[cx+j[k][0]*S,cy+j[k][1]*S];return o};
+  // 腳底落在地面線 y=900：髖部 y = 900 - 0.44*S
+  await kit.draw(ctx,place(520,900-0.44*S),cfgs.khh,{});await kit.draw(ctx,place(1250,900-0.44*S),cfgs.ams,{});ctx.drawImage(near,0,0)};
+ await draw(t0);document.title='done';
+ if(!q.get('t'))(function loop(t){draw(t/1000);requestAnimationFrame(loop)})(0)})();
+</script>

@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>比手畫腳 v6｜手機</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#0d1030;color:#fff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 16px 4px;display:flex;justify-content:space-between;font-size:15px;opacity:.85}
+#mini{margin:0 16px;height:46px;position:relative}#mini:before{content:"";position:absolute;left:12px;right:12px;top:15px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,#fff6 0 7px,transparent 7px 14px)}
+#mini i{position:absolute;top:5px;width:24px;height:24px;border-radius:50%;border:3px solid #f6f0e2;transition:left 1.2s}#m1{background:#ff3d9a}#m2{background:#2f8fff}
+#mini span{position:absolute;left:0;right:0;top:30px;text-align:center;font-size:12px;opacity:.7}
+main{flex:1;display:flex;flex-direction:column;padding:8px 16px 20px;gap:12px}.join{justify-content:center}
+h1{font-size:26px;margin:8px 0}p{margin:0;opacity:.85}
+input{font-size:20px;padding:14px;border-radius:12px;border:0;width:100%}
+.btn{border:0;border-radius:16px;padding:18px;font-size:22px;font-weight:800;color:#fff}
+#opts{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}#opts.two{grid-template-columns:1fr}
+.o{border:0;border-radius:20px;color:#fff;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;min-height:150px;transition:opacity .2s,transform .2s}
+.o .l{font-size:22px;opacity:.75}.o .t{font-size:34px}.o0{background:#d6304a}.o1{background:#2b6fd6}.o2{background:#d6a31c;color:#241a00}.o3{background:#2a9d5c}
+.two .o .t{font-size:44px}.o.dim{opacity:.25}.o.pick{box-shadow:0 0 0 5px #fff}.o.ok{box-shadow:0 0 0 6px #fff,0 0 30px #fff8}
+#bar{height:10px;border-radius:6px;background:#ffffff22;overflow:hidden}#bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd84d,#ff6a4d)}
+.big{font-size:50px;font-weight:900;text-align:center;margin:10px 0 0}.center{text-align:center}
+.paper{background:#f6f0e2;color:#1b1b1b;padding:16px;border-radius:4px;transform:rotate(-.8deg);box-shadow:3px 6px 10px #0008;text-align:center}.paper b{font-size:30px;display:block;margin-bottom:4px}
+.poster{background:#e9dfc6;color:#1b1b1b;border-radius:4px;padding:12px;box-shadow:4px 8px 14px #000a}
+.poster h3{margin:0 0 8px;font-size:20px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{height:68px;border:4px solid #fff;display:flex;align-items:center;justify-content:center;flex-direction:column;font-weight:900;font-size:16px;box-shadow:2px 3px 4px #0005;transform:rotate(var(--r))}.tile small{font-size:12px;opacity:.8}.tile.e{border:2px dashed #b9ab86;box-shadow:none;color:#b9ab86}
+</style>
+<body><header><span id="who"></span><span id="sc"></span></header><div id="mini"><i id="m1"></i><i id="m2"></i><span id="dt"></span></div><main id="m"></main>
+<script src="core/game.js"></script><script src="core/net.js"></script>
+<script>
+const $ = id => document.getElementById(id), M = $('m');
+const pid = localStorage.pid || (localStorage.pid = Math.random().toString(36).slice(2, 9));
+let name = localStorage.pname || '', st = null, my = null, myRound = 0, joined = false;
+const send = m => Net.send(Object.assign({ id: pid }, m));
+function join() { name = ($('nm') ? $('nm').value : name).trim() || name; localStorage.pname = name; joined = true; send({ t: 'join', name }); draw(); }
+function pick(c) { if (my != null || st.phase !== 'watch') return; my = c; myRound = st.round; send({ t: 'vote', c }); if (navigator.vibrate) navigator.vibrate(30); draw(); }
+const COLS = ['#ffe14d', '#ff9ec7', '#9fe3d6', '#a9c8ff', '#ffc08a', '#d4f08a', '#e6b3ff'];
+function posterHTML(n) { let h = ''; for (let i = 0; i < 7; i++) { const p = st.patches[i]; h += p ? `<div class="tile" style="background:${COLS[i]};--r:${(i % 3 - 1) * 2}deg">${p.label}<small>${p.n} 人</small></div>` : '<div class="tile e">?</div>'; } return `<div class="poster"><h3>共同海報　${st.patches.reduce((a, p) => a + p.n, 0)} 片</h3><div class="tiles">${h}</div></div>`; }
+function saveCard() { // 存下結果卡（PNG，本機產生，不上傳）
+  const c = document.createElement('canvas'); c.width = 720; c.height = 960; const x = c.getContext('2d'); x.fillStyle = '#e9dfc6'; x.fillRect(0, 0, 720, 960); x.fillStyle = '#1b1b1b'; x.font = '900 52px sans-serif'; x.fillText('高雄 × 阿姆斯特丹', 40, 90); x.font = '700 34px sans-serif'; x.fillText('我們一起走近了 ' + st.dist + '%', 40, 150);
+  st.patches.forEach((p, i) => { const X = 40 + (i % 2) * 330, Y = 200 + Math.floor(i / 2) * 150; x.save(); x.translate(X + 150, Y + 55); x.rotate((i % 3 - 1) * .04); x.fillStyle = COLS[i]; x.fillRect(-150, -55, 300, 110); x.strokeStyle = '#fff'; x.lineWidth = 8; x.strokeRect(-150, -55, 300, 110); x.fillStyle = '#1b1b1b'; x.font = '900 38px sans-serif'; x.textAlign = 'center'; x.fillText(p.label, 0, 0); x.font = '700 24px sans-serif'; x.fillText(p.n + ' 人貼上', 0, 40); x.restore(); });
+  x.font = '700 40px sans-serif'; x.textAlign = 'left'; x.fillText((name || '我') + ' 貼了 ' + (st.players[pid] ? st.players[pid].patches : 0) + ' 片', 40, 900);
+  const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'poster.png'; a.click();
+}
+function draw() {
+  const me = st && st.players[pid]; $('who').textContent = name; $('sc').textContent = me ? '我貼了 ' + me.patches + ' 片' : '';
+  if (st) { const p = st.dist / 2; $('m1').style.left = `calc((100% - 24px) * ${p / 100})`; $('m2').style.left = `calc((100% - 24px) * ${(100 - p) / 100})`; $('dt').textContent = '距離 ' + st.dist + '%'; }
+  if (!joined) { M.innerHTML = '<h1>比手畫腳</h1><p>看大螢幕上的動作，和另一座城市一起玩</p><input id="nm" placeholder="你的暱稱" value="' + name + '" maxlength="10"><button class="btn" style="background:#2b6fd6" onclick="join()">加入遊戲</button>'; M.className = 'join'; return; }
+  M.className = '';
+  if (!st) { M.innerHTML = '<p class="center">連線中…</p>'; return; }
+  if (!st.players[pid]) send({ t: 'join', name });
+  if (st.round !== myRound && st.phase === 'watch') my = null;
+  if (st.phase === 'lobby') { M.innerHTML = '<h1 class="center">已加入 ✓</h1><p class="center">等大螢幕開始<br>目前 ' + Object.keys(st.players).length + ' 人</p>'; return; }
+  if (st.phase === 'intro') { M.innerHTML = `<div class="paper" style="margin-top:8vh"><b>${st.introTitle}</b>${st.introPhone}</div>`; return; }
+  if (st.phase === 'finale') { M.innerHTML = `<div class="paper"><b>${st.unlocked ? '兩城相遇了！' : '差一點相遇'}</b>${st.unlocked ? '一起做「乾杯」' : '再合演一次'}</div>${posterHTML()}<p class="center">你貼了 ${me ? me.patches : 0} 片</p><button class="btn" style="background:#2b6fd6" onclick="saveCard()">存下結果卡</button>`; return; }
+  const left = Math.max(0, Math.round((st.endsAt - st.now - (Date.now() - st.rx)) / 1000)), two = st.mode !== 'guess';
+  if (st.phase === 'watch' && !st.open) { M.innerHTML = '<p class="center" style="margin-top:26vh;font-size:26px">看大螢幕<br>線索拼貼中…<br><span style="font-size:18px">選項馬上出現</span></p>'; return; }
+  const ask = { guess: '看大螢幕，選一個答案', bet: '對岸會猜中嗎？', pick: '同一個動作，哪邊是高雄？' }[st.mode], cls = i => st.mode === 'bet' ? (i ? 'o1' : 'o3') : st.mode === 'pick' ? (i ? 'o1' : 'o0') : 'o' + i;
+  if (st.phase === 'watch') {
+    M.innerHTML = `<div id="bar"><i style="width:${left / Game.WATCH_SEC * 100}%"></i></div><p class="center">${my == null ? ask + '（剩 ' + left + ' 秒）' : '已送出，等其他人…'}</p><div id="opts" class="${two ? 'two' : ''}">` +
+      st.options.map((o, i) => `<button class="o ${cls(i)} ${my == null ? '' : (my === i ? 'pick' : 'dim')}" onclick="pick(${i})">${st.mode === 'guess' ? '<span class=l>' + Game.LETTERS[i] + '</span>' : ''}<span class=t>${o}</span></button>`).join('') + '</div>'; return;
+  }
+  const ok = my === st.answer, voted = my != null, word = st.mode === 'bet' ? ['押中！', '押錯了'] : st.mode === 'pick' ? ['看對了！', '看走眼'] : ['答對！', '差一點'];
+  const extra = st.mode === 'bet' ? `對岸答：${st.opp.text}（${st.opp.hit ? '猜中' : '猜錯'}）` : st.mode === 'pick' ? `A＝${st.flip ? '阿姆斯特丹' : '高雄'}，B＝${st.flip ? '高雄' : '阿姆斯特丹'}` : `答案：${st.label}`;
+  M.innerHTML = `<div class="big">${!voted ? '沒作答' : ok ? word[0] : word[1]}</div><p class="center">${extra}</p>` +
+    (voted && ok ? `<div class="paper"><b>貼了一片「${st.label}」</b>到共同海報</div>` : '<div class="paper"><b>這片沒貼上</b>下一題再來</div>') +
+    `<p class="center" style="font-size:22px">距離條 ${st.dist}%　<b style="color:#ffe14d">+${st.distGain}%</b>（全場 ${Math.round(st.tally.reduce((a, b, i) => a + (i === st.answer ? b : 0), 0) / Math.max(1, Object.keys(st.players).length) * 100)}% 答對）</p>` + posterHTML();
+}
+(async () => { await Net.init(); Net.onState(s => { st = s; st.rx = Date.now(); if (st.phase === 'lobby') { my = null; myRound = 0; } draw(); }); if (name) joined = true; draw(); setInterval(() => st && st.phase === 'watch' && draw(), 500); })();
+</script></html>
