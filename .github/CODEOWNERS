@@ -7,3 +7,13 @@
 /00_docs/proposal/concept-v1/   @nidr3st
 /00_docs/proposal/archive/ @nidr3st
 /05_prototypes-archive/    @nidr3st
+# 玩法、流程、連線、題庫（美術接手時的已定稿範圍，見 00_docs/HANDOFF-ART.md）：由 @nidr3st 審核
+/00_docs/proposal/        @nidr3st
+/00_docs/flowcharts/      @nidr3st
+/01_proto-web/core/       @nidr3st
+/01_proto-web/data/       @nidr3st
+/01_proto-web/clips/      @nidr3st
+/01_proto-web/vendor/     @nidr3st
+/01_proto-web/tools/      @nidr3st
+/01_proto-web/*.html      @nidr3st
+/04_tools/                @nidr3st
