@@ -2,11 +2,15 @@
 日期：2026-12-20。標記：【已查證】＝讀到文件／資料；【已實測】＝我實際跑過；【推測】＝合理判斷但沒資料；【待實機】＝要你用手機測。
 本次**沒有實機**，所以沒有任何「已實測」的手機結論，只有測試頁等你測。
 
-## 1 震動 Vibration API
-- iOS Safari：**不支援**。caniuse 列 Safari iOS 3.2 到 27.3 全部不支援【已查證，caniuse，2026-12-20】。
-- Android Chrome：支援（caniuse 列 Chrome Android 159 支援）【已查證】。Firefox Android 列為不支援（162）；Samsung Internet 支援。
-- 條件：MDN 寫要「使用者已互動過頁面」才會震；裝置在靜音或勿擾模式可能不震；沒有震動硬體時呼叫無效但不報錯，回傳 true/false 不代表真的有震【已查證，MDN】。
-- 結論：iPhone 一定沒有震動，震動只能當 Android 加分，不能當提示的唯一手段（approach.md 已這樣寫，查證後維持）。MDN 的相容表在我這邊讀不到，Chrome Android 實際版本與靜音行為【待實機】。
+## 1 震動／觸覺
+- **Vibration API**：iOS Safari 不支援（caniuse 列到 iOS 27.3 都沒有）【已查證，2026-12-20】；已用 iPhone 實測 `navigator.vibrate` 不存在【已實測】。Android Chrome 支援，Firefox Android 不支援，Samsung Internet 支援【已查證】。需使用者已互動過頁面；靜音／勿擾下可能不震；pattern 是「震、停、震、停…」的毫秒陣列，傳新的會中斷舊的，傳 0 或空陣列取消，過長會被截斷【已查證，MDN】。Chrome 單段與總長的上限數字沒查到【待實機】。
+- **iPhone 觸覺的網頁做法（非標準，利用漏洞性質的副作用）**：Safari 17.4 新增 `<input type="checkbox" switch>`，使用者切換時會有觸覺【已查證：WebKit 部落格說明 switch 於 17.4 出現；觸覺行為見開源專案 ios-haptics 與 web-haptics 的說明】。社群做法是在畫面上放一個看不見的 switch，用 `label.click()` 讓它切換【已查證，同上】。
+- **限制**：①WebKit Bug 285120：原本可由 JS 直接觸發、不需使用者操作，2025-01 已修，改成需要使用者啟動（user activation）才會有觸覺【已查證，WebKit Bugzilla】。所以只能在使用者手指點下的當下附近觸發；「延遲後」「拖曳中」「收到對方訊息時」能否觸發，沒有資料，**歸【待實機】**（測試頁 B 延遲、C 拖曳兩項就是測這個）。②ios-haptics 的說明寫「iOS 26.5 已被 Apple 修補」（網頁快取版，2026-12-20 讀取，**未獨立驗證**），若屬實則更新後的 iPhone 會失效。③這不是正式 API，Apple 隨時可能改。④強度與長短不能控制，只有「一下喀」；多下用連續點擊拼，間隔過短可能糊在一起【推測】。
+- **非 Web 的路徑**：
+  - 加到主畫面的 PWA：仍是 WebKit，沒有 `navigator.vibrate`；switch 做法應同樣可用也同樣受限【推測，待實機】。
+  - Capacitor 包殼 + `@capacitor/haptics`（`impact`、`notification`、`vibrate`）：真的呼叫原生 Taptic Engine，可在沒有手勢時觸發【已查證，Capacitor 官方文件；其授權頁面沒寫，我印象是 MIT，未查證】。成本：需要 Mac 與 Xcode 才能打包 iPhone 版；裝到自己的 iPhone 用免費 Apple ID 簽署可行但憑證約 7 天到期；上架 App Store 或 TestFlight 要 Apple 開發者帳號（付費，這是我的既有知識，未再查證）。與「只開網址就能玩」的方向衝突，**只建議當展演當天備案，不當主線**。
+- 建議：震動只當加分。Android 用 `navigator.vibrate`，iPhone 用 switch 做法並在使用者點擊／按住時才觸發；兩者都失敗時畫面（紙線打結、光）仍要完整表達。不要把必要資訊放在震動。
+- 測試頁 `01_proto-web/tech/phone-check/index.html` 的「1 震動／觸覺」有 A 基準（直接點原生開關）、B 按鈕觸發（一下、兩下、五下、延遲 3 秒）、C 拖曳中觸發，每項都請回答有沒有感覺，結果會寫進「複製回報」。
 
 ## 2 傾斜 DeviceOrientation / DeviceMotion
 - `DeviceOrientationEvent.requestPermission()` 要求 **HTTPS**，且必須由**點擊等使用者動作**直接呼叫；沒有動作會 NotAllowedError，回傳 granted 或 denied【已查證，MDN】。
@@ -58,7 +62,7 @@
 6. 時間點：展演當天附近的時段（兩地的網路忙碌程度不同）。
 
 ## 要你用實機測的步驟
-測試頁：`01_proto-web/phone-check.html`；網址 https://nidr3st.github.io/tnda-signifier-charades/01_proto-web/phone-check.html
+測試頁：`01_proto-web/phone-check.html`；網址 https://nidr3st.github.io/tnda-signifier-charades/01_proto-web/tech/phone-check/index.html
 1. iPhone 與 Android 各一支，各自開頁：
    - 震動：按「震 300ms」，回答有沒有感覺。
    - 傾斜：按「開啟傾斜感測」，iPhone 會跳授權；左右傾，看 gamma 範圍與 Hz。再試按「不允許」後能否重來。
@@ -67,6 +71,12 @@
 3. 每支手機按「複製回報」貼回討論串。
 
 ## 來源（讀取日期 2026-12-20）
+- WebKit：An HTML Switch Control https://webkit.org/blog/15054/an-html-switch-control/
+- WebKit Bug 285120（switch 觸覺需使用者啟動）：https://bugs.webkit.org/show_bug.cgi?id=285120
+- ios-haptics 說明：https://unpkg.com/ios-haptics@3.1.1/README.md
+- web-haptics-polyfill（MIT）：https://doublej.github.io/web-haptics-polyfill/
+- Capacitor Haptics：https://capacitorjs.com/docs/apis/haptics
+- w3c/vibration 郵件列表通知（提及 web-haptics 作 iOS 做法）：https://lists.w3.org/Archives/Public/public-device-apis-log/2026Mar/0000.html
 - caniuse Vibration API：https://caniuse.com/vibration
 - MDN Navigator.vibrate：https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate
 - MDN DeviceOrientationEvent.requestPermission：https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent/requestPermission_static
