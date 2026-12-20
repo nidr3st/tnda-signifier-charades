@@ -9,6 +9,7 @@
 | 00_docs/proposal/meaning-v1/、archive/*（示意圖、截圖、影片） | 圖／影片 | 本專案自製 | 本專案自有 | 是 | 否 | 示意用 |
 | 01_proto-web/demo（mp4） | 影片 | 本專案錄製 | 本專案自有 | 是 | 否 | |
 | 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | |
+| 00_docs/research/ux-review-v1/images/（9 張問題板與介面設計示意） | 圖 | 本專案自製，場景與化身用自畫造型庫，無第三方截圖 | 本專案自有 | 是 | 否（審查示意） | UX 審查 |
 | 01_proto-web/assets/avatar-kit/ | 圖 | 同造型庫 | 本專案自有 | 是 | 是 | |
 | 00_docs/proposal/script-v1/images/ | 圖 | 本專案自製（Python PIL 示意圖，無外部素材） | 本專案自有 | 是 | 否 | 劇本示意 |
 | 00_docs/research/net-backup/images/（5 張連線說明圖） | 圖 | 本專案自製（Python PIL 繪製，無外部素材，字型文泉驛正黑僅用於繪製） | 本專案自有 | 是 | 否 | 連線備案說明用 |
