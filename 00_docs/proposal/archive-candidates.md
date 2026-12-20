@@ -3,4 +3,4 @@
 
 **已刪**：舊原型 v1–v8、v10、concept-ab、事件卡題庫、各版 demo 影片（`05_prototypes-archive/`，只留摘要 README）；比手畫腳題庫 `02_gesture-bank/`；流程圖 v3–v8；美術舊探索圖與頭像 v1–v3；舊示意圖（translate、sensing-gif、minimal、moment、visitor、city-rules）；handoff-v1／v2；meaning-v1 的版本迭代圖。
 
-**保留在 `proposal/archive/`**：`spec-v5/`（舊規格）、`kahoot-diff-and-pacing.md`（與 Kahoot 差異的討論）、`story-card-ref/`（參考分析文字）、`status-audit-2026-12-20.md`。
+`proposal/archive/` 整個資料夾（spec-v5、Kahoot 差異討論、參考分析、狀態稽核）也已刪除；否決理由已濃縮在根目錄 `VERSIONS.md` 的玩法時間線。
