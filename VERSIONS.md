@@ -6,14 +6,14 @@
 ## 一、現行版（只看這張）
 | 類別 | 現行版 | 一句話 | 位置 |
 |---|---|---|---|
-| 規格 | **spec-v6** | 唯一依據：1v1 訪客完成對方城市的一天，缺一不可的牌，不評比 | repo `00_docs/proposal/spec-v6/spec.md` |
-| 交接單 | **handoff-v3** | 把 spec-v6 變成「先做什麼、怎麼驗收、失敗怎麼辦」 | repo `00_docs/proposal/handoff-v3.md` |
+| 規格 | **spec-v6＋v6.1** | v6＝1v1 訪客完成對方城市的一天，缺一不可的牌，不評比；**v6.1＝翻牌後改「兩人同框演 10 秒」，會合＋帶著物件進下一段**（有出入以 v6.1 為準） | repo `00_docs/proposal/spec-v6/spec.md`、`spec-v6.1.md` |
+| 交接單 | **handoff-v3＋addendum** | 把 spec-v6 變成「先做什麼、怎麼驗收、失敗怎麼辦」；addendum 補 v6.1 的差異 | repo `00_docs/proposal/handoff-v3.md`、`handoff-v3-addendum.md` |
 | 提案文件 | Google 文件「提案整合」分頁 10 第 22 節 | 同 spec-v6 的文件版，加「演變脈絡」 | Google 文件；repo `00_docs/proposal/charades-spec-full-history.md`（第 22 節現行，其餘標舊版） |
 | 流程圖 | **v8** | 依 spec-v6 重畫的劇本式流程圖，17 頁，含失敗路徑 | repo `00_docs/flowcharts/v8/`；工作區 `flowcharts-v8/` |
 | 原型 | **v9**（repo）／**v10**（工作區） | v9＝依 spec-v6 的雙城一天；v10＝v9 加真正的 PeerJS 兩地連線與 `nettest.html` | v9：repo `01_proto-web/`；v10：工作區 `gesture-proto/v10/`，**尚未在 repo** |
 | 造型庫 | **avatar-kit v1**（repo）；**avatar-kit-v8**（工作區，新） | v1＝程式畫的初稿；v8＝「紙雕光影」重做版（@2x） | v1：repo `03_collage-render/avatar-kit/`；v8：工作區 `art-v8/avatar-kit-v8/`，**尚未在 repo** |
 | 美術方向 | **art-style-v7 選紙片拼貼 ＋ art-v8 紙雕光影** | v7 決定風格；v8 把質感做精 | repo `00_docs/art-direction/style-eval-v7/`；v8 在工作區 `art-v8/`，**尚未在 repo** |
-| 題庫 | **card-bank-skeleton** | v6 的牌只有骨架，內容要組員寫（尚無內容） | repo `00_docs/proposal/spec-v6/card-bank-skeleton.md` |
+| 題庫 | **card-bank-skeleton＋card-bank-tree** | 牌的骨架；tree 加兩層（基本牌＋依「帶著」標籤多加的牌），內容要組員寫（尚無內容） | repo `00_docs/proposal/spec-v6/` |
 | 連線 | **v10 的 PeerJS（nettest）** | 免費總機＋直連，TURN 備援，最後預錄 | 工作區 `gesture-proto/v10/NETWORK.md`、`tech-explainer/`；研究在 repo `00_docs/research/` |
 | 示意圖 | **meaning-v1 的 1–6 號** | 6 號＝抵達的一刻 | repo `00_docs/proposal/meaning-v1/` |
 | UX 審查 | **ux-review-v1** | 審查流程圖 v8 與原型 v9 的操作與 UI，三份修改清單 | 工作區 `ux-review-v1/`，**尚未在 repo** |
@@ -28,7 +28,7 @@
 | ⑤ 兩城同時作答、同格對撞、落差分岔 | 貼紙從兩側飛到同一格堆疊 | 仍是投票問答，使用者要訪客完成對方的一天 | 流程圖 v6、原型 v7 |
 | ⑥ 訪客完成一天（v5 事件卡＋全場貼紙） | 在地人丟事件卡，全場貼荒謬貼紙 | 題庫像智力測驗、事件寫死標準回應、貼紙沒增加趣味 | spec-v5、handoff-v2、流程圖 v7、原型 v8、題庫 visitor-bank-v1 |
 | ⑦ 城市規則版、邀請卡版 | 吊橋一格；邀請卡 | 三層沒有融合，試玩前被否決 | proposal-v2/city-rules-v1、visitor-v1 |
-| **⑧ 現行：缺一不可的牌＋抵達的一刻** | 四段、兩人牌互看不到、兩邊都放才成格 | — | spec-v6、handoff-v3、流程圖 v8、原型 v9／v10 |
+| **⑧ 現行：缺一不可的牌＋抵達的一刻** | 四段、兩人牌互看不到、兩邊都放才成格；翻牌後（v6.1）兩人同框演 10 秒、會合＋帶著物件進下一段 | — | spec-v6＋v6.1、handoff-v3＋addendum、流程圖 v8（尚未依 v6.1 更新）、原型 v9／v10（同） |
 
 ## 三、各類別逐版說明
 ### 1. 規格
@@ -37,6 +37,7 @@
 | 早期（比手畫腳到眾人蓋一天） | 寫在提案文件第 4、18–20 節，沒有獨立規格檔 | 舊，內文已從 Google 文件刪除 | repo `charades-spec-full-history.md`（歷史） |
 | spec-v5 | 事件卡＋全場貼紙，不計分 | 舊，被否決 | repo `00_docs/proposal/archive/spec-v5/` |
 | **spec-v6** | 見上表 | **現行** | repo `00_docs/proposal/spec-v6/` |
+| **spec-v6.1** | 翻牌後兩人同框演 10 秒、會合＋帶著；取代 v6 的收尾部分 | **現行（補充檔，spec.md 沒改，因受保護）** | repo `…/spec-v6/spec-v6.1.md`；比較圖 `00_docs/proposal/after-flip-v1/` |
 
 ### 2. 交接單
 | 版本 | 一句話 | 狀態 | 位置 |
@@ -45,6 +46,7 @@
 | handoff-v2 | spec-v5 事件卡版的交接 | 舊 | repo `archive/handoff-v2.md` |
 | handoff-checklist | 比手畫腳分頁的交接清單 | 舊，建議刪（見 archive-candidates.md） | 工作區 `proposal-v2/handoff-checklist.md` |
 | **handoff-v3** | spec-v6 版 | **現行** | repo `00_docs/proposal/handoff-v3.md` |
+| **handoff-v3-addendum** | 補 spec-v6.1 的差異（同框 10 秒、`met`／`carry_tag`、第 2 層牌欄位） | **現行** | repo `00_docs/proposal/handoff-v3-addendum.md` |
 
 ### 3. 流程圖（編號與玩法對應）
 | 版本 | 一句話 | 狀態 | 位置 |
@@ -102,6 +104,7 @@
 | 舊示意圖資料夾 | translate-v1／v2、sensing-gif-v1、moment-v1、minimal-v1、visitor-v1、city-rules-v1：各是被否決方向的示意 | repo `00_docs/proposal/archive/` |
 
 ## 四、未確認／已知落差
+- **流程圖 v8 與原型 v9／v10 還沒依 spec-v6.1 更新**（流程圖 S4/S5、原型的收尾仍是舊的「走去會合」）。
 - 原型 v10、美術 v8、ux-review-v1、identity-v1 都還沒進 GitHub（截至 PR #5 合併後的 main）。進 repo 後要更新本表。
 - 原型 v1、v2、流程圖 v1、v2 內容未查證，只能照檔名描述。
 - handoff-v1 隨玩法被改過，混有多個玩法，內容未逐段確認。
