@@ -46,7 +46,7 @@
     el.style.background = i.level === 'red' ? '#b00020' : '#c76a00';
     el.textContent = (i.level === 'red' ? '⚠ 中繼額度快用完了（估 ' : '⚠ 中繼額度已用一大半（估 ') + Math.round(i.pct) + '%）。請登入 TURN 後台確認剩餘額度，必要時換備援帳號。';
   }
-  setInterval(banner, 5000);
+  if (/host\.html/.test(location.pathname)) setInterval(banner, 5000); // 警示條只在主持控台（電腦）顯示；手機與大螢幕遊戲頁不顯示
 
   const Net = {
     mode: 'bc', info: null, bc: new BroadcastChannel('tnda-v9'), _hb: {}, room: null, isStage,
