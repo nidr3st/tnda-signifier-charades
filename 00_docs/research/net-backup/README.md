@@ -3,7 +3,7 @@
 
 ![五道門](images/2_五道門退路.png)
 
-> 還需要註冊什麼帳號：見 [accounts-and-setup.md](accounts-and-setup.md)。跨國實測步驟：見 [cross-country-test-plan.md](cross-country-test-plan.md)。
+> 還需要註冊什麼帳號：見 [accounts-and-setup.md](accounts-and-setup.md)；Metered 憑證怎麼取、額度重算見 [metered-setup-steps.md](metered-setup-steps.md)。跨國實測步驟：見 [cross-country-test-plan.md](cross-country-test-plan.md)。
 
 ## 1. 五道門（依序自動嘗試）
 | 門 | 做什麼（生活比喻） | 耗額度？ | 狀態 |
