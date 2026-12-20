@@ -137,7 +137,7 @@
 | 美術 | repo `03_collage-render/avatar-kit/`（造型庫 v1、`STYLE.md`）、`00_docs/art-direction/`；紙雕光影 v8／v9 造型庫在工作區 `art-v8/`，**尚未在 repo** |
 | UX 審查 | 工作區 `ux-review-v1/`（三份修改清單），**尚未在 repo** |
 | 測試腳本 | repo `04_tools/proto-tests/`（Playwright e2e）、`04_tools/stress_p2p.js`（壓力測試）、`04_tools/check_protected.py`（受保護檔檢查） |
-| 舊玩法與舊原型 | repo `05_prototypes-archive/`（舊玩法；`02_gesture-bank/` 已刪，只當思考紀錄，**不要用**） |
+| 舊玩法與舊原型 | repo `05_prototypes-archive/README.md`（舊原型已刪，只留摘要；舊玩法；`02_gesture-bank/` 已刪，只當思考紀錄，**不要用**） |
 | 授權登記 | repo `ASSETS.md` |
 
 ---

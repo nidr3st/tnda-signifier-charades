@@ -42,9 +42,9 @@
 ### 2. 交接單
 | 版本 | 一句話 | 狀態 | 位置 |
 |---|---|---|---|
-| handoff-v1 | 比手畫腳原型 v5 的交接（內容後來隨玩法改過，各節新舊混在一起，未確認細節） | 舊 | repo `archive/handoff-v1.md` |
-| handoff-v2 | spec-v5 事件卡版的交接 | 舊 | repo `archive/handoff-v2.md` |
-| handoff-checklist | 比手畫腳分頁的交接清單 | 舊，建議刪（見 archive-candidates.md） | 工作區 `proposal-v2/handoff-checklist.md` |
+| handoff-v1 | 比手畫腳原型 v5 的交接（內容後來隨玩法改過，各節新舊混在一起，未確認細節） | 舊 | 已刪除（git 歷史 2e6d7cc） |
+| handoff-v2 | spec-v5 事件卡版的交接 | 舊 | 已刪除（git 歷史 2e6d7cc） |
+| handoff-checklist | 比手畫腳分頁的交接清單 | 舊，已刪 | 工作區 `proposal-v2/handoff-checklist.md` |
 | **handoff-v3** | spec-v6 版 | **現行** | repo `00_docs/proposal/handoff-v3.md` |
 | **handoff-v3-addendum** | 補 spec-v6.1 的差異（同框 10 秒、`met`／`carry_tag`、第 2 層牌欄位） | **現行** | repo `00_docs/proposal/handoff-v3-addendum.md` |
 
@@ -63,7 +63,7 @@
 ### 4. 原型（網頁）
 | 版本 | 一句話 | 狀態 | 位置 |
 |---|---|---|---|
-| v1、v2 | 骨架到化身的靜態示範頁（sheet.html），細節未確認 | 舊 | repo `05_prototypes-archive/v1`、`v2` |
+| v1、v2 | 骨架到化身的靜態示範頁（sheet.html），細節未確認 | 舊 | repo 已刪除（12/21 整理，git 歷史 2e6d7cc；摘要見 `05_prototypes-archive/README.md`） |
 | v3 | 比手畫腳：MediaPipe 鏡頭骨架→高雄／阿姆斯特丹化身（live.html） | 舊，鏡頭未實測 | `…/v3` |
 | v4 | 錄 5 秒骨架、預錄題庫、大螢幕＋手機選卡 | 舊 | `…/v4` |
 | v5 | 拼貼皮膚＋8 題題庫（第一版交付） | 舊 | `…/v5` |
@@ -72,7 +72,7 @@
 | v8 | 訪客＋事件卡（spec-v5），技術底子可沿用 | 舊 | `…/v8` |
 | **v9** | spec-v6：四段、接法 B、抵達的一刻、斷線預錄；Chrome 桌機測過 | **現行（repo）** | repo `01_proto-web/` |
 | **v10** | v9＋PeerJS 兩地連線、`nettest.html`、控台修正 | **現行（工作區），未進 repo** | 工作區 `gesture-proto/v10/` |
-| concept-ab | 方向 A、融合版的示意影片，不是可玩原型 | 舊 | repo `05_prototypes-archive/concept-ab/` |
+| concept-ab | 方向 A、融合版的示意影片，不是可玩原型 | 舊 | repo 已刪除（12/21 整理，git 歷史 2e6d7cc；摘要見 `05_prototypes-archive/README.md`） |
 
 ### 5. 美術
 | 版本 | 一句話 | 狀態 | 位置 |
@@ -86,7 +86,7 @@
 | 版本 | 一句話 | 狀態 | 位置 |
 |---|---|---|---|
 | gesture-bank v1 | 比手畫腳 8 題（兩城演法） | 舊 | 已刪除（12/21 整理，git 歷史 2e6d7cc） |
-| visitor-bank-v1 | spec-v5 事件卡，含固定應對 | 舊 | repo `05_prototypes-archive/visitor-bank-v1-event-cards/` |
+| visitor-bank-v1 | spec-v5 事件卡，含固定應對 | 舊 | repo 已刪除（12/21 整理，git 歷史 2e6d7cc；摘要見 `05_prototypes-archive/README.md`） |
 | **card-bank-skeleton** | v6 的牌：骨架欄位，內容待組員寫 | **現行（只有骨架）** | repo `00_docs/proposal/spec-v6/` |
 
 ### 7. 連線與技術
@@ -101,7 +101,7 @@
 |---|---|---|
 | concept-v1（概念錨點） | 保留什麼、不採什麼、偏離原企劃書之處 | repo `00_docs/proposal/concept-v1/` |
 | identity-v1 | 觀眾怎麼分辨誰是誰；規則待使用者選三件 | 工作區 `proposal-v2/identity-v1/`，**尚未在 repo** |
-| 舊示意圖資料夾 | translate-v1／v2、sensing-gif-v1、moment-v1、minimal-v1、visitor-v1、city-rules-v1：各是被否決方向的示意 | repo `00_docs/proposal/archive/` |
+| 舊示意圖資料夾 | translate-v1／v2、sensing-gif-v1、moment-v1、minimal-v1、visitor-v1、city-rules-v1：各是被否決方向的示意 | repo 已刪除（12/21 整理，git 歷史 2e6d7cc） |
 
 ## 四、未確認／已知落差
 - **流程圖 v8 與原型 v9／v10 還沒依 spec-v6.1 更新**（流程圖 S4/S5、原型的收尾仍是舊的「走去會合」）。
