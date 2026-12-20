@@ -26,3 +26,7 @@
 
 ## 3. 執行方式
 在 repo 根目錄 `python3 01_proto-web/tools/server.py 8790`，細節見 AGENTS.md 第 5 節。
+
+## 4. 圖片與素材授權
+repo 是公開的。所有圖片、字型、影片、程式庫都登記在 `ASSETS.md`；來源或授權不明的不得放入，參考圖只記網址不放圖檔。規則細節見 AGENTS.md 第 9 節。
+
