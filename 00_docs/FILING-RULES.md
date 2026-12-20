@@ -35,7 +35,7 @@ ASSETS.md        所有圖／音／影片／字型／程式庫的來源與授權
 | 造型庫部件、場景、拼貼渲染 | `03_collage-render/` | `03_collage-render/avatar-kit/README.md` |
 | 產生圖／音檔的腳本、壓力測試、檢查工具 | `04_tools/<名稱>/` | `04_tools` 內該資料夾的 README |
 | 圖、音檔、影片、字型、程式庫 | 跟著用它的資料夾放 | **一定要在 `ASSETS.md` 加一列（來源、授權）** |
-| 舊版、被否決的東西 | **不放**。刪掉即可，歷史在 git；想留理由，只在 `VERSIONS.md` 時間線寫一行 | `VERSIONS.md` |
+| 舊版、已不採用的東西 | **不放**。刪掉即可，歷史在 git；想留理由，只在 `VERSIONS.md` 時間線寫一行 | `VERSIONS.md` |
 
 ## 3. 命名規則
 - 資料夾：英文小寫＋連字號＋版本，如 `sound-v1`、`net-backup`、`script-v1`。不用空格。
@@ -54,6 +54,7 @@ ASSETS.md        所有圖／音／影片／字型／程式庫的來源與授權
 3. 新增的圖、音、影片、字型、程式庫都登記在 `ASSETS.md`，來源不明的不放。
 4. 沒有重複的檔案（例如把 `01_proto-web` 裡的檔又複製一份到別處）。
 5. 跑 `python3 04_tools/check_layout.py origin/main` 與 `python3 04_tools/check_protected.py origin/main`。
+6. 措辭自查：文件、PR 說明、程式註解與檢查訊息用中性、協作的說法，寫事實、範圍與流程；個人偏好、情緒或內部顧慮放在不對外分享的專案筆記，repo 只留結論與依據（PR 範本第 9 節有勾選項）。
 
 ## 6. 建議（需要擁有者同意才生效，因為 `.github/` 受保護）
 - `.github/workflows/check.yml` 加一個步驟：`python3 04_tools/check_layout.py "origin/${{ github.base_ref }}"`。
