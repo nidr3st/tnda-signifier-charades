@@ -77,7 +77,7 @@ def build(cfg):
 if __name__ == "__main__":
     os.makedirs(outd, exist_ok=True)
     allx = {k: build(v) for k, v in CONFIGS.items()}
-    scale = 0.85 / max(np.max(np.abs(v[: int(4.0 * SR)])) for v in allx.values())  # 以「近」段為準，各檔共用同一個音量尺度
+    scale = 0.85 / max(np.max(np.abs(v)) for v in allx.values())  # 各檔共用同一個音量尺度，整體不爆音
     for k, v in allx.items():
         y = np.clip(v * scale, -1, 1); wavfile.write(os.path.join(outd, f"dist_{k}.wav"), SR, (y * 32767).astype(np.int16))
     print("ok")
