@@ -6,7 +6,8 @@
 // 只傳小訊息：骨架 28 個數字、牌 id、狀態小 JSON；唯一的影像是已拼貼化的 320x180 小圖。
 (function (g) {
   const qs = new URLSearchParams(location.search);
-  const isStage = /stage\.html/.test(location.pathname);
+  const isStage = /stage\.html/.test(location.pathname) || qs.get('as') === 'stage';
+  const testPage = /(nettest|stresstest)\.html/.test(location.pathname); // 強制中繼只允許在測試頁用，避免排練時誤開耗額度
   const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const b64j = s => JSON.parse(decodeURIComponent(escape(atob(s)))), j2b64 = o => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
   const STUN = ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun.cloudflare.com:3478', 'stun:global.stun.twilio.com:3478'];
@@ -19,7 +20,7 @@
   }
   function iceConfig() {
     const turn = turnList();
-    return { iceServers: [{ urls: STUN }].concat(turn), iceTransportPolicy: qs.get('relay') === '1' ? 'relay' : 'all', iceCandidatePoolSize: 4 };
+    return { iceServers: [{ urls: STUN }].concat(turn), iceTransportPolicy: (testPage && qs.get('relay') === '1') ? 'relay' : 'all', iceCandidatePoolSize: 4 };
   }
   // 訊號伺服器：預設 PeerJS 免費雲端；?ps=host:port:path:secure(0/1) 可換成自己架的（或本機測試）
   function peerOpts() {
@@ -28,6 +29,24 @@
     return o;
   }
   const rnd = () => Math.random().toString(36).slice(2, 6).toUpperCase().replace(/[01OI]/g, 'X');
+
+
+  // ---- 中繼流量估計（只算「這台裝置」走中繼的位元組；TURN 後台的數字才是準的，這只是提早警示）----
+  const U = {
+    key: 'tnda_relay_usage', get() { try { return JSON.parse(LS.get(this.key)) || { bytes: 0, since: Date.now() }; } catch (e) { return { bytes: 0, since: Date.now() }; } },
+    add(n) { if (n <= 0) return; const u = this.get(); u.bytes += n; LS.set(this.key, JSON.stringify(u)); },
+    reset() { LS.set(this.key, JSON.stringify({ bytes: 0, since: Date.now() })); },
+    quotaMb() { return +(LS.get('tnda_quota_mb') || 500); }, offsetMb() { return +(LS.get('tnda_quota_offset_mb') || 0); }, // offset＝人工填的後台已用量（別台裝置用掉的）
+    info() { const u = this.get(), mb = u.bytes / 1048576 + this.offsetMb(), q = this.quotaMb(), pct = q ? mb / q * 100 : 0; return { mb, quotaMb: q, pct, since: u.since, level: pct >= 90 ? 'red' : pct >= 70 ? 'warn' : 'ok' }; },
+  };
+  function banner() {
+    const i = U.info(); let el = document.getElementById('tnda-quota-bar');
+    if (i.level === 'ok') { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'tnda-quota-bar'; el.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;padding:8px 12px;font:700 14px sans-serif;text-align:center;color:#fff'; document.body && document.body.appendChild(el); }
+    el.style.background = i.level === 'red' ? '#b00020' : '#c76a00';
+    el.textContent = (i.level === 'red' ? '⚠ 中繼額度快用完了（估 ' : '⚠ 中繼額度已用一大半（估 ') + Math.round(i.pct) + '%）。請登入 TURN 後台確認剩餘額度，必要時換備援帳號。';
+  }
+  setInterval(banner, 5000);
 
   const Net = {
     mode: 'bc', info: null, bc: new BroadcastChannel('tnda-v9'), _hb: {}, room: null, isStage,
@@ -122,6 +141,7 @@
         if (!pair) st.forEach(r => { if (r.type === 'candidate-pair' && r.state === 'succeeded' && (r.nominated || r.selected)) pair = r; });
         if (pair) { const l = st.get(pair.localCandidateId), rm = st.get(pair.remoteCandidateId); const types = [l && l.candidateType, rm && rm.candidateType]; const relay = types.includes('relay');
           holder.routeInfo = { local: l && l.candidateType, remote: rm && rm.candidateType, proto: l && l.protocol, relayProto: l && l.relayProtocol };
+          if (relay) { const tot = (pair.bytesSent || 0) + (pair.bytesReceived || 0); const d = tot - (holder._lastB || 0); holder._lastB = tot; if (d > 0 && d < 5e7) U.add(d); } else holder._lastB = 0;
           holder.route = relay ? '中繼(TURN' + (holder.routeInfo.relayProto ? '/' + holder.routeInfo.relayProto : '') + ')' : (types.every(x => x === 'host') ? '直連(同網路)' : '直連(P2P)'); }
       } catch (e) {} };
       tick(); const iv = setInterval(() => { if (conn.open === false) return clearInterval(iv); tick(); }, 3000);
@@ -170,5 +190,6 @@
       else this.bc.addEventListener('message', e => { if (e.data.k === 'frame') cb(e.data.url); });
     },
   };
+  Net.usage = () => U.info(); Net.usageReset = () => U.reset(); g.NetUsage = U;
   g.Net = Net; g.NetCfg = { iceConfig, peerOpts, turnList, STUN, j2b64, b64j, rnd };
 })(window);
