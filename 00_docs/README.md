@@ -10,4 +10,5 @@
 | 連線、額度、手機能力、測試 | `research/`（有自己的 README 索引） |
 | 美術風格怎麼選的 | `art-direction/style-eval-v7/`；造型庫與規則 `../03_collage-render/avatar-kit/STYLE.md` |
 | 資料來源與真假標註 | `data-sources/` |
+| 新檔要放哪、怎麼命名、更新哪個索引 | `FILING-RULES.md`（放檔規則） |
 | 舊東西去哪了 | 已刪除，可從 git 歷史還原（commit `2e6d7cc`）；整理紀錄 `proposal/archive-candidates.md` |
