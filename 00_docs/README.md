@@ -7,9 +7,10 @@
 | 一天四段怎麼演 | `proposal/script-v1/script.md`；牌守則 `card-bank-guidelines.md` |
 | 牌內容初版草稿與給組員的填寫範本 | `proposal/card-draft-v1/`（草稿待組員改寫確認） |
 | 為什麼是這個玩法、保留／不採什麼 | `proposal/concept-v1/concept-anchor.md`；翻牌後方案比較 `proposal/after-flip-v1/`；示意圖 `proposal/meaning-v1/` |
-| 流程圖 | `flowcharts/v9-1/index.html`（現行）；畫法 `flowcharts/method/` |
+| 流程圖 | `flowcharts/v9-2/index.html`（現行）；畫法 `flowcharts/method/` |
 | 連線、額度、手機能力、測試 | `research/`（有自己的 README 索引） |
 | 美術風格怎麼選的 | `art-direction/style-eval-v7/`；造型庫與規則 `../03_collage-render/avatar-kit/STYLE.md` |
+| 美術 v8 規格（紙雕光影）與造型庫 v9 | `art-direction/art-v8/art-v8-spec.md`、`../03_collage-render/avatar-kit-v9/` |
 | 兩地時差視覺（影子進入對方畫面、混色與疊印） | `art-direction/timediff/` |
 | 資料來源與真假標註 | `data-sources/` |
 | 交接總說明（做了什麼、流程、條件、誰管什麼） | `HANDOFF.md` |

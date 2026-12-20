@@ -17,7 +17,7 @@
 | 規格 | spec-v6＋v6.1 | `00_docs/proposal/spec-v6/` |
 | 交接單 | handoff-v3＋addendum | `00_docs/proposal/handoff-v3.md` |
 | 劇本 | script-v1（一天四段） | `00_docs/proposal/script-v1/` |
-| 流程圖 | v9.1 | `00_docs/flowcharts/v9-1/index.html` |
+| 流程圖 | v9.2 | `00_docs/flowcharts/v9-2/index.html` |
 | 網頁原型 | v11（含連線測試頁） | `01_proto-web/` |
 | 美術 | 紙片拼貼；造型庫 avatar-kit | `03_collage-render/avatar-kit/STYLE.md` |
 | 連線與額度 | PeerJS＋TURN 備援 | `00_docs/research/network-quota.md` |
@@ -29,7 +29,7 @@
 | 00_docs/OVERVIEW-tech-and-flow.md | **技術與流程總覽**（接手第一份讀；一頁圖在 overview-images/） |
 | 00_docs/proposal/ | 現行：spec-v6、handoff-v3、concept-v1、meaning-v1（示意圖）、archive-candidates.md（整理結果）；舊版只留 archive/ 內少數文字紀錄，其餘在 git 歷史 |
 | 00_docs/research/ | 技術查證（網路、鏡頭、費用）、真機測項 |
-| 00_docs/flowcharts/ | v9-1 流程圖（現行）；method/ 畫法（v3–v8 舊版已刪，見 git 歷史） |
+| 00_docs/flowcharts/ | v9-2 流程圖（現行）；method/ 畫法（v3–v8 舊版已刪，見 git 歷史） |
 | 00_docs/data-sources/、art-direction/ | 資料來源；美術方向與參考圖 |
 | 01_proto-web/ | 網頁原型 v9（依 spec-v6；埠 8790） |
 | 03_collage-render/ | 拼貼渲染程式與造型庫 avatar-kit/ |

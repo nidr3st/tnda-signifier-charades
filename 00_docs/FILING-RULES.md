@@ -12,7 +12,7 @@ ASSETS.md        所有圖／音／影片／字型／程式庫的來源與授權
   README.md        目錄（想知道什麼→去哪）      OVERVIEW-tech-and-flow.md  導讀
   proposal/        規格 spec-v6、交接單、劇本 script-v1、概念、示意圖、翻牌後方案
   research/        技術查證、連線額度、測試手冊（README.md 是索引）
-  flowcharts/      v9-1（現行）、method/（畫法）
+  flowcharts/      v9-2（現行）、method/（畫法）
   art-direction/   風格評估、素材來源建議
   data-sources/    資料來源與真假標註
   overview-images/ 導讀用的圖
