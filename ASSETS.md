@@ -48,6 +48,6 @@
 ## 6. 聲音小樣（sound-v1，v3）
 | 檔案 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
 |---|---|---|---|---|---|---|
-| 01_proto-web/tech/sound-v1/mp3/（27 個 mp3，分 cards／cues／moments／ambient） | 音效 | 本專案以 Python（numpy、scipy）程式合成，無任何外部錄音或素材；程式在 src/，可重現 | 本專案自有 | 是 | 待定（試作小樣） | wav 原檔（27 MB）不放 repo |
-| 01_proto-web/tech/sound-v1/review/ | 圖 | 自審頻譜圖（matplotlib 產生） | 本專案自有 | 是 | 否 | |
+| 01_proto-web/tech/sound-v1/mp3/（27 個 mp3，分 cards／cues／moments／ambient） | 音效 | 本專案以 Python（numpy、scipy）程式合成，無任何外部錄音或素材；程式在 04_tools/sound-v1/src/，可重現 | 本專案自有 | 是 | 待定（試作小樣） | wav 原檔（27 MB）不放 repo |
+| 04_tools/sound-v1/review/ | 圖 | 自審頻譜圖（matplotlib 產生） | 本專案自有 | 是 | 否 | |
 | 聲音來源評估（Freesound、Kenney、Sonniss、ElevenLabs 等） | 文件 | 見 sound-design.md 第 4 節 | — | — | — | 只評估，**沒有**下載或放入任何外部音檔 |

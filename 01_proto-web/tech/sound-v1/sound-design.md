@@ -37,7 +37,7 @@
 ## 4. 來源與授權（只用自製、CC0、公有領域、CC BY 標示；不明不用）
 | 來源 | 授權 | 結論 | 範例 |
 |---|---|---|---|
-| **自製合成（本包）** | 自有 | **主力**，零風險 | `index.html`、`review/v3_spec.png` |
+| **自製合成（本包）** | 自有 | **主力**，零風險 | `index.html`、`04_tools/sound-v1/review/v3_spec.png` |
 | Web Audio API（即時混音） | 自寫 | 距離與聲像用它即時混 | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)、[Tone.js 範例](https://tonejs.github.io/examples/) |
 | Tone.js／Howler.js | MIT | 備選，本案不必要 | [Tone.js](https://tonejs.github.io/)、[Howler](https://howlerjs.com/)、[Tone GitHub](https://github.com/Tonejs/Tone.js) |
 | Freesound | 逐檔：**只篩 CC0**，CC BY 標示可用，NC 不用 | 補真實錄音（本環境連不到，未試） | [paper rustle](https://freesound.org/search/?q=paper+rustle&f=license%3A%22Creative+Commons+0%22)、[canal ambience](https://freesound.org/search/?q=canal+ambience&f=license%3A%22Creative+Commons+0%22)、[scooter pass](https://freesound.org/search/?q=scooter+pass+by&f=license%3A%22Creative+Commons+0%22) |
@@ -60,9 +60,9 @@ Adobe／Canva／Figma 連接器目前沒有音效生成工具，本次沒用。
 ## 6. 自審紀錄（工具：頻譜圖＋數值；**沒有人耳**）
 | 版 | 圖 | 抓到的問題 | 修法 |
 |---|---|---|---|
-| v1 | `review/v1_spec.png` | 紙線像寬頻沙沙（重心 4.7–6 kHz）；翻牌、剪紙偏尖；會合音有高頻亮線像玻璃玩具；環境聲比事件音大 | 降高頻、重混音量階層 |
-| v2 | `review/v2a_spec.png` | 紙線調變後頻寬又撐開；會合音尾有切斷聲；斷線音尾有切痕 | 低通、淡出 |
-| **v3（本版）** | `review/v3_spec.png`、`review/v3_numbers.txt` | 使用者回饋：放牌翻牌太用力、不細緻；環境聲太單一；紙線土 | 見下 |
+| v1 | `04_tools/sound-v1/review/v1_spec.png` | 紙線像寬頻沙沙（重心 4.7–6 kHz）；翻牌、剪紙偏尖；會合音有高頻亮線像玻璃玩具；環境聲比事件音大 | 降高頻、重混音量階層 |
+| v2 | `04_tools/sound-v1/review/v2a_spec.png` | 紙線調變後頻寬又撐開；會合音尾有切斷聲；斷線音尾有切痕 | 低通、淡出 |
+| **v3（本版）** | `04_tools/sound-v1/review/v3_spec.png`、`v3_numbers.txt` | 使用者回饋：放牌翻牌太用力、不細緻；環境聲太單一；紙線土 | 見下 |
 - v3 牌：每次動作拆成三層——指尖摩擦（滑到位／捻起一角）、空中（翻牌的氣流與紙邊顫動）、落桌（低頻身體＋桌面共鳴＋短拍擊），三層都隨「力道」縮放；做輕／中／重三級（輕級比重級小約 11 dB）與翻牌輕柔／俐落，各兩個變體。
 - v3 環境聲：每城 4 時段，聲源有**距離**（遠＝較小、較悶、較多混響）和**左右移動路徑**；高雄夜的蟲鳴第一次做成持續單音（頻譜上是一條直線，像電子嗡聲），改成每隻 3–4 下不規則脈衝。
 - **仍不確定**：人聲底、麻雀、海鷗、蟲鳴、蟬是合成近似，最可能不夠真；若不夠，改用 Freesound CC0 錄音。
