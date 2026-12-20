@@ -27,8 +27,8 @@ def landing(force, sec=0.4):
     n = int(sec * SR)
     t = np.arange(n) / SR
     f = force
-    body = np.sin(2 * np.pi * (95 + 70 * f) * (1 + 0.4 * np.exp(-t * 40)) * t) * adsr(n, 0.002, 0.02 + 0.03 * f) * (f ** 1.6) * 1.0
-    modes = (np.sin(2 * np.pi * 190 * t) * np.exp(-t / 0.05) + 0.6 * np.sin(2 * np.pi * 412 * t) * np.exp(-t / 0.035)) * (f ** 1.8) * 0.25
+    body = np.sin(2 * np.pi * (270 + 150 * f) * (1 + 0.4 * np.exp(-t * 40)) * t) * adsr(n, 0.002, 0.02 + 0.03 * f) * (f ** 1.6) * 1.0
+    modes = (np.sin(2 * np.pi * 330 * t) * np.exp(-t / 0.05) + 0.6 * np.sin(2 * np.pi * 560 * t) * np.exp(-t / 0.035)) * (f ** 1.8) * 0.25
     slap = lp(white(sec), 1500 + 2500 * f) * adsr(n, 0.0006, 0.006 + 0.01 * f) * (f ** 1.2) * 0.9
     edge = bp(white(sec), 2500, 7000) * adsr(n, 0.0004, 0.004) * (f ** 1.0) * 0.18
     return body + modes + slap + edge
@@ -89,18 +89,23 @@ class Scene:
     def bed(self, x, width=0.0, g=1.0):
         """鋪底：width>0 時左右用不同的相位（寬聲場）"""
         x = x * g
-        sh = int(width * 800)
         self.L += x
-        self.R += np.roll(x, sh) if sh else x
+        if width > 0:
+            # 左右去相關：用時間反轉的副本，不用延遲（延遲相加成單聲道會產生梳狀濾波、聽起來悶）
+            c = max(0.0, 1 - 0.6 * width)
+            self.R += c * x + np.sqrt(1 - c * c) * np.flip(x)
+        else:
+            self.R += x
 
     def src(self, sig, at, pan0=0.0, pan1=None, dist=0.3, g=1.0):
         """放一個聲源：dist 0 近 .. 1 遠（遠＝較小、較悶、較多混響）；pan 可移動"""
         if pan1 is None:
             pan1 = pan0
-        sig = sig * g / (1 + 4.0 * dist)
-        sig = lp(sig, 15000 - 12500 * dist ** 0.7, 2) if dist > 0.05 else sig
-        if dist > 0.3:
-            sig = reverb(sig, 0.8 + dist, 0.1 + 0.5 * dist, 3500)
+        # 遠近在單喇叭下也要明顯：音量、明亮度、乾濕比三者一起拉開
+        sig = sig * g / (1 + 9.0 * dist ** 1.3)
+        sig = lp(sig, 14000 - 12000 * dist ** 0.6, 2) if dist > 0.05 else sig
+        if dist > 0.25:
+            sig = reverb(sig, 0.8 + 1.2 * dist, 0.1 + 0.65 * dist, 3000, pre=0.02 * dist)
         i = int(at * SR)
         e = min(self.n, i + len(sig))
         m = e - i

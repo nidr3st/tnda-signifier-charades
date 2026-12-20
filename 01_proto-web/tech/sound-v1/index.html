@@ -16,9 +16,10 @@ select{font-size:15px;padding:6px}.row{display:flex;gap:8px;flex-wrap:wrap;align
 <button id="start">▶ 點這裡開始（先點才會出聲）</button>
 <div class="row"><label>我的城市：</label><select id="selOwn"><option value="khh">高雄</option><option value="ams">阿姆斯特丹</option></select>
 <label>時段：</label><select id="selSlot"><option value="morning">早</option><option value="noon">午</option><option value="evening">傍晚</option><option value="night">夜</option></select></div>
-<p style="font-size:13px;margin:4px 0">對方城市會用<b>同一個時段</b>的環境聲（也可以換時段試試）。距離越近：對方聲音越清楚、越乾（混響減少）、聲像由側邊移到中間，我的城市聲退後一點。</p>
+<p style="font-size:13px;margin:4px 0">對方城市會用<b>同一個時段</b>的環境聲（也可以換時段試試）。距離越近：對方聲音越大、越亮、越乾（混響減少），我的城市聲退後；聲像由側邊移到中間只是有耳機時的加分。勾「模擬單喇叭」可檢查手機擴音下是否仍聽得出遠近。</p>
 <div class="row"><label>對方時段：</label><select id="selOther"><option value="same">同時段</option><option value="morning">早</option><option value="noon">午</option><option value="evening">傍晚</option><option value="night">夜</option></select>
-<label><input type="checkbox" id="side"> 對方在右邊（預設左）</label></div>
+<label><input type="checkbox" id="side"> 對方在右邊（預設左）</label>
+<label><input type="checkbox" id="mono"> 模擬單喇叭（左右合成一個聲道）</label></div>
 <label>距離：<b id="dv">遠</b></label><input id="dist" type="range" min="0" max="100" value="100" disabled>
 <div class="row"><button id="bf">遠</button><button id="bm">中</button><button id="bn">很近（會合）</button><span id="st">未開始</span></div>
 </div>
@@ -56,6 +57,8 @@ const SECTIONS=[
 ["ambient/12a_ams_morning_loop","阿姆斯特丹・早","運河水聲、腳踏車通勤經過、教堂鐘、海鷗","阿姆斯特丹的「早」段落背景"],
 ["ambient/12b_ams_noon_loop","阿姆斯特丹・午","市集人聲、電車鈴與駛過、腳踏車鈴","阿姆斯特丹的「午」段落背景"],
 ["ambient/12c_ams_evening_loop","阿姆斯特丹・傍晚","河岸露天座人聲、鐘聲旋律、海鷗、船","阿姆斯特丹的「傍晚」段落背景"],
+["demo/distance_near_mid_far_mono","手機單喇叭距離對照（單聲道）","同一段阿姆斯特丹早晨環境聲，依序「近、中、遠」各 5 秒，已合成單聲道，模擬手機單喇叭","用來檢查沒有耳機時遠近是否仍聽得出來（遠＝更小聲、更悶、混響更多）"],
+["demo/phone_speaker_band_test","手機喇叭頻段測試","11 段等音量的窄頻噪音，由低到高：100、160、250、400、630 Hz，1、1.6、2.5、4、6.3、10 kHz","用來確認你的手機從哪一段開始聽得到、哪一段變小聲；請告訴我最低聽得到哪一段"],
 ["ambient/12d_ams_night_loop","阿姆斯特丹・夜","很安靜的水聲、石板路腳步聲、遠處鐘聲","阿姆斯特丹的「夜」段落背景"]]]];
 const L=document.getElementById('list');
 for(const [h,items] of SECTIONS){const e=document.createElement('h2');e.textContent=h;L.appendChild(e);
@@ -93,14 +96,16 @@ for(const id of ['selOwn','selSlot','selOther'])sel(id).onchange=()=>ctx&&startS
 function update(){if(!ctx)return;const v=+sel('dist').value/100,near=1-v,c=ctx.currentTime;
  sel('dv').textContent=v>0.66?'遠':v>0.2?'中':'很近';
  const duck=v<0.06?0.5:1,sgn=sel('side').checked?1:-1;
- own.g.gain.setTargetAtTime((0.55+0.45*v)*duck,c,0.2);
- oth.g.gain.setTargetAtTime((0.12+0.95*Math.pow(near,1.4))*duck,c,0.2);
- oth.lp.frequency.setTargetAtTime(500+Math.pow(near,2)*13000,c,0.2);
- oth.dry.gain.setTargetAtTime(0.25+0.75*near,c,0.2);
- oth.wet.gain.setTargetAtTime(1.2*v,c,0.2);
- oth.pan.pan.setTargetAtTime(sgn*(0.1+0.85*v),c,0.2);
+ // 手機單喇叭也要聽得出遠近：音量（約 28 dB 差）、明亮度（700 Hz→12.7 kHz 低通）、乾濕比三者一起拉開；左右只當加分
+ own.g.gain.setTargetAtTime((0.5+0.5*v)*duck,c,0.2);
+ oth.g.gain.setTargetAtTime((0.04+1.0*Math.pow(near,1.6))*duck,c,0.2);
+ oth.lp.frequency.setTargetAtTime(700+Math.pow(near,2)*12000,c,0.2);
+ oth.dry.gain.setTargetAtTime(0.15+0.85*near,c,0.2);
+ oth.wet.gain.setTargetAtTime(1.6*Math.pow(v,1.2),c,0.2);
+ oth.pan.pan.setTargetAtTime(sgn*(0.1+0.6*v),c,0.2);
  if(v<0.04&&!met){met=true;const s=ctx.createBufferSource();s.buffer=bufs['moments/09_meet_chime'];const gg=ctx.createGain();gg.gain.value=0.9;s.connect(gg).connect(ctx.destination);s.start(ctx.currentTime+0.3);}
  if(v>0.25)met=false;}
+sel('mono').onchange=()=>{if(!ctx)return;const d=ctx.destination;if(sel('mono').checked){d.channelCount=1;d.channelCountMode='explicit';d.channelInterpretation='speakers';}else{d.channelCount=Math.min(2,d.maxChannelCount);d.channelCountMode='explicit';}};
 sel('dist').oninput=update;sel('side').onchange=update;
 for(const [id,v] of [['bf',100],['bm',45],['bn',0]])sel(id).onclick=()=>{if(!ctx)return;sel('dist').value=v;update();};
 </script></body></html>

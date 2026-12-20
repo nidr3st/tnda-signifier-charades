@@ -108,12 +108,38 @@ def to_stereo(x, pan=0.0):
     return np.stack([x * np.cos(a), x * np.sin(a)], axis=1)
 
 
-def norm(x, peak_db=-3.0, rms_db=None):
+PHONE = os.environ.get("SOUND_PHONE", "1") == "1"   # 手機喇叭調音：預設開
+
+
+def phone_voice(x, amt=1.0):
+    """手機喇叭低於約 300 Hz 幾乎發不出聲。做法：
+    1) 切掉 200 Hz 以下（喇叭放不出來的部分，留著只會吃掉音量）
+    2) 取 260 Hz 以下的低頻，經飽和產生它的諧波（330 Hz 以上），讓耳朵靠『虛擬音高』仍感覺到低沉
+    """
+    chans = [x] if x.ndim == 1 else [x[:, 0], x[:, 1]]
+    out = []
+    for c in chans:
+        low = lp(c, 260, 2)
+        pk = np.max(np.abs(low)) + 1e-9
+        harm = hp(np.tanh(5 * low / pk), 330, 2)
+        harm *= (np.sqrt(np.mean(low ** 2)) / (np.sqrt(np.mean(harm ** 2)) + 1e-9)) * 0.7 * amt
+        out.append(hp(c, 200, 2) + harm)
+    return out[0] if x.ndim == 1 else np.stack(out, axis=1)
+
+
+def band_rms(x):
+    m = x if x.ndim == 1 else x.mean(axis=1)
+    return np.sqrt(np.mean(hp(m, 300, 2) ** 2)) if PHONE else np.sqrt(np.mean(x ** 2))
+
+
+def norm(x, peak_db=-3.0, rms_db=None, voiced=False):
+    if PHONE and not voiced:
+        x = phone_voice(x)
     x = x - np.mean(x, axis=0)
     p = np.max(np.abs(x))
     x = x / p * 10 ** (peak_db / 20)
     if rms_db is not None:
-        r = np.sqrt(np.mean(x ** 2))
+        r = band_rms(x)
         g = 10 ** (rms_db / 20) / r
         if np.max(np.abs(x)) * g > 10 ** (-1.0 / 20):
             g = 10 ** (-1.0 / 20) / np.max(np.abs(x))
@@ -526,7 +552,7 @@ def paper_step(variant=0):
     """紙偶走一步：硬紙片輕點桌面 + 一點紙纖維沙聲"""
     sec = 0.3
     n = int(sec * SR)
-    f = 210 + 40 * variant
+    f = 330 + 50 * variant
     tap = np.sin(2 * np.pi * f * t_(sec) * (1 + 0.3 * np.exp(-t_(sec) * 40))) * adsr(n, 0.001, 0.025)
     sh = lp(white(sec), 3000) * adsr(n, 0.001, 0.012)
     cr = np.zeros(n)
@@ -606,7 +632,13 @@ def save(out, name, x, peak=-3.0, rms=None):
     if VER >= 2 and 'loop' not in name:
         x = trim(x)
         x = fade_edges(x, 15)
-    x = norm(x, peak, rms)
+    if PHONE:
+        if 'loop' in name:  # 循環音檔：前後接起來再濾波，避免接縫處出現濾波暫態
+            n0 = len(x)
+            x = phone_voice(np.concatenate([x, x, x]))[n0:2 * n0]
+        else:
+            x = phone_voice(x)
+    x = norm(x, peak, rms, voiced=True)
     x16 = (np.clip(x, -1, 1) * 32767).astype(np.int16)
     wavfile.write(os.path.join(out, name + ".wav"), SR, x16)
 
