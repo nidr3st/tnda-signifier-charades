@@ -1,10 +1,10 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>大螢幕｜雙城一天 v9</title>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>大螢幕｜雙城一天 v11</title>
 <style>html,body{margin:0;height:100%;background:#0e0c16;overflow:hidden;font-family:"Noto Sans TC","WenQuanYi Zen Hei",sans-serif}canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.77vh);height:min(56.25vw,100vh)}
 #nx{position:fixed;right:10px;bottom:10px;border:0;border-radius:14px;background:#ffd23f;color:#1b1b1b;font:700 18px inherit;padding:12px 18px;display:none;z-index:5}</style>
 <canvas id=cv width=1280 height=720></canvas><button id=nx onclick="advance()">下一步</button>
 <script src="core/qrcode.js"></script><script src="core/skeleton.js"></script><script src="vendor/peerjs/peerjs.min.js"></script><script src="core/net.js"></script>
 <script src="render/collage_kit.js"></script><script src="render/avatar.js"></script><script src="render/skin_collage.js"></script>
-<script src="render/doll.js"></script><script src="render/scene.js"></script>
+<script src="render/doll.js"></script><script src="render/scene.js"></script><script src="render/rope.js"></script><script src="render/playview.js"></script>
 <script>
 // 大螢幕頁＝遊戲狀態的唯一權威（規格 v6）。其他頁只送訊息。沒有分數、沒有成功失敗、沒有排名，只顯示「共同進度」。
 // 流程：開場 → 邊 A（訪客去對方城市走四格）→ 抵達的一刻（海報撕開，露出對岸拼貼鏡頭；沒有就預錄示意）→ 換邊 → 邊 B → 兩張海報。
@@ -20,89 +20,138 @@ let D, T, G, clips = {}; const E = { clips: null, city: 'ams' };
 const thumbCv = document.createElement('canvas'); thumbCv.width = 320; thumbCv.height = 180;
 function costume(c) { try { const s = localStorage.getItem('v9c_' + c); if (s) return Object.assign({}, D.defaultCostume[c], JSON.parse(s), { city: c }); } catch (e) {} return D.defaultCostume[c]; }
 const nCells = () => D.cells.length;
-function newG() { return { phase: 'lobby', t: 0, side: 0, cell: 0, c: null, lhand: [], vhand: [], carry: 0, carryLabel: '', day: D.sides.map(() => ({ cells: [], arrival: null, arrSrc: null })), vin: { walk: false, put: false, t: -99 }, ready: {}, tearAt: null, camJ: null, camT: -99, camWalk: false, camGrab: false, frame: null, frameT: -99, age: {}, forcePre: false, at: 0, swapT: 0, snap: false, marks: [], posterCv: null }; }
+function newG() { return { phase: 'lobby', t: 0, side: 0, cell: 0, c: null, lhand: [], vhand: [], carry: 0, carryLabel: '', day: D.sides.map(() => ({ cells: [], arrival: null, arrSrc: null })), vin: { walk: false, put: false, t: -99 }, mvV: { dx: 0, t: -99 }, mvL: { dx: 0, t: -99 }, ready: {}, tearAt: null, camJ: null, camT: -99, camWalk: false, camGrab: false, frame: null, frameT: -99, age: {}, forcePre: false, at: 0, swapT: 0, snap: false, marks: [], posterCv: null }; }
 const S = () => D.sides[G.side], CELL = () => D.cells[G.cell], TASK = () => D.tasks[S().city][G.cell];
 const MAT = (city, id) => D.materials[city].find(m => m.id === id);
 const matImg = m => { const [k, n] = m.img.split(':'); return k === 'stk' ? Scene.IMG.stk[n] : Scene.IMG.ic[n]; };
-function startSide() { const s = S(); E.city = s.city; G.cell = 0; G.lpool = D.materials[s.city].map(m => m.id); G.vpool = D.materials[s.visitor].map(m => m.id); G.carry = 0; G.carryLabel = ''; G.nextCarry = undefined; startCell(); G.phase = 'cell'; }
-function startCell() { if (G.nextCarry !== undefined) { G.carry = G.nextCarry ? G.nextCarry.carry : 0; G.carryLabel = G.nextCarry ? G.nextCarry.label : ''; G.nextCarry = undefined; } G.lhand = G.lpool.slice(0, D.handSize); G.vhand = G.vpool.slice(0, D.handSize); G.c = { t: 0, lcard: null, lsrc: null, vcard: null, vsrc: 'wait', vplaced: false, putT: 0, x: 220, y: 0, ph: 0, reached: false, walking: false, reveal: -1, done: false, doneT: 0 }; G.marks = []; }
-// ---- 訊息規則（全部可收回：復原路徑） ----
+function startSide() { const s = S(); E.city = s.city; G.cell = 0; G.lpool = D.materials[s.city].filter(m => !m.bonus).map(m => m.id); G.vpool = D.materials[s.visitor].filter(m => !m.bonus).map(m => m.id); G.bonus = null; G.carry = 0; G.carryLabel = ''; G.nextCarry = undefined; startCell(); G.phase = 'cell'; }
+function startCell() {
+  if (G.nextCarry !== undefined) { G.carry = G.nextCarry ? G.nextCarry.carry : 0; G.carryLabel = G.nextCarry ? G.nextCarry.label : ''; G.bonus = G.nextCarry ? G.nextCarry.tag : null; G.nextCarry = undefined; }
+  G.lhand = G.lpool.slice(0, D.handSize); G.vhand = G.vpool.slice(0, D.handSize);
+  if (G.bonus) G.lhand.push('b_' + S().city + '_' + G.bonus); // 帶著的標籤 → 這段在地人手上多一張加牌（佔位；是否改成替換牌待定）
+  const goal = Scene.GOALX[S().city];
+  G.c = { t: 0, stage: 'place', bt: 0, pt: 0, inT: 0, lcard: null, lsrc: null, vcard: null, vsrc: 'wait', vsrc2: null, x: 220, y: 0, ph: 0, lx: Math.min(1500, goal + 200), lph: 0, walking: false, lwalking: false, near: false, nearT: 0, rV: false, rL: false, item: null, handed: false, gV: null, gL: null, meet: false, reveal: -1, done: false, doneT: 0, lastEv: 0, proxy: false }; G.c.dist0 = G.c.lx - G.c.x; G.marks = [];
+}
+// ---- 訊息規則（v11：放牌＝放進我的半格，不用先走路；全部可收回，翻開前） ----
+// 一段的順序（流程圖 v8 S3–S5）：兩人各自放牌（牌背朝上）→ 兩張都放：一起翻開、格亮 → 訪客往前走去會合 → 化身到達＝這一段完成 → 畫面停住，主持按「下一段」才換下一段。
 function pick(role, id, src) {
-  const c = G.c; if (G.phase !== 'cell' || !c || c.done || c.reveal >= 0) return false; const s = S();
-  if (role === 'local') { if (!G.lhand.includes(id)) return false; c.lcard = id; c.lsrc = src; return true; }
-  if (!G.vhand.includes(id) || c.vplaced) return false; c.vcard = id; return true;
+  const c = G.c; if (G.phase !== 'cell' || !c || c.done || c.reveal >= 0) return false;
+  if (role === 'local') { if (!G.lhand.includes(id)) return false; c.lcard = id; c.lsrc = src; c.lastEv = c.t; return true; }
+  if (!G.vhand.includes(id)) return false; c.vcard = id; c.vsrc2 = src; c.lastEv = c.t; return true;
 }
-function unpick(role) { const c = G.c; if (G.phase !== 'cell' || !c || c.reveal >= 0) return; if (role === 'local') { c.lcard = null; c.lsrc = null; } else { c.vcard = null; c.vplaced = false; } }
-function mark(s, d = 1.4) { G.marks.push({ s, t0: G.c.t, d }); }
-function visitorInput() {
-  const camFresh = G.t - G.camT < 1.5 && !G.forcePre, btn = G.t - G.vin.t < 3, absent = G.forcePre || !(G.age.visitor < T.hbStale), c = G.c;
-  if (camFresh) return { src: 'cam', walk: G.camWalk, put: G.camGrab };
-  if (btn && !absent) return { src: 'btn', walk: G.vin.walk, put: G.vin.put };
-  if (absent && c.t > T.visitorAbsentAfter) return { src: 'prerec', walk: !c.reached, put: c.reached && c.t - (c.reachT || 0) > 1.2 };
-  return { src: absent ? 'prerec' : 'wait', walk: false, put: false };
+function unpick(role) { const c = G.c; if (G.phase !== 'cell' || !c || c.reveal >= 0 || c.done) return; if (role === 'local') { c.lcard = null; c.lsrc = null; } else { c.vcard = null; c.vsrc2 = null; } c.lastEv = c.t; }
+// ---- 移動與靠近（v11，使用者選定）：手機手指拖曳為主、點場景當備案；靠近後長按伸手、拖物件遞、同位置放開接 ----
+const clampX = x => Math.max(100, Math.min(1500, x));
+function moveInput(who) { // 回傳 {src, dx}：dx＝-1..1（往左／往右）
+  const c = G.c, isV = who === 'v', mv = isV ? G.mvV : G.mvL, gt = isV ? c.gV : c.gL, x = isV ? c.x : c.lx, other = isV ? c.lx : c.x;
+  const absent = G.forcePre || !(G.age[isV ? 'visitor' : 'local'] < T.hbStale), delay = isV ? T.visitorAbsentAfter : T.localAbsentAfter;
+  if (c.proxy || (absent && c.t > delay)) return { src: 'prerec', dx: Math.abs(other - x) > T.nearDist * .6 ? Math.sign(other - x) : 0 }; // 預錄：自己走向對方
+  if (isV && G.t - G.camT < 1.5 && !G.forcePre && G.camWalk) return { src: 'cam', dx: 1 };
+  if (G.t - mv.t < .6 && Math.abs(mv.dx) > .05) { if (isV) c.gV = null; else c.gL = null; return { src: 'drag', dx: mv.dx }; }
+  if (gt != null) { if (Math.abs(gt - x) < 10) { if (isV) c.gV = null; else c.gL = null; return { src: 'tap', dx: 0 }; } return { src: 'tap', dx: Math.sign(gt - x) }; } // 點目的地備案
+  return { src: absent ? 'prerec' : 'wait', dx: 0 };
 }
+const nearNow = () => G.c && Math.abs(G.c.lx - G.c.x) <= T.nearDist;
+const walkP = () => { const c = G.c; if (!c) return 0; return cl(1 - (Math.max(0, Math.abs(c.lx - c.x) - T.nearDist)) / Math.max(1, c.dist0 - T.nearDist)); }; // 靠近程度 0..1（只用在紙線與邊緣光，不顯示數字）
+function nextCell() { if (G.cell >= nCells() - 1) { G.phase = 'arrival'; G.at = 0; G.tearAt = null; G.snap = false; G.frame = null; makePoster(); } else { G.cell++; startCell(); } }
+const bothAbsent = () => G.forcePre || (!(G.age.local < T.hbStale) && !(G.age.visitor < T.hbStale));
+// 一段：放牌 → 翻開（briefing：看到場景與情境句）→ 同框演 playSec 秒（兩人各自走、靠近、遞與接）→ 定格（靠近了／晚到的版本）→ 停住等主持
 function updateCell(dt) {
-  const c = G.c, goal = Scene.GOALX[S().city]; c.t += dt;
-  if (c.reveal >= 0) { c.reveal += dt; if (!c.done && c.reveal > 1) finishCell(); }
-  if (c.done) { c.doneT += dt; if (c.doneT > T.revealHold) { if (G.cell >= nCells() - 1) { G.phase = 'arrival'; G.at = 0; G.tearAt = null; G.snap = false; G.frame = null; makePoster(); } else { G.cell++; startCell(); } } return; }
-  // 斷線改預錄：在地人沒人在線 → 預錄補一張牌（標紅）；訪客沒人在線 → 預錄選牌、走、放（標紅）
+  const c = G.c; c.t += dt;
+  if (c.reveal >= 0) c.reveal += dt;
+  if (c.done) { c.doneT += dt; if (bothAbsent() && c.doneT > T.revealHold) nextCell(); return; }
   const absL = G.forcePre || !(G.age.local < T.hbStale);
   if (absL && !c.lcard && c.t > T.localAbsentAfter && c.reveal < 0) pick('local', G.lhand[0], 'prerec');
-  const vi = visitorInput(); c.vsrc = vi.src; c.walking = false;
-  if (vi.src === 'prerec' && !c.vcard && c.t > T.visitorAbsentAfter) c.vcard = G.vhand[0];
-  if (!c.vplaced && vi.walk && !c.reached) { c.walking = true; c.x = Math.min(goal, c.x + 90 * dt); c.ph += dt * 7 * 90 / 78; if (c.x >= goal - 4) { c.reached = true; c.reachT = c.t; } }
-  if (!c.vplaced && c.reached && vi.put) { if (c.vcard) { c.vplaced = true; c.putT = 0; } else if (!G.marks.some(m => m.s === '？' && c.t - m.t0 < m.d)) mark('？', 1.8); }
-  if (c.vplaced) c.putT += dt;
-  if (c.vplaced && c.lcard && c.reveal < 0) { c.reveal = 0; }
+  const vi = moveInput('v'), li = moveInput('l'); c.vsrc = vi.src; c.walking = false; c.lwalking = false;
+  if (!c.vcard && vi.src === 'prerec' && !c.proxy && c.t > T.visitorAbsentAfter && c.reveal < 0) pick('visitor', G.vhand[0], 'prerec');
+  if (c.lcard && c.vcard && c.reveal < 0) { c.reveal = 0; c.stage = 'brief'; c.bt = 0; c.lastEv = c.t; }
+  if (c.stage === 'brief') { c.bt += dt; if (c.bt >= T.briefSec) { c.stage = 'play'; c.pt = 0; c.lastEv = c.t; } }
+  else if (c.stage === 'play') {
+    c.pt += dt; const sp = T.walkSpeed;
+    if (Math.abs(vi.dx) > .05) { c.x = clampX(c.x + vi.dx * sp * dt); c.ph += dt * 7 * sp * Math.abs(vi.dx) / 78; c.walking = true; }
+    if (Math.abs(li.dx) > .05) { c.lx = clampX(c.lx + li.dx * sp * dt); c.lph += dt * 7 * sp * Math.abs(li.dx) / 78; c.lwalking = true; }
+    c.near = nearNow(); c.nearT = c.near ? (c.nearT || 0) + dt : 0;
+    const auto = vi.src === 'prerec' && li.src === 'prerec'; // 兩邊都由預錄時，系統代做「伸手、遞、接」
+    if (auto && c.near && c.nearT > 1) { c.rV = c.rL = true; if (c.nearT > 2 && !c.handed) { c.handed = true; c.handT = c.t; } }
+    if (c.handed && c.t - c.handT > 1.2) freezeCell(); else if (c.pt >= T.playSec && !(c.near && (c.rV || c.rL) && c.pt < T.playSec + 3)) freezeCell(); // 時間到：若兩人正靠近且在伸手／遞接，多給 3 秒收尾
+  }
 }
-function finishCell() {
-  const c = G.c, s = S(); c.done = true; c.doneT = 0; render(); thumbCv.getContext('2d').drawImage(cv, 0, 0, 1280, 720, 0, 0, 320, 180);
+// 帶著什麼進下一段：在地人遞、訪客接＝帶著那件東西（待定規則：目前遞的是在地人自己放的那張牌；之後可換成別的判斷）。沒遞成＝沒帶。
+function decideCarry(vm, lm) { return G.c.handed ? { tag: lm.tag || 'item', label: lm.label, carry: lm.carry || 0 } : null; }
+function freezeCell() {
+  const c = G.c, s = S(); c.meet = nearNow() || !!c.handed; c.near = nearNow(); c.done = true; c.stage = 'done'; c.doneT = 0; c.lastEv = c.t; c.item = null; c.rV = c.rL = false;
+  const lm = MAT(s.city, c.lcard), vm = MAT(s.visitor, c.vcard); G.nextCarry = decideCarry(vm, lm); c.carryInfo = G.nextCarry;
+  render(); thumbCv.getContext('2d').drawImage(cv, 0, 0, 1280, 720, 0, 0, 320, 180);
   const th = document.createElement('canvas'); th.width = 320; th.height = 180; th.getContext('2d').drawImage(thumbCv, 0, 0);
-  const lm = MAT(s.city, c.lcard), vm = MAT(s.visitor, c.vcard); G.day[G.side].cells[G.cell] = { thumb: th, cards: [lm.label, vm.label], vsrc: c.vsrc, lsrc: c.lsrc };
+  G.day[G.side].cells[G.cell] = { thumb: th, cards: [lm.label, vm.label], vsrc: c.vsrc, lsrc: c.lsrc, meet: c.meet, carry: G.nextCarry ? G.nextCarry.label : '' };
   G.lpool = G.lpool.filter(x => x !== c.lcard); G.vpool = G.vpool.filter(x => x !== c.vcard);
-  const cr = [vm, lm].filter(m => m.carry).pop(); G.nextCarry = cr ? cr : null; // 上一格放了什麼，帶進下一格（佔位規則）
+}
+const mm = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; }, fmtT = x => { x = ((Math.round(x) % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
+function clockNow() { // 時鐘只顯示時刻、不倒數：放牌時＝起點，往前走時往終點走，會合＝終點
+  const cell = CELL(), a = mm(cell.clock0); let b = mm(cell.clock1); if (b < a) b += 1440;
+  if (G.phase === 'arrival') return fmtT(b + 18); const c = G.c; const k = !c ? 0 : c.done ? 1 : c.reveal >= 0 ? walkP() : 0; return fmtT(a + (b - a) * k);
+}
+const online = r => G.ages && G.ages[r] !== undefined && G.ages[r] < T.hbStale;
+function nextInfo() {
+  const p = G.phase;
+  if (p === 'lobby') return { label: '開始：第一段', enabled: true };
+  if (p === 'cell') return G.c.done ? { label: G.cell >= nCells() - 1 ? '下一步：一天拼好' : '下一段：' + D.cells[G.cell + 1].short, enabled: true } : { label: '下一段（等會合）', enabled: false };
+  if (p === 'arrival') return G.tearAt == null ? { label: '代按「現在」', enabled: true } : { label: G.side === 0 ? '換邊' : '看兩張海報', enabled: G.at - G.tearAt >= T.arrivalMin };
+  if (p === 'swap') return { label: '開始下一邊', enabled: true };
+  return { label: '重來', enabled: true };
 }
 const progress = () => G.day.reduce((n, d) => n + d.cells.filter(Boolean).length, 0), total = () => D.sides.length * nCells();
 // ---- 繪圖 ----
 function pill(s, x, y, size, fg, bg, rot = 0) { label(ctx, s, x, y, size, fg, bg, rot); }
 function txt(s, x, y, size, col = INK, al = 'center') { ctx.save(); ctx.font = `700 ${size}px ${FONT}`; ctx.fillStyle = col; ctx.textAlign = al; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
 function drawVisitorAt(x, y, sc, pose, prop, alpha = 1) { return Doll.draw(ctx, { cx: x, cy: Scene.feetCy(sc) + y, s: sc }, pose, costume(S().visitor), null, { alpha, prop: prop || 0 }); }
-function cardBack(x, y, who, set, msg) { // 牌背（看不到對方放了什麼）
-  ctx.save(); ctx.translate(x, y); if (set) { ctx.rotate(who === 'v' ? -.04 : .04); sticker(ctx, torn([[-110, -140], [110, -140], [110, 140], [-110, 140]], rng(who === 'v' ? 3 : 4), 2, 18), CCOL[who === 'v' ? S().visitor : S().city], { border: 7 }); txt('？', 0, -10, 90, '#fff'); } else { ctx.fillStyle = 'rgba(246,240,226,.55)'; ctx.fillRect(-110, -140, 220, 280); ctx.setLineDash([12, 8]); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.strokeRect(-110, -140, 220, 280); ctx.setLineDash([]); }
-  ctx.restore(); pill(msg, x, y + 190, 26, set ? '#fff' : INK, set ? GREEN : '#fff');
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+const OFF = () => bannerOn() ? 70 : 0;
+function bannerList() { return null; } // v11：斷線警示只放在主持控台（使用者要求），大螢幕與手機不放紅色警示條
+let _bn = false; const bannerOn = () => _bn;
+function drawBanner() { const b = bannerList(); _bn = !!b; if (!b) return; ctx.save(); ctx.fillStyle = RED; ctx.fillRect(0, 0, 1600, 76); ctx.restore(); txt(b[0], 40, 26, 34, '#fff', 'left'); txt(b[1], 40, 58, 24, '#ffe3e3', 'left'); }
+function topBar() {
+  const o = OFF(), g = G.phase === 'cell' ? G.cell : 99;
+  ctx.save(); rr(40, 24 + o, 150, 64, 32); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); txt(clockNow(), 115, 57 + o, 40, INK);
+  D.cells.forEach((cell, i) => { const x = 800 + (i - 1.5) * 150, st = G.phase !== 'cell' || i < g || (i === g && G.c.done) ? 'done' : i === g ? 'now' : 'todo';
+    ctx.save(); rr(x - 62, 34 + o, 124, 46, 23); ctx.fillStyle = st === 'done' ? GREEN : st === 'now' ? GOLD : 'rgba(255,255,255,.72)'; ctx.fill(); ctx.restore(); txt(cell.short, x, 58 + o, 26, st === 'done' ? '#fff' : st === 'now' ? INK : '#6a6580'); });
 }
-function cardFace(x, y, who, k) { // 翻開：圖＋標籤＋「這位組員的選擇」
-  const city = who === 'v' ? S().visitor : S().city, id = who === 'v' ? G.c.vcard : G.c.lcard, m = MAT(city, id), sx = Math.abs(Math.cos(k * Math.PI));
-  ctx.save(); ctx.translate(x, y); ctx.scale(k < .5 ? sx : sx, 1);
-  if (k < .5) { sticker(ctx, torn([[-110, -140], [110, -140], [110, 140], [-110, 140]], rng(3), 2, 18), CCOL[city], { border: 7 }); }
-  else { sticker(ctx, torn([[-110, -140], [110, -140], [110, 140], [-110, 140]], rng(5), 2, 18), PAPER, { border: 7 }); ctx.drawImage(matImg(m), -90, -125, 180, 180); txt(m.label, 0, 90, 40, INK); txt(m.type, 0, 122, 20, '#777'); }
-  ctx.restore(); if (k > .6) pill(CITY[city] + '組員的選擇', x, y + 190, 24, '#fff', CCOL[city]);
+function taskPill(t) { const o = OFF(); ctx.save(); ctx.font = `700 42px ${FONT}`; const w = ctx.measureText(t).width + 80; rr(800 - w / 2, 100 + o, w, 68, 34); ctx.fillStyle = 'rgba(14,12,22,.84)'; ctx.fill(); ctx.restore(); txt(t, 800, 135 + o, 42, '#fff'); }
+// 半格：虛線＝待放、牌背朝上＋？＝已放未翻、牌面並排＝已翻開（左＝在地人、右＝訪客，固定不對調）
+function slotCard(x, y, who, k, sc = 1) {
+  const s = S(), c = G.c, city = who === 'v' ? s.visitor : s.city, id = who === 'v' ? c.vcard : c.lcard, src = who === 'v' ? c.vsrc2 : c.lsrc, rev = c.reveal >= 0, w = 200 * sc, h = 250 * sc;
+  ctx.save(); ctx.translate(x, y);
+  if (!id) { ctx.fillStyle = 'rgba(246,240,226,.5)'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.setLineDash([12, 8]); ctx.lineWidth = 5; ctx.strokeStyle = CCOL[city]; ctx.strokeRect(-w / 2, -h / 2, w, h); ctx.setLineDash([]); txt('待放', 0, 0, 34 * sc, INK); }
+  else if (!rev) { ctx.rotate(who === 'v' ? .03 : -.03); sticker(ctx, torn([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], rng(who === 'v' ? 3 : 4), 2, 16), CCOL[city], { border: 7 }); txt('？', 0, -10, 100, '#fff'); txt('牌背朝上', 0, 80, 26, '#fff'); }
+  else { const m = MAT(city, id), sx = Math.max(.05, Math.abs(Math.cos(k * Math.PI))); ctx.scale(sx, 1);
+    if (k < .5) sticker(ctx, torn([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], rng(3), 2, 16), CCOL[city], { border: 7 });
+    else { sticker(ctx, torn([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], rng(5), 2, 16), PAPER, { border: 7 }); ctx.drawImage(matImg(m), -80 * sc, -h / 2 + 12 * sc, 160 * sc, 160 * sc); txt(m.label, 0, 82 * sc, 40 * sc, INK); } }
+  ctx.restore();
+  const cap = !id ? (who === 'v' ? '訪客' : '在地人') : !rev ? CITY[city] + '組員已放' : CITY[city] + '放了';
+  pill(cap, x, y + h / 2 + 34, 26, !id ? '#fff' : INK, !id ? CCOL[city] : '#fff'); if (id && src === 'prerec') pill('預錄', x, y - h / 2 - 8, 24, '#fff', RED);
+}
+function viewOf() { // 給 PlayView 的資料（手機端用同一份格式）
+  const c = G.c, s = S(), m = c.lcard ? MAT(s.city, c.lcard) : null;
+  return { city: s.city, visitor: s.visitor, tint: CELL().tint, x: c.x, lx: c.lx, wv: c.walking, wl: c.lwalking, phv: c.ph, phl: c.lph, rv: c.rV, rl: c.rL, item: c.item, itemImg: m ? matImg(m) : null, handed: c.handed, prox: c.stage === 'play' || c.done ? walkP() : 0, t: G.t, clips, cos: { khh: costume('khh'), ams: costume('ams') }, prop: G.carry || 0, sc: 300 };
+}
+function statusLine() {
+  const c = G.c, s = S(); let t; const idle = c.t - (c.lastEv || 0), ci = c.carryInfo;
+  if (c.done) t = (c.meet ? '定格：兩人靠近了' : '定格：沒靠近，晚到的版本（不扣分）') + (ci ? '・帶著：' + ci.label + '・下一段多一張牌' : '') + '・等主持按下一段';
+  else if (c.stage === 'play' || c.stage === 'brief') t = (c.stage === 'brief' ? '格亮了。' : '') + (G.camJ && c.vsrc === 'cam' ? '訪客用鏡頭動作' : '兩人各自用手機移動人偶');
+  else if (!c.lcard && !c.vcard) t = '兩位組員各放一張牌';
+  else t = CITY[c.lcard ? s.city : s.visitor] + '組員已放，等' + CITY[c.lcard ? s.visitor : s.city] + '組員' + (idle >= T.idleHint ? '（已等 ' + Math.round(idle) + ' 秒）' : '');
+  ctx.fillStyle = 'rgba(14,12,22,.78)'; ctx.fillRect(0, 836, 1600, 64); txt(t, 800, 869, t.length > 40 ? 28 : 32, '#fff');
 }
 function drawCell() {
-  const c = G.c, s = S(), city = s.city, task = TASK(), goal = Scene.GOALX[city];
-  ctx.drawImage(Scene.bg(city, CELL().tint), 0, 0);
-  Scene.circle(ctx, goal, 650, 46, city === 'khh' ? '#9fc0e8' : '#f4b27f'); txt(task.goal, goal, 650, 36, INK);
-  // 兩張牌的位置：左＝訪客的牌（要放下才算），右＝在地人的牌
-  const k = c.reveal >= 0 ? pr(c.reveal, 0, .9) : 0;
-  if (c.reveal < 0) { cardBack(520, 270, 'v', c.vplaced, c.vplaced ? CITY[s.visitor] + '組員已放' : '等' + CITY[s.visitor] + '組員走到目的地放牌'); cardBack(1000, 270, 'l', !!c.lcard, c.lcard ? CITY[city] + '組員已放' : '等' + CITY[city] + '組員放牌'); }
-  else { cardFace(520, 270, 'v', k); cardFace(1000, 270, 'l', k); }
-  let pose, prop = G.carry || 0;
-  if (c.vsrc === 'cam' && G.camJ) pose = G.camJ; else if (c.vplaced) pose = Skel.at(clips.toastH, c.putT); else if (c.walking) pose = Doll.walkPose(c.ph, 1); else pose = Skel.at(clips.wait, c.t);
-  const h = drawVisitorAt(c.x, c.y, 330, pose, prop, pr(c.t, 0, .6));
-  G.marks.forEach(m => { const a = c.t - m.t0; if (a >= 0 && a < m.d) { ctx.save(); ctx.globalAlpha = Math.min(1, (m.d - a) * 3); Scene.bubble(ctx, h.head[0] + 70, h.head[1] - 78 - a * 8, m.s, '#ffe14d'); ctx.restore(); } });
-  Scene.near(ctx, city); if (TINTS[CELL().tint]) { ctx.fillStyle = TINTS[CELL().tint]; ctx.fillRect(0, 0, 1600, 900); } else Scene.tint(ctx, CELL().tint);
-  if (c.done) { ctx.save(); ctx.globalAlpha = ez(pr(c.doneT, 0, .4)); pill('這一格補滿了', 800, 520, 56, '#fff', GREEN, -.03); ctx.restore(); }
-}
-function drawHud() {
-  const s = S(), c = G.c; let y = 36; const add = (t, bg) => { pill(t, 215, y, 22, '#fff', bg); y += 46; };
-  add('訪客：' + CITY[s.visitor] + '組員 → ' + CITY[s.city], CCOL[s.visitor]);
-  add(c.vsrc === 'cam' ? '動作：鏡頭（只傳關節數值）' : c.vsrc === 'btn' ? '動作：手機按鈕' : c.vsrc === 'wait' ? '動作：等訪客操作' : '動作：預錄（示意）', c.vsrc === 'cam' || c.vsrc === 'btn' ? GREEN : c.vsrc === 'wait' ? '#6a6a80' : RED);
-  const lOn = G.age.local < T.hbStale; add(c.lsrc === 'prerec' ? '在地人牌：預錄補上' : lOn ? '在地人：' + CITY[s.city] + '組員在線' : '在地人未連線（逾時改預錄）', c.lsrc === 'prerec' || !lOn ? RED : CCOL[s.city]);
-  const n = progress(), tot = total(); ctx.fillStyle = 'rgba(14,12,22,.6)'; ctx.fillRect(560, 14, 480, 100); txt('共同進度', 800, 36, 24, '#fff'); for (let i = 0; i < tot; i++) { const x = 800 - (tot - 1) * 24 + i * 48; ctx.fillStyle = i < n ? GREEN : 'rgba(246,240,226,.25)'; ctx.fillRect(x - 19, 56, 38, 18); } txt(`${n}/${tot} 格`, 800, 94, 22, '#fff');
-  ctx.fillStyle = 'rgba(14,12,22,.74)'; ctx.fillRect(0, 780, 1600, 120);
-  txt(`第 ${G.cell + 1}/${nCells()} 段・${CELL().tod}・${CITY[s.city]}　${TASK().text}`, 800, 812, 32, '#fff');
-  txt(`牌堆剩：在地人 ${G.lpool.length} 張　訪客 ${G.vpool.length} 張（每段各發 3 張）　訪客帶著：${G.carry ? G.carryLabel + '（上一格帶來）' : '（沒有）'}`, 800, 856, 26, '#d9d2f2');
-  pill('示意：任務與牌是佔位，待組員決定', 1380, 40, 22, '#fff', RED);
+  const c = G.c, s = S(), city = s.city, task = TASK(), o = OFF(), st = c.stage;
+  PlayView.draw(ctx, viewOf());
+  const rev = c.reveal >= 0, k = rev ? pr(c.reveal, 0, .9) : 0, big = c.done ? ez(pr(c.doneT, 0, .5)) : 0, sc = !rev ? 1 : c.done ? lerp(.7, .85, big) : .7, yy = (!rev ? 385 : c.done ? 400 : 345) + o * .3, ldx = c.done ? 130 : 120;
+  slotCard(800 - ldx, yy, 'l', k, sc); slotCard(800 + ldx, yy, 'v', k, sc);
+  topBar(); taskPill(task.text.replace(/【佔位[^】]*】/, ''));
+  if (st === 'brief') { const g = CITY[s.visitor] + '組員：' + task.goal + '前有人在等你'; ctx.save(); ctx.font = `700 30px ${FONT}`; const w = ctx.measureText(g).width + 60; rr(800 - w / 2, 182 + o, w, 50, 25); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill(); ctx.restore(); txt(g, 800, 208 + o, 30, INK); }
+  if (st === 'play') { ctx.save(); ctx.beginPath(); ctx.arc(1500, 150 + o, 46, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); txt(String(Math.max(0, Math.ceil(T.playSec - c.pt))), 1500, 152 + o, 54, INK); }
+  if (c.done) { ctx.save(); ctx.globalAlpha = big; const m = c.meet; pill(m ? '靠近了' : '晚到的版本', 800, 205 + o, 40, '#fff', m ? GREEN : '#6a6a80', -.02); if (c.carryInfo) pill('帶著：' + c.carryInfo.label + '　下一段牌堆多一張', 800, 262 + o, 28, INK, GOLD); ctx.restore(); }
+  statusLine(); pill('內容為佔位', 1490, 800, 20, '#fff', '#6a6a80');
 }
 function drawLobby() {
   ctx.drawImage(Scene.bg('ams', '早上'), 0, 0); Scene.near(ctx, 'ams'); ctx.fillStyle = 'rgba(14,12,22,.5)'; ctx.fillRect(0, 0, 1600, 900);
@@ -134,6 +183,7 @@ function arrivalView() {
   pill(live ? '抵達的一刻：' + CITY[city] + '組員的即時鏡頭（已拼貼化）' : '抵達的一刻：預錄示意（不是即時鏡頭）', 800, 52, 32, '#fff', live ? GREEN : RED);
   drawVisitorAt(1330, 0, 360, Skel.at(clips.toastH, G.at % 3.5), 0, pr(G.at, 3.4, 4.4)); pill(CITY[S().visitor] + '組員的化身疊進來', 1330, 790, 22, '#fff', CCOL[S().visitor]);
 }
+function drawBanner2() { if (bannerList()) drawBanner(); }
 function tearOver(k) { // 海報撕開：沿鋸齒線分左右兩片往外滑，露出底下的抵達畫面
   const rn = rng(77), pts = []; for (let y = 0; y <= 900; y += 30) pts.push([800 + (rn() - .5) * 46, y]); const e = ez(k);
   [true, false].forEach(left => { ctx.save(); ctx.translate((left ? -1 : 1) * e * 900, 0); ctx.rotate((left ? -1 : 1) * e * .1); ctx.beginPath(); if (left) { ctx.moveTo(0, 0); pts.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(0, 900); } else { ctx.moveTo(1600, 0); pts.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(1600, 900); } ctx.closePath(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 24; ctx.fillStyle = '#e9dcc0'; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.save(); ctx.clip(); posterCard(400, 40, 800, 820, G.side, -.01); ctx.restore(); ctx.restore(); });
@@ -154,17 +204,18 @@ function drawSwap() {
 }
 function drawEnd() {
   ctx.fillStyle = '#e9dcc0'; ctx.fillRect(0, 0, 1600, 900); ctx.save(); ctx.globalAlpha = .35; ctx.drawImage(Scene.bg('khh', '早上'), 0, 0); ctx.restore();
-  posterCard(40, 30, 740, 820, 0, -.012); posterCard(820, 30, 740, 820, 1, .012); txt(`共同進度 ${progress()}/${total()} 格　S：存海報`, 800, 878, 24, INK);
+  posterCard(40, 30, 740, 820, 0, -.012); posterCard(820, 30, 740, 820, 1, .012); txt('兩張海報完成　S：存海報', 800, 878, 24, INK);
 }
 function render() {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 1280, 720); ctx.save(); ctx.scale(.8, .8);
-  if (G.phase === 'lobby') drawLobby(); else if (G.phase === 'cell') { drawCell(); drawHud(); } else if (G.phase === 'arrival') { drawArrival(); pill(`共同進度 ${progress()}/${total()} 格`, 215, 36, 22, '#fff', '#333'); } else if (G.phase === 'swap') drawSwap(); else drawEnd();
+  if (G.phase === 'lobby') drawLobby(); else if (G.phase === 'cell') { drawCell(); } else if (G.phase === 'arrival') { drawArrival(); drawBanner2(); } else if (G.phase === 'swap') drawSwap(); else drawEnd();
   if (Net.mode === 'p2p') { const ok = Object.keys(Net.clients).some(k => Net.clients[k].open); ctx.font = '22px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = ok ? '#bfe' : '#fdd'; const rs = Object.values(Net.clients).filter(c => c.open).map(c => (c.role === 'khh' ? '高雄' : c.role === 'ams' ? '阿姆斯特丹' : c.role === 'host' ? '控台' : '?') + ':' + (c.route || '…')).join('  '); ctx.fillText('連線 ' + Net.statusText() + (rs ? '  ' + rs : ''), 16, 884); }
   if (G.forcePre) pill('主持已切預錄', 1380, 90, 22, '#fff', RED);
-  ctx.restore(); const nx = document.getElementById('nx'); nx.style.display = ['lobby', 'swap', 'end'].includes(G.phase) || (G.phase === 'arrival' && (G.tearAt == null || G.at - G.tearAt >= T.arrivalMin)) ? 'block' : 'none'; nx.textContent = G.phase === 'end' ? '重來' : G.phase === 'arrival' && G.tearAt == null ? '現在（代在地人按）' : '下一步';
+  ctx.restore(); const nx = document.getElementById('nx'), ni = nextInfo(); nx.style.display = G.phase === 'cell' && !G.c.done ? 'none' : 'block'; nx.textContent = ni.label; nx.disabled = !ni.enabled; nx.style.opacity = ni.enabled ? 1 : .5;
 }
 function advance() {
   if (G.phase === 'lobby') { G.side = 0; startSide(); }
+  else if (G.phase === 'cell') { if (G.c && G.c.done) nextCell(); }
   else if (G.phase === 'arrival') { if (G.tearAt == null) { G.tearAt = G.at; return; } if (G.at - G.tearAt < T.arrivalMin && !AUTO) return; if (G.side === 0) { G.phase = 'swap'; G.swapT = 0; } else G.phase = 'end'; }
   else if (G.phase === 'swap') { G.side = 1; startSide(); }
   else if (G.phase === 'end') { const f = G.forcePre; G = newG(); G.forcePre = f; }
@@ -177,16 +228,24 @@ function step(dt) {
 }
 let _last = '';
 function publish() {
-  const inCell = G.phase === 'cell', s = ['cell', 'arrival', 'swap'].includes(G.phase) ? S() : null, c = G.c, lab = (city, ids) => ids.map(id => ({ id, label: MAT(city, id).label, type: MAT(city, id).type, img: MAT(city, id).img }));
-  const st = { phase: G.phase, side: G.side, cell: G.cell, nCells: nCells(), city: s && s.city, visitor: s && s.visitor, tod: inCell ? CELL().tod : null, task: inCell ? TASK().text : null, goal: inCell ? TASK().goal : null,
-    lhand: s ? lab(s.city, G.lhand) : [], vhand: s ? lab(s.visitor, G.vhand) : [], lpick: inCell ? c.lcard : null, vpick: inCell ? c.vcard : null, vplaced: inCell ? c.vplaced : false, reached: inCell ? c.reached : false, revealed: inCell ? c.reveal >= 0 : false, done: inCell ? c.done : false, carry: G.carryLabel && G.carry ? G.carryLabel : '', progress: progress(), total: total(), forcePre: G.forcePre, tore: G.tearAt != null, ready: G.ready };
+  const inCell = G.phase === 'cell', s = ['cell', 'arrival', 'swap'].includes(G.phase) ? S() : null, c = G.c, lab = (city, ids) => ids.map(id => ({ id, label: MAT(city, id).label, type: MAT(city, id).type, img: MAT(city, id).img })), face = (city, id) => inCell && c.reveal >= 0 && id ? { label: MAT(city, id).label, img: MAT(city, id).img } : null;
+  // 牌背朝上期間只公布「放了沒」，不公布放了哪張（修 v10：lpick/vpick 以前直接公開）。翻開後才給牌面。
+  const st = { phase: G.phase, side: G.side, cell: G.cell, nCells: nCells(), city: s && s.city, visitor: s && s.visitor, tod: inCell ? CELL().tod : null, task: inCell ? TASK().text.replace(/【佔位[^】]*】/, '') : null, goal: inCell ? TASK().goal : null,
+    lhand: s ? lab(s.city, G.lhand) : [], vhand: s ? lab(s.visitor, G.vhand) : [], lplaced: inCell ? !!c.lcard : false, vplaced: inCell ? !!c.vcard : false, lface: inCell ? face(s.city, c.lcard) : null, vface: inCell ? face(s.visitor, c.vcard) : null, lsrc: inCell ? c.lsrc : null, vsrc: inCell ? c.vsrc2 : null,
+    stage: inCell ? c.stage : null, tint: inCell ? CELL().tint : null, count: inCell ? Math.max(0, Math.ceil(T.playSec - c.pt)) : 0, briefLeft: inCell ? Math.max(0, Math.ceil(T.briefSec - c.bt)) : 0, px: inCell ? Math.round(c.x / 12) * 12 : 0, plx: inCell ? Math.round(c.lx / 12) * 12 : 0, wv: inCell ? c.walking : false, wl: inCell ? c.lwalking : false, rv: inCell ? c.rV : false, rl: inCell ? c.rL : false, item: inCell && c.item ? { x: Math.round(c.item.x / 10) * 10, y: Math.round(c.item.y / 10) * 10 } : null, handed: inCell ? !!c.handed : false, prox: inCell ? +walkP().toFixed(1) : 0, cos: { khh: costume('khh'), ams: costume('ams') }, itemImg: inCell && c.lcard && c.reveal >= 0 ? MAT(s.city, c.lcard).img : null, near: inCell ? c.near : false, meet: inCell ? c.meet : false, carryNext: inCell && c.carryInfo ? c.carryInfo.label : '', bonusTag: G.bonus || null, reached: false, revealed: inCell ? c.reveal >= 0 : false, done: inCell ? c.done : false, walkP: inCell ? +walkP().toFixed(2) : 0, clock: s ? clockNow() : '', idle: inCell ? Math.round(c.t - (c.lastEv || 0)) : 0, idleHint: T.idleHint, online: { khh: !!online('khh'), ams: !!online('ams') },
+    carry: G.carryLabel && G.carry ? G.carryLabel : '', pool: s && G.lpool ? [G.lpool.length, G.vpool.length] : null, next: nextInfo(), progress: progress(), total: total(), forcePre: G.forcePre, tore: G.tearAt != null, ready: G.ready };
   const j = JSON.stringify(st); if (j !== _last) { _last = j; Net.publish(st); }
 }
 function onMsg(m) {
-  if (m.t === 'host') { if (m.cmd === 'next') advance(); else if (m.cmd === 'prerec') G.forcePre = !G.forcePre; else if (m.cmd === 'reset') { const f = G.forcePre; G = newG(); G.forcePre = f; } }
+  if (m.t !== 'mv' && m.t !== 'pose') { (window.__mlog = window.__mlog || []).push(Object.assign({ at: +G.t.toFixed(1) }, m)); if (window.__mlog.length > 60) window.__mlog.shift(); } // 除錯用：最近的操作訊息
+  if (m.t === 'host') { if (m.cmd === 'next') advance(); else if (m.cmd === 'prerec') G.forcePre = !G.forcePre; else if (m.cmd === 'proxy') { if (G.phase === 'cell' && G.c && !G.c.done) { const c = G.c; c.proxy = c.reveal >= 0; if (c.reveal < 0) { const sd = S(), miss = [!c.lcard && 'local', !c.vcard && 'visitor'].filter(Boolean), offl = miss.filter(r => !online(r === 'local' ? sd.city : sd.visitor)), w = offl[0] || (c.t - (c.lastEv || 0) >= T.idleHint ? miss[0] : null); if (w) pick(w, w === 'local' ? G.lhand[0] : G.vhand[0], 'prerec'); c.proxy = false; } } } else if (m.cmd === 'reset') { const f = G.forcePre; G = newG(); G.forcePre = f; } }
   else if (m.t === 'ready') G.ready[m.role] = !!m.on; else if (m.t === 'now') { if (G.phase === 'arrival' && G.tearAt == null) G.tearAt = G.at; }
   else if (m.t === 'pick') pick(m.role, m.id, 'real'); else if (m.t === 'unpick') unpick(m.role);
-  else if (m.t === 'vin') G.vin = { walk: !!m.walk, put: !!m.put, t: G.t };
+  else if (m.t === 'mv') { (m.role === 'local' ? (G.mvL = { dx: +m.dx || 0, t: G.t }) : (G.mvV = { dx: +m.dx || 0, t: G.t })); }
+  else if (m.t === 'goto') { if (G.c && G.c.stage === 'play') { if (m.role === 'local') G.c.gL = clampX(+m.x); else G.c.gV = clampX(+m.x); } }
+  else if (m.t === 'reach') { if (G.c && G.c.stage === 'play') { if (m.role === 'local') G.c.rL = !!m.on; else G.c.rV = !!m.on; if (!m.on && m.role === 'local') G.c.item = null; } }
+  else if (m.t === 'drag') { if (G.c && G.c.stage === 'play' && m.role === 'local' && G.c.rL) G.c.item = { x: +m.x, y: +m.y }; }
+  else if (m.t === 'give') { const c = G.c; if (c && c.stage === 'play' && m.role === 'local') { if (nearNow() && c.rV && Math.abs(+m.x - c.x) < 200) { c.handed = true; c.handT = c.t; } c.item = null; } }
   else if (m.t === 'pose') { G.camJ = Skel.unpack(m.p); G.camT = G.t; G.camWalk = !!m.w; G.camGrab = !!m.g; }
   else if (m.t === 'costume') { try { localStorage.setItem('v9c_' + m.city, JSON.stringify(m.cfg)); } catch (e) {} }
 }
@@ -194,9 +253,9 @@ function onFrame(url) { if (G.phase !== 'arrival') return; const im = new Image(
 addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); advance(); } else if (e.key === 'r') { const f = G.forcePre; G = newG(); G.forcePre = f; } else if (e.key === 's' && G.phase === 'end') cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'tnda-two-city-posters.png'; a.click(); }); });
 (async () => {
   D = await (await fetch('data/content.json')).json(); T = D.timing; const idx = await (await fetch('clips/index.json')).json(); for (const c of idx) clips[c.id] = await (await fetch('clips/' + c.file)).json();
-  await Doll.load('assets/avatar-kit'); await Scene.load('assets/avatar-kit'); E.clips = clips; G = newG(); await Net.init(); Net.onMsg(onMsg); Net.onHello(() => { _last = ''; publish(); }); Net.onFrame(onFrame); Net.onHb(a => { G.age = Object.assign({}, a); if (G.phase === 'cell' || G.phase === 'arrival') { G.age.local = a[S().city]; G.age.visitor = a[S().visitor]; } }); await document.fonts.ready;
-  window.__stage = { step: dt => { step(dt); render(); }, ff: sec => { for (let t = 0; t < sec; t += 1 / 15) step(1 / 15); render(); }, get G() { return G; }, D, onMsg, onFrame, advance, setAge: a => { G.age = a; } };
+  await Doll.load('assets/avatar-kit'); await Scene.load('assets/avatar-kit'); E.clips = clips; G = newG(); await Net.init(); Net.onMsg(onMsg); Net.onHello(() => { _last = ''; publish(); }); Net.onFrame(onFrame); Net.onHb(a => { G.ages = Object.assign({}, a); G.age = Object.assign({}, a); if (G.phase === 'cell' || G.phase === 'arrival') { G.age.local = a[S().city]; G.age.visitor = a[S().visitor]; } }); await document.fonts.ready;
+  window.__stage = { step: dt => { step(dt); render(); }, ff: sec => { for (let t = 0; t < sec; t += 1 / 15) step(1 / 15); render(); }, get G() { return G; }, D, onMsg, onFrame, advance, setAge: a => { G.age = a; G.ages = a; } };
   window.ready = true;
-  if (!MANUAL) { let last = performance.now(); const loop = now => { step(Math.min(.1, (now - last) / 1000)); last = now; render(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); } else render();
+  if (!MANUAL) { let last = performance.now(); const loop = now => { step(Math.min(.1, (now - last) / 1000) * (window.__speed || 1)); last = now; render(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); } else render();
 })();
 </script>
