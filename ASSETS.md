@@ -7,8 +7,8 @@
 |---|---|---|---|---|---|---|
 | 03_collage-render/avatar-kit/parts、icons、stickers、scenes、previews（參考圖總圖除外） | 圖 | 美術以程式與手繪邏輯自製（本專案） | 本專案自有 | 是 | 是 | 頭是地標替身，非照片；逐檔來源待美術補 |
 | 00_docs/proposal/meaning-v1/、archive/*（示意圖、截圖、影片） | 圖／影片 | 本專案自製 | 本專案自有 | 是 | 否 | 示意用 |
-| 01_proto-web/demo、05_prototypes-archive/*/demo（mp4） | 影片 | 本專案錄製 | 本專案自有 | 是 | 否 | |
-| 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | 同檔另在 05_prototypes-archive/v3/mp/ |
+| 01_proto-web/demo（mp4） | 影片 | 本專案錄製 | 本專案自有 | 是 | 否 | |
+| 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | |
 | 01_proto-web/assets/avatar-kit/ | 圖 | 同造型庫 | 本專案自有 | 是 | 是 | |
 | 00_docs/proposal/script-v1/images/ | 圖 | 本專案自製（Python PIL 示意圖，無外部素材） | 本專案自有 | 是 | 否 | 劇本示意 |
 | 字型 | 字型 | 網頁只指定 `Noto Sans TC` 名稱，**未內嵌字型檔** | Noto Sans TC 為 SIL OFL 1.1 | 是 | 是 | 若日後內嵌要附授權 |
