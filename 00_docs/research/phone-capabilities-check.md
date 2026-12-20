@@ -33,8 +33,32 @@
 - Web Audio 延遲：MDN 該頁沒寫數字。`baseLatency`／`outputLatency` 可讀出系統估計值，iOS 的 outputLatency 常常讀不到（0 或 undefined）【推測】。真實點擊到出聲的時間必須用錄音量測【待實機】。藍牙耳機延遲通常明顯更高【推測】。
 - 想要低延遲的短音效：載入後解碼成 AudioBuffer，用 `AudioBufferSourceNode` 播放，不要每次建 `<audio>` 元素【通則，推測】。
 
+## 實機回報 1：iPhone（iOS 18.7，Safari 27.2），2026-12-20 19:49 UTC
+| 項目 | 結果 | 標記 |
+|---|---|---|
+| 震動 | `navigator.vibrate` 不存在，沒感覺 | 已實測，與 caniuse 一致 |
+| 傾斜 | 需授權函式存在，按允許後 granted；約 40 Hz；gamma 範圍 -32 到 42 | 已實測 |
+| 聲音 | AudioContext 點擊後直接 running；`navigator.audioSession` 存在，設 playback 成功；回報說靜音鍵開時有聽到聲音 | 已實測（但見下方疑點） |
+| Web Audio 延遲 | baseLatency 約 3 ms、outputLatency 約 15 ms（系統回報值，非實際錄音量測；內建喇叭，沒測藍牙） | 已實測（估計值） |
+| 網路 | 直連（host/srflx），RTT p50 61 ms、p95 74 ms、最大 85 ms，缺包 0 | 已實測 |
+| 收包間隔 | p50 59 ms，但有一次 3541 ms | 見下方判讀 |
+
+判讀：
+- 3.5 秒間隔**不是卡頓**。測試頁只在手指移動時才送座標，只收到 15 筆，這段應是手指停住或離開螢幕。證據：RTT 穩定（最大 85 ms）、缺包 0、其他間隔中位數 59 ms，與設定的 20 Hz（50 ms）相符。這是我的推論，不是直接證據；要確認要在持續拖曳 30 秒以上再測。
+- **同地測試，不能代表台灣到阿姆斯特丹。** 使用者說兩支手機放得很近（同房間，可能同一個網路）。這次 RTT 61 ms 與直連成功，只證明「手機同地、網路狀況好時」可行；連 NAT 穿透、中繼、掉包都沒被考驗。跨國數字仍沒有。
+- 聲音疑點：回報「靜音鍵開時都有聽到，測試也有」。我無法確定「沒設播放模式的第一顆按鈕」靜音時是否沒聲。若沒設時也有聲，代表 iOS 27 已不消音；若沒設時沒聲、設了才有聲，才證明 audioSession 有用。需要再測順序：重新整理頁面 → 靜音鍵開 → 先按「按我出聲」（記有沒有聲）→ 再按「播放模式」那顆。
+- 這支 iOS 版本是 iOS 18.7 搭 Safari 27.2，版本組合不尋常，結論只適用這一支。
+
+## 真正的跨國壓力測試需要的條件
+1. 兩人真的在不同地點、**不同網路**：一人高雄、一人阿姆斯特丹（或至少兩支手機分處不同網路，例如一支 Wi-Fi、一支行動網路）。
+2. 分別試：雙方 Wi-Fi、雙方行動網路（5G）、一 Wi-Fi 一行動，以及學校或公司網路（常擋直連）。行動網路與校園網最容易用到 NAT 而不能直連。
+3. 要測到中繼：需先設好 TURN（見 NETWORK.md），再用 nettest.html 勾「強制只走中繼」，看延遲與穩定度；測試頁 phone-check 目前沒有 TURN 設定，不會走中繼。
+4. 持續拖曳至少 60 秒，兩邊各記 RTT p50／p95／最大、收包間隔 p95、缺包數、路徑（直連或中繼）。
+5. 建議再各測一次不可靠通道與 20／60 Hz，比較有無卡頓與補包。
+6. 時間點：展演當天附近的時段（兩地的網路忙碌程度不同）。
+
 ## 要你用實機測的步驟
-測試頁：`01_proto-web/phone-check.html`；部署後網址 https://nidr3st.github.io/tnda-signifier-charades/01_proto-web/phone-check.html
+測試頁：`01_proto-web/phone-check.html`；網址 https://nidr3st.github.io/tnda-signifier-charades/01_proto-web/phone-check.html
 1. iPhone 與 Android 各一支，各自開頁：
    - 震動：按「震 300ms」，回答有沒有感覺。
    - 傾斜：按「開啟傾斜感測」，iPhone 會跳授權；左右傾，看 gamma 範圍與 Hz。再試按「不允許」後能否重來。
