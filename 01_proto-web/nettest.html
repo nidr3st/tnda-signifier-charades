@@ -22,13 +22,6 @@
 <p class="note" style="margin-top:0">如果「網路體檢」顯示沒有 relay 候選、或兩端連不上，需要 TURN。把 TURN 設定貼這裡（JSON 陣列；範例在下方）。<b>只存在這支手機的瀏覽器，不會上傳、也不在 repo 裡。</b></p>
 <textarea id="turn" placeholder='[{"urls":["turn:主機:3478","turn:主機:443?transport=tcp","turns:主機:443?transport=tcp"],"username":"…","credential":"…"}]'></textarea>
 <div class="row"><button class="btn small ghost" id="bt">儲存 TURN 設定並重新載入</button><button class="btn small ghost" id="bc">清除 TURN</button></div>
-<div class="row"><button class="btn small ghost" id="bt2">再加一組（備援，不覆蓋）</button></div>
-<h2 style="margin-top:12px">TURN 備援狀態（每組各測一次）</h2>
-<ul class="steps" id="th"><li class="wait">沒有設定 TURN</li></ul>
-<h2 style="margin-top:12px">中繼額度（提早警示用）</h2>
-<p class="note" style="margin-top:0">這只能估「這支手機」走中繼用掉多少，其他裝置用的看不到，<b>準的數字在 TURN 後台</b>。請每次測試完到後台看一次，把後台「已用 MB」填在下方，警示才準。</p>
-<div class="row"><label>每月額度 MB<input id="qmb" type="number" inputmode="numeric"></label><label>後台已用 MB<input id="qoff" type="number" inputmode="numeric"></label></div>
-<div id="qinfo" class="note"></div><button class="btn small ghost" id="qreset">本機累計歸零</button>
 <label><input type="checkbox" id="rl" style="width:auto"> 強制只走中繼（用來證明 TURN 真的通；不通就會連不上）</label>
 <label style="display:block;margin-top:6px"><input type="checkbox" id="sh" style="width:auto"> 產生含 TURN 設定的連結給對方（對方手機就不用再貼）</label>
 <div id="sharelink" class="note"></div>
@@ -45,7 +38,7 @@ R.ua = navigator.userAgent; R.https = isHttps; R.turnConfigured = turn.length; R
 R.net = (navigator.connection && (navigator.connection.type || '') + ' ' + (navigator.connection.effectiveType || '')) || '?';
 $('env').innerHTML = `<span class="tag ${isHttps ? 'ok' : 'red'}">${isHttps ? 'https 正常' : '不是 https（跨裝置請用 https 網址）'}</span><span class="tag ${turn.length ? 'ok' : ''}">TURN：${turn.length ? '已設定' : '未設定'}</span>` + (R.forceRelay ? '<span class="tag red">強制中繼模式</span>' : '');
 $('turn').value = ''; $('rl').checked = R.forceRelay;
-$('bt').onclick = () => { try { const j = normTurn($('turn').value); localStorage.setItem('tnda_turn', NetCfg.j2b64(j)); location.reload(); } catch (e) { alert('格式不對：要貼 JSON 陣列（[ { urls, username, credential } ]），或含 iceServers 的物件'); } };
+$('bt').onclick = () => { try { const j = JSON.parse($('turn').value); if (!Array.isArray(j)) throw 0; localStorage.setItem('tnda_turn', NetCfg.j2b64(j)); location.reload(); } catch (e) { alert('不是正確的 JSON 陣列'); } };
 $('bc').onclick = () => { localStorage.removeItem('tnda_turn'); location.reload(); };
 $('rl').onchange = () => { const u = new URL(location.href); $('rl').checked ? u.searchParams.set('relay', '1') : u.searchParams.delete('relay'); location.href = u; };
 $('sh').onchange = () => { if (!$('sh').checked) { $('sharelink').textContent = ''; return; } const t = localStorage.getItem('tnda_turn'); if (!t) { alert('先儲存 TURN 設定'); $('sh').checked = false; return; } const u = new URL(location.href); u.search = '?turn=' + encodeURIComponent(t); $('sharelink').textContent = '（含帳密，只傳給自己人）' + u.href; };
@@ -63,28 +56,10 @@ dg(2, isHttps && navigator.mediaDevices ? 'ok' : (isHttps ? 'wait' : 'bad'), isH
 })();
 function diagConn(ok, err) { // 連線結果出來後判斷第 4、5 層
   const i = R.ice || {}, hint = [];
-  if (!ok) { if (!R.ice) hint.push('先按「網路體檢」可得到更精準的原因'); else { if (!i.srflx) hint.push('這個網路的 UDP 可能被擋（學校／公司／飯店常見）'); if (i.symmetricSuspect) hint.push('你的網路出口很封閉（4G／5G、學校、公司常見，不是壞掉），沒有中繼站就很難直連'); if (!turn.length) hint.push('你還沒設定 TURN 中繼站 → 到下方「進階」貼上設定，兩個人都要設'); else if (!i.relay) hint.push('TURN 已設定但拿不到 relay：帳密過期／打錯、或主機被擋；試 turns:…:443?transport=tcp'); else hint.push('TURN 拿得到 relay 但仍連不上：另一端可能沒設 TURN，或房號打錯／對方已離開'); } dg(4, 'bad', '一直轉圈後逾時。' + hint.join('；') + '。'); dg(5, 'wait', '還沒連上，無法判斷'); return; }
+  if (!ok) { if (!R.ice) hint.push('先按「網路體檢」可得到更精準的原因'); else { if (!i.srflx) hint.push('這個網路的 UDP 可能被擋（學校／公司／飯店常見）'); if (i.symmetricSuspect) hint.push('疑似對稱 NAT，無法直連'); if (!turn.length) hint.push('你還沒設定 TURN 中繼 → 到下方「進階」貼上 TURN，兩端都要設'); else if (!i.relay) hint.push('TURN 已設定但拿不到 relay：帳密過期／打錯、或主機被擋；試 turns:…:443?transport=tcp'); else hint.push('TURN 拿得到 relay 但仍連不上：另一端可能沒設 TURN，或房號打錯／對方已離開'); } dg(4, 'bad', '一直轉圈後逾時。' + hint.join('；') + '。'); dg(5, 'wait', '還沒連上，無法判斷'); return; }
   const rt = R.route, relay = rt && (rt.local === 'relay' || rt.remote === 'relay'); dg(4, 'ok', relay ? '連上了，走中繼（TURN）。比較慢但穩，網路很嚴格時正常' : '連上了，走直連（P2P）。最理想');
 }
 function diag5() { const r = R.rtt, f = R.frame12k; if (!r) return; const bad = r.lost > 3 || (f && f.ok < 18); dg(5, bad ? 'bad' : 'ok', bad ? `資料有掉（ping 掉 ${r.lost}/30、影格 ${f ? f.ok : '?'}/20）。網路不穩；這一層是網路品質，不是設定問題。下一步：靠近 Wi-Fi 或換網路再測。` : `資料通了：延遲平均 ${r.avg} ms、掉 ${r.lost}/30`); }
-
-// ---- 備援：加一組（不覆蓋）、逐組檢查、額度 ----
-function normTurn(txt) { let j = JSON.parse(txt); if (j && !Array.isArray(j) && Array.isArray(j.iceServers)) j = j.iceServers; if (j && !Array.isArray(j) && j.urls) j = [j]; if (!Array.isArray(j) || !j.length) throw 0; return j.filter(x => JSON.stringify(x.urls || '').includes('turn')); }
-$('bt2').onclick = () => { try { const add = normTurn($('turn').value); localStorage.setItem('tnda_turn', NetCfg.j2b64(turn.concat(add))); location.reload(); } catch (e) { alert('格式不對'); } };
-async function turnHealth() {
-  if (!turn.length) return; $('th').innerHTML = '';
-  for (let i = 0; i < turn.length; i++) { const e = li('th', 'wait', `第 ${i + 1} 組（${[].concat(turn[i].urls)[0].replace(/\?.*/, '')}）：測試中…`);
-    const pc = new RTCPeerConnection({ iceServers: [turn[i]], iceTransportPolicy: 'relay' }); pc.createDataChannel('x'); let got = 0, t0 = performance.now(), ms = 0;
-    pc.onicecandidate = ev => { if (ev.candidate && ev.candidate.type === 'relay' && !got) { got = 1; ms = Math.round(performance.now() - t0); } };
-    await pc.setLocalDescription(await pc.createOffer()); await sleep(6000); pc.close();
-    e.className = got ? 'ok' : 'bad'; e.textContent = `第 ${i + 1} 組（${[].concat(turn[i].urls)[0].replace(/\?.*/, '')}）：` + (got ? `可用（${ms} ms）` : '拿不到中繼位址 → 帳密過期、額度用完、打錯或被擋，請換一組或重新產生'); R['turn' + (i + 1)] = got ? 'ok' : 'bad'; }
-  const okN = turn.filter((_, i) => R['turn' + (i + 1)] === 'ok').length; R.turnOk = okN + '/' + turn.length; render();
-}
-function quotaUI() { $('qmb').value = NetUsage.quotaMb(); $('qoff').value = NetUsage.offsetMb(); const i = NetUsage.info(); R.quota = `估 ${i.mb.toFixed(1)}/${i.quotaMb} MB（${Math.round(i.pct)}%）`; $('qinfo').textContent = `目前估計已用 ${i.mb.toFixed(1)} MB／${i.quotaMb} MB（${Math.round(i.pct)}%）。70% 起頁面頂端會出現橘色警示，90% 變紅。`; }
-$('qmb').onchange = () => { localStorage.setItem('tnda_quota_mb', $('qmb').value); quotaUI(); render(); };
-$('qoff').onchange = () => { localStorage.setItem('tnda_quota_offset_mb', $('qoff').value); quotaUI(); render(); };
-$('qreset').onclick = () => { NetUsage.reset(); quotaUI(); render(); };
-quotaUI(); setInterval(quotaUI, 5000); turnHealth();
 
 // ---- 步驟 1：ICE 體檢（兩個 STUN 同一個 socket → 比對對外埠，判斷是不是「對稱 NAT」）----
 $('b0').onclick = async () => {
@@ -96,7 +71,7 @@ $('b0').onclick = async () => {
   const ports = [...new Set(srf.filter(c => c.proto === 'udp').map(c => c.port))];
   R.ice = { host: by('host').length, srflx: srf.length, relay: rel.length, srflxFirstMs: srf[0] && Math.round(srf[0].ms), relayFirstMs: rel[0] && Math.round(rel[0].ms), srflxPorts: ports.length, relayProtos: [...new Set(rel.map(c => c.proto))] };
   li('chk', srf.length ? 'ok' : 'bad', srf.length ? `STUN 通（第一個回應 ${R.ice.srflxFirstMs} ms）` : 'STUN 沒回應：UDP 可能被擋（學校／公司網路常見）→ 需要 TURN（tcp/443）');
-  if (ports.length > 1) { li('chk', 'bad', '白話：你的網路出口很「封閉」（疑似對稱 NAT，推測）。這【不是壞掉】，4G／5G 行動網路、學校、公司網路都很常見。這種網路下兩支手機很難直接牽手，需要一個「中繼站（TURN）」幫忙轉送資料。下一步：到下方「進階」貼上 TURN 設定，再重測。'); R.ice.symmetricSuspect = true; }
+  if (ports.length > 1) { li('chk', 'bad', '同一個 socket 對兩個 STUN 得到不同對外埠 → 疑似「對稱 NAT」（推測），直連多半失敗，需要 TURN'); R.ice.symmetricSuspect = true; }
   else if (ports.length === 1) li('chk', 'ok', '對外埠一致 → 不是對稱 NAT（推測），直連成功機會高');
   if (turn.length) li('chk', rel.length ? 'ok' : 'bad', rel.length ? `TURN 通（relay 候選 ${R.ice.relayFirstMs} ms，協定 ${R.ice.relayProtos.join('/')}）` : 'TURN 已設定但拿不到 relay 候選：帳密、網址或連接埠被擋'); else li('chk', 'wait', '沒設定 TURN，不測中繼');
   render();
@@ -135,7 +110,7 @@ async function runTests() {
 }
 function mine() { const o = JSON.parse(JSON.stringify(R)); return o; }
 function render() {
-  const f = r => !r ? '（沒資料）' : `[${r.role || '?'}] ${r.ua}\n  https:${r.https} TURN設定:${r.turnConfigured ? '有' : '無'} 強制中繼:${r.forceRelay} 網路:${r.net}\n  ICE: ${r.ice ? JSON.stringify(r.ice) : '沒做體檢'}\n  訊號:${r.signaling} 連上訊號 ${r.signalMs ?? '-'} ms／對方連線 ${r.connectMs ?? '-'} ms\n  路徑:${r.via ?? '-'} ${r.route ? JSON.stringify(r.route) : ''}\n  診斷:${(r.diag || []).join(' | ')}\n  備援TURN:${r.turnOk ?? '-'} 額度:${r.quota ?? '-'}\n  延遲:${r.rtt ? JSON.stringify(r.rtt) : '-'}\n  影格12KB:${r.frame12k ? JSON.stringify(r.frame12k) : '-'}\n  穩定60s:${r.stable ? JSON.stringify(r.stable) : '-'}${r.err ? '\n  錯誤:' + r.err : ''}`;
+  const f = r => !r ? '（沒資料）' : `[${r.role || '?'}] ${r.ua}\n  https:${r.https} TURN設定:${r.turnConfigured ? '有' : '無'} 強制中繼:${r.forceRelay} 網路:${r.net}\n  ICE: ${r.ice ? JSON.stringify(r.ice) : '沒做體檢'}\n  訊號:${r.signaling} 連上訊號 ${r.signalMs ?? '-'} ms／對方連線 ${r.connectMs ?? '-'} ms\n  路徑:${r.via ?? '-'} ${r.route ? JSON.stringify(r.route) : ''}\n  診斷:${(r.diag || []).join(' | ')}\n  延遲:${r.rtt ? JSON.stringify(r.rtt) : '-'}\n  影格12KB:${r.frame12k ? JSON.stringify(r.frame12k) : '-'}\n  穩定60s:${r.stable ? JSON.stringify(r.stable) : '-'}${r.err ? '\n  錯誤:' + r.err : ''}`;
   $('rep').textContent = `雙城一天 連線測試 ${R.t0}\n` + f(R) + (peerReport ? '\n--- 對方 ---\n' + f(peerReport) : '');
 }
 $('cp').onclick = async () => { render(); try { await navigator.clipboard.writeText($('rep').textContent); $('cp').textContent = '已複製 ✓'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('rep')); getSelection().removeAllRanges(); getSelection().addRange(r); $('cp').textContent = '請長按選取後複製'; } };

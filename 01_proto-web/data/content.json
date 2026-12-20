@@ -1,7 +1,8 @@
 {
  "meta": {
   "placeholder": true,
-  "note": "【待定／佔位】每格任務、牌的內容、「為什麼這樣放」，全部是示意；規格 v6 寫明待組員決定。牌不是已查證的城市事實。"
+  "note": "【待定／佔位】每格任務、牌的內容、「為什麼這樣放」，全部是示意；規格 v6 寫明待組員決定。牌不是已查證的城市事實。",
+  "note2": "【待定】「帶著」的判斷方式、標籤數（目前 3 種：food／item／transport）、下一段多出牌還是替換牌：目前用最簡單的可替換規則（stage.html 的 decideCarry）。加牌是佔位。"
  },
  "sides": [
   {
@@ -18,36 +19,48 @@
  "cells": [
   {
    "tod": "早晨",
-   "tint": "早上"
+   "tint": "早上",
+   "clock0": "08:15",
+   "clock1": "08:29",
+   "short": "早晨"
   },
   {
    "tod": "中午",
-   "tint": "中午"
+   "tint": "中午",
+   "clock0": "12:10",
+   "clock1": "12:30",
+   "short": "中午"
   },
   {
    "tod": "傍晚",
-   "tint": "晚上"
+   "tint": "晚上",
+   "clock0": "17:40",
+   "clock1": "18:05",
+   "short": "傍晚"
   },
   {
    "tod": "第四段（試：半夜）",
-   "tint": "半夜"
+   "tint": "半夜",
+   "clock0": "23:50",
+   "clock1": "00:10",
+   "short": "夜晚"
   }
  ],
  "tasks": {
   "ams": [
    {
-    "text": "【佔位】08:30 前買到早餐並會合",
-    "goal": "早餐",
+    "text": "【佔位】08:30 前買到早餐",
+    "goal": "早餐店",
     "prop": 3
    },
    {
-    "text": "【佔位】走到運河邊會合",
-    "goal": "會合",
+    "text": "【佔位】運河邊",
+    "goal": "運河邊",
     "prop": 0
    },
    {
-    "text": "【佔位】趕上回家的電車",
-    "goal": "電車",
+    "text": "【佔位】回家的電車",
+    "goal": "電車站",
     "prop": 0
    },
    {
@@ -58,18 +71,18 @@
   ],
   "khh": [
    {
-    "text": "【佔位】08:30 前買到早餐並會合",
-    "goal": "早餐",
+    "text": "【佔位】08:30 前買到早餐",
+    "goal": "早餐店",
     "prop": 2
    },
    {
-    "text": "【佔位】走到港邊會合",
-    "goal": "會合",
+    "text": "【佔位】港邊",
+    "goal": "港邊",
     "prop": 0
    },
    {
-    "text": "【佔位】趕上回家的捷運",
-    "goal": "捷運",
+    "text": "【佔位】回家的捷運",
+    "goal": "捷運站",
     "prop": 0
    },
    {
@@ -86,26 +99,30 @@
     "label": "咖啡",
     "type": "物件",
     "img": "stk:coffee",
-    "carry": 3
+    "carry": 3,
+    "tag": "food"
    },
    {
     "id": "a_umb",
     "label": "雨傘",
     "type": "物件",
     "img": "stk:umbrella",
-    "carry": 1
+    "carry": 1,
+    "tag": "item"
    },
    {
     "id": "a_tram",
     "label": "電車",
     "type": "地點",
-    "img": "ic:tram"
+    "img": "ic:tram",
+    "tag": "transport"
    },
    {
     "id": "a_bike",
     "label": "腳踏車",
     "type": "人",
-    "img": "ic:bikerush"
+    "img": "ic:bikerush",
+    "tag": "transport"
    },
    {
     "id": "a_market",
@@ -124,6 +141,30 @@
     "label": "紅燈",
     "type": "地點",
     "img": "ic:redlight"
+   },
+   {
+    "id": "b_ams_food",
+    "label": "加牌：飲料",
+    "type": "加牌",
+    "img": "stk:coffee",
+    "bonus": true,
+    "tag": "food"
+   },
+   {
+    "id": "b_ams_item",
+    "label": "加牌：小物",
+    "type": "加牌",
+    "img": "stk:umbrella",
+    "bonus": true,
+    "tag": "item"
+   },
+   {
+    "id": "b_ams_transport",
+    "label": "加牌：交通",
+    "type": "加牌",
+    "img": "ic:tram",
+    "bonus": true,
+    "tag": "transport"
    }
   ],
   "khh": [
@@ -137,7 +178,8 @@
     "id": "k_scoot",
     "label": "機車",
     "type": "人",
-    "img": "ic:scooter"
+    "img": "ic:scooter",
+    "tag": "transport"
    },
    {
     "id": "k_queue",
@@ -156,7 +198,8 @@
     "label": "雨傘",
     "type": "物件",
     "img": "stk:umbrella",
-    "carry": 1
+    "carry": 1,
+    "tag": "item"
    },
    {
     "id": "k_market",
@@ -168,7 +211,32 @@
     "id": "k_bike",
     "label": "腳踏車",
     "type": "人",
-    "img": "ic:bikerush"
+    "img": "ic:bikerush",
+    "tag": "transport"
+   },
+   {
+    "id": "b_khh_food",
+    "label": "加牌：飲料",
+    "type": "加牌",
+    "img": "stk:coffee",
+    "bonus": true,
+    "tag": "food"
+   },
+   {
+    "id": "b_khh_item",
+    "label": "加牌：小物",
+    "type": "加牌",
+    "img": "stk:umbrella",
+    "bonus": true,
+    "tag": "item"
+   },
+   {
+    "id": "b_khh_transport",
+    "label": "加牌：交通",
+    "type": "加牌",
+    "img": "ic:scooter",
+    "bonus": true,
+    "tag": "transport"
    }
   ]
  },
@@ -177,7 +245,15 @@
   "localAbsentAfter": 10,
   "hbStale": 4,
   "revealHold": 3,
-  "arrivalMin": 10
+  "arrivalMin": 10,
+  "idleHint": 20,
+  "proxyWalkDelay": 0,
+  "briefSec": 3.2,
+  "playSec": 10,
+  "meetHold": 2,
+  "meetR": 110,
+  "walkSpeed": 260,
+  "nearDist": 170
  },
  "defaultCostume": {
   "khh": {
@@ -202,5 +278,25 @@
   }
  },
  "handSize": 3,
- "poolNote": "每段每人從自己城市的牌堆發 3 張；用掉的不再出現（流程圖 v8 S2、S5）。牌堆 7 張是佔位。"
+ "poolNote": "每段每人從自己城市的牌堆發 3 張；用掉的不再出現（流程圖 v8 S2、S5）。牌堆 7 張是佔位。",
+ "bonus": {
+  "food": {
+   "label": "加牌：飲料",
+   "img": "stk:coffee"
+  },
+  "item": {
+   "label": "加牌：小物",
+   "img": "stk:umbrella"
+  },
+  "transport": {
+   "ams": {
+    "label": "加牌：交通",
+    "img": "ic:tram"
+   },
+   "khh": {
+    "label": "加牌：交通",
+    "img": "ic:scooter"
+   }
+  }
+ }
 }

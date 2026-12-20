@@ -37,10 +37,3 @@
 ## 五、實測紀錄（誠實版，2026-12-20，容器內 Chrome 158 桌機、自架 PeerServer＋node-turn）
 **通過**：兩瀏覽器經 PeerServer 直連（延遲 1 ms、20/20 影格、60 秒 0 異常）；**強制中繼**經本機 TURN（relay/relay，20/20 影格）；整局遊戲（大螢幕＋2 手機＋控台，4 段放牌、走、翻開、進抵達）全走 P2P；關掉一支手機→大螢幕 5.6 秒判斷斷線→重開後自動接回；錯房號、總機掛掉、頁面缺檔各自顯示對應診斷；控台 `host.html` 修好（`})()` 漏括號，v9 也已補）後在 P2P 與區網模式都能「下一步」「切預錄」並看到在線狀態。
 **沒測**：公用 `0.peerjs.com` 總機（容器網路擋）；**真的跨國**（台北—阿姆斯特丹）；真 iPhone Safari／Android；行動網路、校園／公司 Wi-Fi；真實 TURN 服務（只測了本機 node-turn、UDP）；TCP/443 的 `turns:`；大於 1 小時的長時間穩定度；拼貼鏡頭影格在 P2P 上的實機延遲（只測了 12KB 假影格）。這些就是要靠 `nettest.html` 請你和組員實測的項目。
-
-## 六、穩定度與額度防護（12/20 加）
-- 頁頂橘／紅條：這支裝置走中繼估計用掉額度 70%／90%（只是提早警示，準的在 TURN 後台）。數字與額度在 `nettest.html` 調。
-- 強制中繼 `?relay=1` 只在 `nettest.html`／`stresstest.html` 有效，遊戲頁忽略。
-- `nettest.html` 會逐組檢查 TURN（可用／過期或額度用完），可用「再加一組」放多個備援。
-- 壓力測試：`stresstest.html`（手動，見 `00_docs/research/stress-test-plan.md`）、`04_tools/stress_p2p.js`（自動，本機）。
-- 組員一頁手冊：`00_docs/research/test-guide-for-teammates.md`。

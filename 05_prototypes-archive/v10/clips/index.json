@@ -1,0 +1,87 @@
+[
+ {
+  "id": "canoe",
+  "label": "獨木舟左右划",
+  "file": "canoe.json"
+ },
+ {
+  "id": "chop",
+  "label": "筷子扒飯",
+  "file": "chop.json"
+ },
+ {
+  "id": "cold",
+  "label": "冷：抱臂搓暖",
+  "file": "cold.json"
+ },
+ {
+  "id": "dragon",
+  "label": "龍舟齊划",
+  "file": "dragon.json"
+ },
+ {
+  "id": "hood",
+  "label": "拉雨衣帽",
+  "file": "hood.json"
+ },
+ {
+  "id": "hot",
+  "label": "熱：扇風擦汗",
+  "file": "hot.json"
+ },
+ {
+  "id": "knife",
+  "label": "刀叉切食",
+  "file": "knife.json"
+ },
+ {
+  "id": "shake",
+  "label": "搖手搖飲",
+  "file": "shake.json"
+ },
+ {
+  "id": "skate",
+  "label": "溜冰擺臂",
+  "file": "skate.json"
+ },
+ {
+  "id": "smash",
+  "label": "羽球殺球",
+  "file": "smash.json"
+ },
+ {
+  "id": "toastH",
+  "label": "乾杯：杯子高舉",
+  "file": "toastH.json"
+ },
+ {
+  "id": "toastL",
+  "label": "Proost：胸前輕碰",
+  "file": "toastL.json"
+ },
+ {
+  "id": "umb",
+  "label": "撐傘走路",
+  "file": "umb.json"
+ },
+ {
+  "id": "moto",
+  "label": "騎機車",
+  "file": "moto.json"
+ },
+ {
+  "id": "bike",
+  "label": "騎單車",
+  "file": "bike.json"
+ },
+ {
+  "id": "buy",
+  "label": "買早餐",
+  "file": "buy.json"
+ },
+ {
+  "id": "wait",
+  "label": "等待",
+  "file": "wait.json"
+ }
+]
