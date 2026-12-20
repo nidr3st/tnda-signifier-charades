@@ -3,7 +3,7 @@
 
 ![五道門](images/2_五道門退路.png)
 
-> 還需要註冊什麼帳號：見 [accounts-and-setup.md](accounts-and-setup.md)。跨國實測步驟：見 [cross-country-test-plan.md](cross-country-test-plan.md)。
+> 還需要註冊什麼帳號：見 [accounts-and-setup.md](accounts-and-setup.md)；Metered 憑證怎麼取、額度重算見 [metered-setup-steps.md](metered-setup-steps.md)。跨國實測步驟：見 [cross-country-test-plan.md](cross-country-test-plan.md)。
 
 ## 1. 五道門（依序自動嘗試）
 | 門 | 做什麼（生活比喻） | 耗額度？ | 狀態 |
@@ -29,7 +29,7 @@
 ## 4. 免費 TURN 來源比較（官方頁，12/20 查）
 | 來源 | 免費額度 | 備註 |
 |---|---|---|
-| Metered | 免費方案 500 MB/月，不需信用卡，超量硬上限不扣款 | Open Relay 頁面寫 20 GB/月，兩頁說法不一致，**以註冊後後台為準**；是否每月重置也不明 |
+| Metered | 免費方案 500 MB/月，不需信用卡，超量硬上限不扣款 | Open Relay 頁面寫 20 GB/月，兩頁說法不一致，**以註冊後後台為準**；使用者方案頁確認：每月 500 MB、到上限即停、不扣款、無 SLA |
 | Cloudflare Realtime TURN | 說明頁寫前 1,000 GB 免費，之後 $0.05/GB | 另一頁說只有搭配其 SFU 才免費，兩處矛盾；**沒有文件寫的扣款上限**，需綁付款方式，不建議當主力 |
 | ExpressTURN | 免費 1,000 GB/月 | 免費方案只確認 3478 埠；80/443/TLS 可能要付費（校園網常擋 3478） |
 | Xirsys | 僅查到第三方資料 | 未由官方確認，不採用 |

@@ -45,7 +45,7 @@ R.ua = navigator.userAgent; R.https = isHttps; R.turnConfigured = turn.length; R
 R.net = (navigator.connection && (navigator.connection.type || '') + ' ' + (navigator.connection.effectiveType || '')) || '?';
 $('env').innerHTML = `<span class="tag ${isHttps ? 'ok' : 'red'}">${isHttps ? 'https 正常' : '不是 https（跨裝置請用 https 網址）'}</span><span class="tag ${turn.length ? 'ok' : ''}">TURN：${turn.length ? '已設定' : '未設定'}</span>` + (R.forceRelay ? '<span class="tag red">強制中繼模式</span>' : '');
 $('turn').value = ''; $('rl').checked = R.forceRelay;
-$('bt').onclick = () => { try { const j = normTurn($('turn').value); localStorage.setItem('tnda_turn', NetCfg.j2b64(j)); location.reload(); } catch (e) { alert('格式不對：要貼 JSON 陣列（[ { urls, username, credential } ]），或含 iceServers 的物件'); } };
+$('bt').onclick = () => { try { const j = normTurn($('turn').value); localStorage.setItem('tnda_turn', NetCfg.j2b64(j)); location.reload(); } catch (e) { alert('格式不對：要貼 [ { urls, username, credential } ] 陣列（可含 const iceServers = 開頭），或含 iceServers 的物件'); } };
 $('bc').onclick = () => { localStorage.removeItem('tnda_turn'); location.reload(); };
 $('rl').onchange = () => { const u = new URL(location.href); $('rl').checked ? u.searchParams.set('relay', '1') : u.searchParams.delete('relay'); location.href = u; };
 $('sh').onchange = () => { if (!$('sh').checked) { $('sharelink').textContent = ''; return; } const t = localStorage.getItem('tnda_turn'); if (!t) { alert('先儲存 TURN 設定'); $('sh').checked = false; return; } const u = new URL(location.href); u.search = '?turn=' + encodeURIComponent(t); $('sharelink').textContent = '（含帳密，只傳給自己人）' + u.href; };
@@ -69,7 +69,8 @@ function diagConn(ok, err) { // 連線結果出來後判斷第 4、5 層
 function diag5() { const r = R.rtt, f = R.frame12k; if (!r) return; const bad = r.lost > 3 || (f && f.ok < 18); dg(5, bad ? 'bad' : 'ok', bad ? `資料有掉（ping 掉 ${r.lost}/30、影格 ${f ? f.ok : '?'}/20）。網路不穩；這一層是網路品質，不是設定問題。下一步：靠近 Wi-Fi 或換網路再測。` : `資料通了：延遲平均 ${r.avg} ms、掉 ${r.lost}/30`); }
 
 // ---- 備援：加一組（不覆蓋）、逐組檢查、額度 ----
-function normTurn(txt) { let j = JSON.parse(txt); if (j && !Array.isArray(j) && Array.isArray(j.iceServers)) j = j.iceServers; if (j && !Array.isArray(j) && j.urls) j = [j]; if (!Array.isArray(j) || !j.length) throw 0; return j.filter(x => JSON.stringify(x.urls || '').includes('turn')); }
+function looseParse(t) { t = t.trim().replace(/^(const|let|var)\s+\w+\s*=\s*/, '').replace(/;\s*$/, ''); try { return JSON.parse(t); } catch (e) { } t = t.replace(/'/g, '"').replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":').replace(/,(\s*[}\]])/g, '$1'); return JSON.parse(t); }
+function normTurn(txt) { let j = looseParse(txt); if (j && !Array.isArray(j) && Array.isArray(j.iceServers)) j = j.iceServers; if (j && !Array.isArray(j) && j.urls) j = [j]; if (!Array.isArray(j) || !j.length) throw 0; return j.filter(x => JSON.stringify(x.urls || '').includes('turn')); }
 $('bt2').onclick = () => { try { const add = normTurn($('turn').value); localStorage.setItem('tnda_turn', NetCfg.j2b64(turn.concat(add))); location.reload(); } catch (e) { alert('格式不對'); } };
 async function turnHealth() {
   if (!turn.length) return; $('th').innerHTML = '';
