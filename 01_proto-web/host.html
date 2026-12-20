@@ -1,6 +1,6 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>控台｜雙城一天 v9</title><link rel=stylesheet href="css/ui.css">
 <div class=wrap><h1>主持控台</h1><p class=sub>下一步、回預錄、重來。沒有分數。黃＝可操作、灰＝已鎖定、橘＝阿姆斯特丹、藍＝高雄、紅＝備案。</p>
-<div id=st></div><div id=hb></div>
+<div id=st></div><div id=hb></div><div id=quota class=note></div>
 <button class=btn onclick="send('next')" id=nx>下一步（開始／換邊／看海報）</button>
 <button class="btn red" onclick="send('prerec')" id=pre>切換預錄（斷線備案；再按一次回正常）</button>
 <button class="btn ghost small" onclick="if(confirm('回到開場？目前進度會清掉'))send('reset')">重來（回開場）</button>
@@ -10,4 +10,4 @@ const send=cmd=>Net.send({t:'host',cmd});const NM={khh:'高雄',ams:'阿姆斯�
 (async()=>{await Net.init();Net.onHb(a=>{hb=a;h();});Net.onState(s=>{window.S=s;h();});function h(){const s=window.S||{phase:'lobby'};
  document.getElementById('st').innerHTML=`<span class="tag y">${{lobby:'開場',cell:'進行中',arrival:'抵達的一刻',swap:'換邊',end:'兩張海報'}[s.phase]||s.phase}</span>`+(s.city?`<span class="tag ${s.city}">${NM[s.city]}・第 ${s.cell+1}/${s.nCells} 段</span>`:'')+`<span class="tag">共同進度 ${s.progress||0}/${s.total||0}</span>`+(s.forcePre?'<span class="tag red">預錄中</span>':'');
  document.getElementById('hb').innerHTML=['khh','ams'].map(r=>`<span class="tag ${hb[r]<4?'ok':'red'}">${NM[r]}手機 ${hb[r]<4?'在線':'未連線'}</span>`).join('');
- document.getElementById('pre').textContent=s.forcePre?'回到正常（取消預錄）':'切換預錄（斷線備案）';}})();</script>
+ document.getElementById('pre').textContent=s.forcePre?'回到正常（取消預錄）':'切換預錄（斷線備案）';}})();setInterval(()=>{const i=Net.usage();document.getElementById('quota').textContent='中繼額度（本機估計）：'+i.mb.toFixed(1)+' / '+i.quotaMb+' MB（'+Math.round(i.pct)+'%）。準的數字請看 TURN 後台；額度在 nettest.html 設定。';},3000);</script>
