@@ -26,11 +26,23 @@ const writeWav = (p, L, R, sr) => { const n = L.length, b = Buffer.alloc(44 + n 
       // 後方補強（job.rearEq=強度、job.rearDist=後方推遠倍率）：依「在後面的程度」b=max(0,−cos(方位)·cos(仰角)) 動態調音色與距離
       const bk = t => { const q = pos0(t); return Math.max(0, q[3]); };
       let head = s;
+      if (job.rearBands) {   // 自訂後方音色缺口：[[頻率, Q, 最大增益dB], …]，依「在後面的程度」縮放；不做整段變暗
+        let prev = head;
+        for (const [fq, qq, gg] of job.rearBands) { const b = ctx.createBiquadFilter(); b.type = 'peaking'; b.frequency.value = fq; b.Q.value = qq;
+          for (let t = 0; t <= dur; t += step) b.gain.setValueAtTime(gg * bk(t), t); prev.connect(b); prev = b; }
+        head = prev;
+      }
       if (job.rearEq) {
         const mk = (f, q) => { const b = ctx.createBiquadFilter(); b.type = 'peaking'; b.frequency.value = f; b.Q.value = q; return b; };
         const f1 = mk(1000, 1.2), f2 = mk(3500, 1.0), f3 = mk(8000, 0.8);
         for (let t = 0; t <= dur; t += step) { const b = bk(t) * job.rearEq; f1.gain.setValueAtTime(6 * b, t); f2.gain.setValueAtTime(-7 * b, t); f3.gain.setValueAtTime(-3 * b, t); }
         s.connect(f1); f1.connect(f2); f2.connect(f3); head = f3;
+      }
+      if (job.farShelf) {    // 溫和空氣吸收：只把高頻（farShelf.freq 以上）隨距離降 farShelf.db dB，中高頻細節保留
+        const sh = ctx.createBiquadFilter(); sh.type = 'highshelf'; sh.frequency.value = job.farShelf.freq;
+        const r0 = Math.min(...job.traj.map(p => p[3])), r1 = Math.max(...job.traj.map(p => p[3]));
+        for (let t = 0; t <= dur; t += step) { const r = pos(t, false).reduce((a, v) => a + v * v, 0) ** 0.5; const u = Math.min(1, Math.max(0, Math.log(r / r0) / Math.log(r1 / r0))); sh.gain.setValueAtTime(job.farShelf.db * u, t); }
+        head.connect(sh); head = sh;
       }
       if (job.farLp) {   // 空氣吸收（加強）：隨距離把低通從 16 kHz 拉到 farLp Hz
         const lpf = ctx.createBiquadFilter(); lpf.type = 'lowpass'; lpf.Q.value = 0.7;
