@@ -132,7 +132,7 @@ F 一排開關橫滑、G 系統選單與滑桿、H Android 圖樣庫、I 聲音�
 6. 時間點：展演當天附近的時段（兩地的網路忙碌程度不同）。
 
 ## 要你用實機測的步驟
-測試頁：`01_proto-web/phone-check.html`；網址 https://nidr3st.github.io/tnda-signifier-charades/01_proto-web/tech/phone-check/index.html
+測試頁：`01_proto-web/tech/phone-check/index.html`；網址 https://nidr3st.github.io/tnda-signifier-charades/01_proto-web/tech/phone-check/index.html
 1. iPhone 與 Android 各一支，各自開頁：
    - 震動：按「震 300ms」，回答有沒有感覺。
    - 傾斜：按「開啟傾斜感測」，iPhone 會跳授權；左右傾，看 gamma 範圍與 Hz。再試按「不允許」後能否重來。
