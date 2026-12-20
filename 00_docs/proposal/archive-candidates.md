@@ -1,6 +1,6 @@
-# 舊版整理清單：建議移到 archive 或刪除（尚未動任何檔案）
+# 舊版整理清單（A 類已移到 archive/，B 類永久刪除尚待使用者確認）
 
-> **使用者確認前，我沒有刪、移任何檔案或文件分頁。** 這是建議，請逐項回覆「移 archive」「刪」或「留」。
+> **狀態（12/21）**：A 類舊玩法檔已移到 `00_docs/proposal/archive/` 與 `05_prototypes-archive/`（只移不刪）。B 類「建議刪除」**還沒刪**，等使用者逐項回覆「刪」或「留」。下表仍用原始專案工作區路徑，對照見 AGENTS.md 第 6 節。
 > 原則：玩法已被否決的東西，建議「移 archive」而非刪（保留思考紀錄）；只有重複或被完全取代的才建議刪。
 > 現行唯一依據：proposal-v2/spec-v6/spec.md、handoff-v3.md、concept-v1/concept-anchor.md、meaning-v1/（1–6 號圖）。
 
