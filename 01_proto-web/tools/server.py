@@ -11,7 +11,9 @@ S = {'state': '', 'msgs': [], 'seq': 0, 'hb': {}, 'frame': '', 'fseq': 0}
 class H(SimpleHTTPRequestHandler):
     def __init__(s, *a, **k): super().__init__(*a, directory=ROOT, **k)
     def log_message(s, *a): pass
-    def end_headers(s): s.send_header('Cache-Control', 'no-store'); super().end_headers()
+    def end_headers(s):
+        s.send_header('Cache-Control', 'no-store'); s.send_header('Access-Control-Allow-Origin', '*'); s.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS'); s.send_header('Access-Control-Allow-Headers', '*'); super().end_headers()
+    def do_OPTIONS(s): s.send_response(204); s.end_headers()
     def _json(s, o, raw=False):
         b = (o if raw else json.dumps(o)).encode(); s.send_response(200); s.send_header('Content-Type', 'application/json'); s.send_header('Content-Length', str(len(b))); s.end_headers(); s.wfile.write(b)
     def do_GET(s):

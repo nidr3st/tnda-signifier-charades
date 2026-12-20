@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>展演前一鍵自測｜雙城一天</title>
+<link rel="stylesheet" href="css/ui.css">
+<style>pre{background:#0c0b14;border-radius:12px;padding:10px;font-size:12px;white-space:pre-wrap;word-break:break-all;color:#d9d2f2}li.ok::before{content:"✔ ";color:#4ef0a0}li.bad::before{content:"✘ ";color:#ff6b6b}li.warn::before{content:"△ ";color:#ffd23f}li.wait::before{content:"… "}.verdict{border-radius:18px;padding:16px;margin:12px 0;font-size:18px;font-weight:800;text-align:center}.verdict small{display:block;font-size:13px;font-weight:400;margin-top:6px}.vg{background:#2a7d46}.vy{background:#b8860b}.vr{background:#b00020}.vw{background:#4a4760}li small{display:block;font-weight:400;color:#b9b3d6;margin-top:2px}</style>
+<body><div class="wrap">
+<h1>展演前一鍵自測（這支手機／這台電腦的網路）</h1>
+<p class="sub">展演或壓力測試前 30 分鐘，<b>兩邊（高雄、阿姆斯特丹）各用「當天要用的網路」</b>各開一次。約 40 秒，最後會給一張綠／黃／紅結論卡。</p>
+<div id="verdict" class="verdict vw">自測中…<small>請保持畫面亮著</small></div>
+<ul class="steps" id="L"></ul>
+<h2>連連看（選填）：連到大螢幕的房間</h2>
+<p class="note" style="margin-top:0">大螢幕先開好（<code>stage.html?room=房號</code>），在這裡輸入同一個房號，會實際連一次並告訴你走直連、中繼或備援通道。</p>
+<div style="display:flex;gap:8px"><input id="room" placeholder="房號（4 碼）" maxlength="4" autocapitalize="characters"><button class="btn small" id="go" style="margin:0">連連看</button></div>
+<h2>回報（整段複製貼回）</h2><button class="btn small ghost" id="cp">複製回報</button><pre id="rep">…</pre>
+</div>
+<script src="vendor/peerjs/peerjs.min.js"></script><script src="core/net.js"></script>
+<script>
+const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms)), qs = new URLSearchParams(location.search);
+const R = { t0: new Date().toISOString(), ua: navigator.userAgent.slice(0, 110), net: navigator.connection ? (navigator.connection.type || '') + ' ' + (navigator.connection.effectiveType || '') : '?' };
+const rows = {}; function row(k, cls, title, why) { let e = rows[k]; if (!e) { e = rows[k] = document.createElement('li'); $('L').appendChild(e); } e.className = cls; e.innerHTML = ''; e.append(title); if (why) { const s = document.createElement('small'); s.textContent = why; e.appendChild(s); } R[k] = cls + '：' + title; }
+const turn = NetCfg.turnList(), fb = (qs.get('fb') || localStorage.getItem('tnda_fb') || '').replace(/\/?$/, '/').replace(/^\/$/, ''), S = { turnOk: 0, fbOk: false, sigOk: false, needRelay: null, ipv6: false };
+function verdict() {
+  const ways = []; if (S.needRelay === false) ways.push('直連'); if (S.turnOk) ways.push('中繼站×' + S.turnOk); if (S.fbOk) ways.push('備援通道'); R.ways = ways.join('＋') || '無';
+  let cls = 'vw', t = '自測中…', sub = '';
+  const done = S.done;
+  if (!done) { $('verdict').className = 'verdict vw'; return; }
+  const relayPath = S.turnOk + (S.fbOk ? 1 : 0);
+  if (!S.sigOk && !S.fbOk) { cls = 'vr'; t = '紅：連不上'; sub = '免費牽線服務與備援通道都連不到。換網路（Wi-Fi／行動網路互換）再測；仍不行請截圖找禹涵。'; }
+  else if (S.needRelay && relayPath === 0) { cls = 'vr'; t = '紅：這個網路需要中繼站，但還沒有'; sub = '請貼上 TURN 設定（nettest.html 的「進階」）或設定備援通道，再重測。'; }
+  else if (S.needRelay && relayPath === 1) { cls = 'vy'; t = '黃：只有一條路'; sub = '這個網路需要中繼，目前只有 1 條可用。建議再加一組 TURN 或備援通道，當天才不怕單點故障。'; }
+  else if (!S.needRelay && relayPath === 0) { cls = 'vy'; t = '黃：直連可能成功，但沒有後路'; sub = '這個網路看起來能直連，但對方不一定。建議先備好 TURN 或備援通道。'; }
+  else { cls = 'vg'; t = '綠：這個網路 OK'; sub = '可用路線：' + R.ways + '。對方那端也要自測是綠色才算數。'; }
+  $('verdict').className = 'verdict ' + cls; $('verdict').innerHTML = t + '<small>' + sub + '</small>'; R.verdict = t; rep();
+}
+async function run() {
+  // 1 裝置
+  const https = location.protocol === 'https:' || location.hostname === 'localhost'; row('device', https && navigator.mediaDevices ? 'ok' : 'bad', '1 這支裝置：' + (https ? 'https 正常' : '不是 https') + (navigator.mediaDevices ? '，支援鏡頭' : '，沒有鏡頭 API'), https ? '網路類型：' + R.net : '手機開不了鏡頭。請用 https 網址；LINE／IG 內建瀏覽器請改用 Safari／Chrome。');
+  // 2 總機
+  row('sig', 'wait', '2 免費牽線服務（PeerJS 總機）：測試中…'); const t0 = performance.now();
+  try { await new Promise((res, rej) => { const p = new Peer(NetCfg.peerOpts()); const tm = setTimeout(() => rej(new Error('15 秒沒回應')), 15000); p.on('open', () => { clearTimeout(tm); p.destroy(); res(); }); p.on('error', e => { clearTimeout(tm); rej(new Error(e.type)); }); }); S.sigOk = true; row('sig', 'ok', '2 免費牽線服務：連得上（' + Math.round(performance.now() - t0) + ' ms）'); }
+  catch (e) { row('sig', 'bad', '2 免費牽線服務：連不上（' + e.message + '）', '可能服務暫時掛了，或這個網路擋了 443。換網路再試；若兩邊都連不上，只能靠備援通道。'); }
+  // 3 ICE：STUN／NAT／IPv6
+  row('nat', 'wait', '3 網路類型（打洞）：檢查中…約 8 秒'); const cfg = NetCfg.iceConfig(); cfg.iceTransportPolicy = 'all'; const pc = new RTCPeerConnection(cfg), c = []; pc.createDataChannel('x'); pc.onicecandidate = e => { if (e.candidate) c.push(e.candidate); };
+  await pc.setLocalDescription(await pc.createOffer()); await sleep(8000); pc.close();
+  const srf = c.filter(x => x.type === 'srflx'), ports = [...new Set(srf.filter(x => x.protocol === 'udp').map(x => x.port))], v6 = c.filter(x => (x.address || x.ip || '').includes(':') && x.type === 'host' && !/^f[cde]/i.test(x.address || '')).length > 0; S.ipv6 = v6; R.nat = { srflx: srf.length, ports: ports.length, ipv6: v6 };
+  if (!srf.length) { S.needRelay = true; row('nat', 'bad', '3 網路類型：UDP 被擋，需要中繼站', '學校、公司、部分飯店常見，不是壞掉。這個網路下直連基本不會成功。'); }
+  else if (ports.length > 1) { S.needRelay = true; row('nat', 'warn', '3 網路類型：出口很封閉（疑似對稱 NAT），需要中繼站', '4G／5G 常見，不是壞掉。' + (v6 ? '這支裝置有 IPv6，兩端都有 IPv6 時有機會直連，但不要賭。' : '')); }
+  else { S.needRelay = false; row('nat', 'ok', '3 網路類型：可以嘗試直連', v6 ? '有 IPv6，直連機會更高。' : '對方若是封閉網路，仍可能要中繼。'); }
+  // 4 TURN
+  if (!turn.length) row('turn', 'warn', '4 中繼站（TURN）：還沒設定', '請到 nettest.html「進階」貼上。');
+  else { let ok = 0; for (let i = 0; i < turn.length; i++) { row('turn' + i, 'wait', `4 中繼站第 ${i + 1} 組：測試中…`); const p = new RTCPeerConnection({ iceServers: [turn[i]], iceTransportPolicy: 'relay' }); p.createDataChannel('x'); let got = 0; const tt = performance.now(), ms = []; p.onicecandidate = e => { if (e.candidate && e.candidate.type === 'relay' && !got) { got = 1; ms[0] = Math.round(performance.now() - tt); } }; await p.setLocalDescription(await p.createOffer()); await sleep(5000); p.close(); if (got) { ok++; row('turn' + i, 'ok', `4 中繼站第 ${i + 1} 組：可用（${ms[0]} ms）`); } else row('turn' + i, 'bad', `4 中繼站第 ${i + 1} 組：拿不到中繼位址`, '帳密過期／額度用完／打錯／被擋。換一組或重新產生。'); } S.turnOk = ok; }
+  // 5 備援通道
+  if (!fb) row('fb', 'warn', '5 備援通道（經主持電腦）：沒設定', '網址加 ?fb=通道網址 即可（見 NETWORK.md）。這是不耗 TURN 額度的最後一道實連線備案。');
+  else { const t1 = performance.now(); try { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000); const r = await fetch(fb + 'api/ping', { cache: 'no-store', signal: ctl.signal }); if (!r.ok) throw 0; S.fbOk = true; row('fb', 'ok', '5 備援通道：通（' + Math.round(performance.now() - t1) + ' ms）', fb.replace(/^https?:\/\//, '')); } catch (e) { row('fb', 'bad', '5 備援通道：連不上', '主持電腦沒開 server.py／通道沒開，或網址打錯：' + fb); } }
+  S.done = true; verdict(); rep();
+}
+// 連連看：真的連到大螢幕房間
+$('go').onclick = async () => {
+  const code = $('room').value.trim().toUpperCase(); if (code.length !== 4) return alert('請輸入 4 碼房號'); row('join', 'wait', '連連看：連到房 ' + code + '…'); const t = performance.now();
+  try { const p = await new Promise((res, rej) => { const q = new Peer(NetCfg.peerOpts()); q.on('open', () => res(q)); q.on('error', e => rej(new Error(e.type))); setTimeout(() => rej(new Error('總機逾時')), 15000); });
+    const conn = p.connect('tnda-v10-' + code, { reliable: true, serialization: 'json' });
+    await new Promise((res, rej) => { conn.on('open', res); p.on('error', e => rej(new Error(e.type === 'peer-unavailable' ? '找不到房主（大螢幕沒開或房號錯）' : e.type))); setTimeout(() => rej(new Error('20 秒沒連上：兩端網路互相打不通，請靠 TURN／備援通道')), 20000); });
+    await sleep(1200); const st = await conn.peerConnection.getStats(); let pair; st.forEach(r => { if (r.type === 'transport' && r.selectedCandidatePairId) pair = st.get(r.selectedCandidatePairId); }); const l = pair && st.get(pair.localCandidateId), m = pair && st.get(pair.remoteCandidateId), relay = l && (l.candidateType === 'relay' || (m && m.candidateType === 'relay'));
+    R.join = { ms: Math.round(performance.now() - t), local: l && l.candidateType, remote: m && m.candidateType }; row('join', relay ? 'warn' : 'ok', '連連看：連上了，走' + (relay ? '中繼站（TURN，耗額度）' : '直連') + '（' + R.join.ms + ' ms）'); p.destroy();
+  } catch (e) { row('join', 'bad', '連連看：失敗（' + e.message + '）', fb ? '遊戲裡手機會在 12 秒後自動切備援通道。' : '沒有備援通道可切；請先設定 TURN 或備援通道。'); R.join = 'fail ' + e.message; }
+  rep();
+};
+function rep() { $('rep').textContent = `展演前自測 ${R.t0}\n${R.ua}\n結論：${R.verdict || '自測中'}（可用路線：${R.ways || '-'}）\n` + ['device', 'sig', 'nat', 'turn', 'fb', 'join'].map(k => R[k]).concat(Object.keys(R).filter(k => /^turn\d/.test(k)).map(k => R[k])).filter(Boolean).join('\n') + (R.nat ? '\nNAT:' + JSON.stringify(R.nat) : ''); }
+$('cp').onclick = async () => { rep(); try { await navigator.clipboard.writeText($('rep').textContent); $('cp').textContent = '已複製 ✓'; } catch (e) { $('cp').textContent = '請長按選取後複製'; } };
+run();
+</script></html>

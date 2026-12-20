@@ -65,8 +65,8 @@
     statusText() {
       if (this.mode !== 'p2p') return this.mode === 'http' ? '區網伺服器' : '同瀏覽器單機（BroadcastChannel）';
       const r = this.route ? '・' + this.route : '', t = this.rtt != null ? '・延遲 ' + Math.round(this.rtt) + 'ms' : '';
-      if (isStage) { const ks = Object.keys(this.clients).filter(k => this.clients[k].open); return '房 ' + this.room + '：' + (ks.length ? ks.length + ' 台已連上' : '等人連進來') + (this.status === 'error' ? '（訊號伺服器連不上）' : ''); }
-      return { connecting: '連線中…', ok: '已連上' + r + t, retry: '連不上，重試中…', lost: '斷線，重連中…', error: '連不上（訊號伺服器或網路問題）', idle: '…' }[this.status] || this.status;
+      if (isStage) { const ks = Object.keys(this.clients).filter(k => this.clients[k].open); return '房 ' + this.room + '：' + (ks.length ? ks.length + ' 台 P2P 已連上' : '等人連進來') + (this.srvLocal ? '・備援通道待命' + (this.fb ? '(' + this.fb.replace(/^https?:\/\//, '').replace(/\/$/, '') + ')' : '(沒有外網網址)') : '') + (this.status === 'error' ? '（訊號伺服器連不上）' : ''); }
+      if (this._srvOn) return this._srvStatus === 'ok' ? '已連上・備援通道（經主持電腦，不耗中繼額度）' : '直連失敗，改用備援通道中…'; return { connecting: '連線中…', ok: '已連上' + r + t, retry: '連不上，重試中…', lost: '斷線，重連中…', error: '連不上（訊號伺服器或網路問題）', idle: '…' }[this.status] || this.status;
     },
     // ---------- P2P ----------
     async _initP2P() {
@@ -78,7 +78,13 @@
       // QR 內要帶的參數：房號、自訂訊號伺服器；TURN 設定只有 stage 網址加 shareturn=1 才會帶進 QR
       const t = LS.get('tnda_turn');
       this.qsOut = '&room=' + this.room + (qs.get('ps') ? '&ps=' + qs.get('ps') : '') + (t && qs.get('shareturn') === '1' ? '&turn=' + encodeURIComponent(t) : '');
-      if (isStage) this._stageStart(); else this._clientStart();
+      this.fb = (qs.get('fb') || LS.get('tnda_fb') || '').replace(/\/?$/, '/'); if (this.fb === '/') this.fb = ''; if (qs.get('fb')) LS.set('tnda_fb', qs.get('fb'));
+      if (isStage) { // 大螢幕：若頁面是從 tools/server.py 開的，同時開「備援通道」收發（手機 P2P 失敗時走這裡，不耗 TURN 額度）
+        if (qs.get('base')) this.info.base = qs.get('base').replace(/\/?$/, '/');
+        try { const r = await fetch('/api/ping', { cache: 'no-store' }); if (r.ok) { this.srvLocal = true; if (!this.fb && !/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)) this.fb = location.origin + '/'; } } catch (e) {}
+        if (this.fb) this.qsOut += '&fb=' + encodeURIComponent(this.fb);
+        this._stageStart(); if (this.srvLocal) this._srvStage();
+      } else { this._clientStart(); if (this.fb) this._srvClient(); }
       return 'p2p';
     },
     _stageStart() {
@@ -89,7 +95,7 @@
         p.on('disconnected', () => { this._set('lost'); try { p.reconnect(); } catch (e) {} });
         p.on('connection', conn => {
           const c = this.clients[conn.peer] = { conn, open: false, role: '?' };
-          conn.on('open', () => { c.open = true; this._watchRoute(conn, c); if (this._lastState) conn.send({ k: 'state', state: this._lastState }); this._cbHello.forEach(f => f()); });
+          conn.on('open', () => { c.open = true; this._watchRoute(conn, c); if (this._lastState) { conn.send({ k: 'state', state: this._lastState }); c.prev = this._lastState; } else c.prev = null; this._cbHello.forEach(f => f()); });
           conn.on('data', d => this._stageRecv(d, conn, c));
           const gone = () => { c.open = false; };
           conn.on('close', gone); conn.on('error', gone);
@@ -123,6 +129,7 @@
         conn.on('open', () => { clearTimeout(tm); tries = 0; this.connectedAt = Date.now(); this._set('ok'); this._watchRoute(conn, this); this._flush(); this._pingLoop(conn); });
         conn.on('data', d => { if (!d) return;
           if (d.k === 'state') { this._lastState = d.state; this._cbState.forEach(f => f(d.state)); }
+          else if (d.k === 'sd') { this._lastState = Object.assign({}, this._lastState, d.d); this._cbState.forEach(f => f(this._lastState)); }
           else if (d.k === 'hbs') { this._ages = d.ages; this._cbHb.forEach(f => f(d.ages)); }
           else if (d.k === 'pong') { this.rtt = performance.now() - d.ts; }
           else if (d.k === 'echo') this._echoCb && this._echoCb(d); });
@@ -130,6 +137,27 @@
         conn.on('close', lost); conn.on('error', lost);
       };
       mkPeer();
+    },
+
+    // ---------- 備援通道（srv）：P2P 連不上時，改走「主持電腦上的 tools/server.py」（可經 Cloudflare Tunnel／Tailscale Funnel 讓外網連到）----------
+    // 不耗 TURN 額度。大螢幕同時開 P2P 與 srv；手機以 P2P 為主，連不上或斷太久才切過去，P2P 回來就切回。
+    _srvStage() {
+      let since = 0, fseq = 0; this._srvAges = {};
+      fetch('/api/msgs?since=999999999').then(r => r.json()).then(r => { since = r.seq; }).catch(() => {});
+      setInterval(async () => { try { const r = await (await fetch('/api/msgs?since=' + since, { cache: 'no-store' })).json(); since = r.seq; r.msgs.forEach(m => this._cbMsg.forEach(f => f(m))); const f = await (await fetch('/api/frame?since=' + fseq, { cache: 'no-store' })).json(); if (f.url) { fseq = f.seq; this._cbFrame.forEach(g => g(f.url)); } } catch (e) {} }, 300);
+      setInterval(async () => { try { this._srvAges = await (await fetch('/api/hb', { cache: 'no-store' })).json(); } catch (e) {} }, 1000);
+    },
+    _srvClient() {
+      this._srvOn = false; let last = '', since0 = performance.now(), okAt = 0;
+      const B = this.fb, post = (path, body) => fetch(B + 'api/' + path, { method: 'POST', body }).catch(() => {});
+      this._srvPost = post;
+      setInterval(() => { // 看門狗：P2P 12 秒內沒連上、或斷線超過 8 秒 → 切備援；P2P 好了 → 切回
+        if (this.status === 'ok') { okAt = performance.now(); if (this._srvOn) { this._srvOn = false; this.route = this.route || ''; } }
+        else { const bad = performance.now() - Math.max(okAt, since0); if (!this._srvOn && bad > (okAt ? 8000 : 12000)) { this._srvOn = true; this._srvStatus = 'trying'; } }
+      }, 1000);
+      setInterval(async () => { if (!this._srvOn) return; try {
+        const t = await (await fetch(B + 'api/state', { cache: 'no-store' })).text(); this._srvStatus = 'ok'; if (t && t !== 'null' && t !== last) { last = t; const st = JSON.parse(t); this._lastState = st; this._cbState.forEach(f => f(st)); }
+        const a = await (await fetch(B + 'api/hb', { cache: 'no-store' })).json(); this._ages = a; this._cbHb.forEach(f => f(a)); } catch (e) { this._srvStatus = 'fail'; } }, 400);
     },
     _pingLoop(conn) { const iv = setInterval(() => { if (!conn.open) return clearInterval(iv); conn.send({ k: 'ping', ts: performance.now() }); }, 2000); },
     _flush() { const q = this._q; this._q = []; q.forEach(m => this.send(m)); },
@@ -148,7 +176,14 @@
     },
     // ---------- 公開介面 ----------
     publish(state) {
-      if (this.mode === 'p2p') { this._lastState = state; this._bcast({ k: 'state', state }); return; }
+      if (this.mode === 'p2p') { this._lastState = state; this._pubQ = state; // 省流量：①最多每 100ms 送一次（走路時畫面每格都變，不必每格都送）②只送「有變的欄位」（delta），新連入的才送完整狀態
+        const flush = () => { this._pubT = null; this._pubAt = performance.now(); const st = this._pubQ; let sent = 0;
+          for (const id in this.clients) { const c = this.clients[id]; if (!c.open) continue;
+            if (!c.prev) { try { c.conn.send({ k: 'state', state: st }); c.prev = st; sent += 1; } catch (e) {} continue; }
+            const d = {}; let n = 0; for (const k in st) if (JSON.stringify(st[k]) !== JSON.stringify(c.prev[k])) { d[k] = st[k]; n++; }
+            if (n) { try { c.conn.send({ k: 'sd', d }); c.prev = st; sent += 1; } catch (e) {} } }
+          if (this.srvLocal) fetch('/api/state', { method: 'POST', body: JSON.stringify(st) }).catch(() => {}); };
+        const dt = performance.now() - (this._pubAt || 0); if (dt >= 100) flush(); else if (!this._pubT) this._pubT = setTimeout(flush, 100 - dt); return; }
       if (this.mode === 'http') fetch('/api/state', { method: 'POST', body: JSON.stringify(state) }).catch(() => {}); else this.bc.postMessage({ k: 'state', state });
     },
     onState(cb) {
@@ -160,6 +195,7 @@
     send(msg) {
       if (this.mode === 'p2p') {
         if (this.conn && this.conn.open) { try { this.conn.send({ k: 'msg', msg }); } catch (e) {} }
+        else if (this._srvOn && this._srvPost) this._srvPost('msg', JSON.stringify(msg));
         else if (!['pose', 'hb', 'vin', 'mv', 'drag'].includes(msg.t)) { this._q.push(msg); if (this._q.length > 60) this._q.shift(); } // 斷線時暫存重要操作，連回來補送
         return;
       }
@@ -173,7 +209,7 @@
     // 心跳：每個角色每秒報到一次；大螢幕據此判斷「斷線」並改播預錄
     hb(role) { const go = () => this.send({ t: 'hb', role }); go(); setInterval(go, 1000); },
     onHb(cb) { // cb({role: 距上次報到秒數})，每秒呼叫一次
-      if (this.mode === 'p2p') { if (isStage) setInterval(() => cb(this._ages || {}), 1000); else this._cbHb.push(cb); return; }
+      if (this.mode === 'p2p') { if (isStage) setInterval(() => { const a = Object.assign({}, this._srvAges || {}); for (const r in (this._ages || {})) a[r] = a[r] == null ? this._ages[r] : Math.min(a[r], this._ages[r]); cb(a); }, 1000); else this._cbHb.push(cb); return; }
       setInterval(async () => {
         if (this.mode === 'http') { try { cb(await (await fetch('/api/hb', { cache: 'no-store' })).json()); } catch (e) { cb({}); } }
         else { const o = {}, n = performance.now(); for (const r in this._hb) o[r] = (n - this._hb[r]) / 1000; cb(o); }
@@ -181,7 +217,7 @@
     },
     // 拼貼化後的小圖（dataURL）。
     sendFrame(url) {
-      if (this.mode === 'p2p') { const c = this.conn; if (c && c.open && !(c.dataChannel && c.dataChannel.bufferedAmount > 150000)) c.send({ k: 'frame', url }); return; } // 塞車就丟掉這張，不累積延遲
+      if (this.mode === 'p2p') { if (this._srvOn && !(this.conn && this.conn.open) && this._srvPost) { this._srvPost('frame', url); return; } const c = this.conn; if (c && c.open && !(c.dataChannel && c.dataChannel.bufferedAmount > 150000)) c.send({ k: 'frame', url }); return; } // 塞車就丟掉這張，不累積延遲
       if (this.mode === 'http') fetch('/api/frame', { method: 'POST', body: url }).catch(() => {}); else this.bc.postMessage({ k: 'frame', url });
     },
     onFrame(cb) {
