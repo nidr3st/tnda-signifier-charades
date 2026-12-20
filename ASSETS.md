@@ -44,3 +44,10 @@
 |---|---|---|---|---|
 | 01_proto-web/vendor/peerjs/peerjs.min.js（v1.5.5） | 程式庫 | https://github.com/peers/peerjs（npm `peerjs`） | MIT（授權檔在同資料夾） | 只用免費公用總機與免費 STUN；TURN 帳密由使用者貼在瀏覽器，不進 repo |
 | 00_docs/overview-images/overview-1page.png（由 04_tools/overview/make_overview_png.py 產生） | 圖 | 本專案以 Pillow 程式自繪，無外部素材；圖中文字以文泉驛正黑（WenQuanYi Zen Hei，GPL＋字型例外，可用於產出文件）渲染成點陣圖，未內嵌字型檔 | 本專案自有 | 是 | 否（導讀圖） | 總覽導讀用 |
+
+## 6. 聲音小樣（sound-v1）
+| 檔案 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
+|---|---|---|---|---|---|---|
+| 01_proto-web/tech/sound-v1/mp3/（19 個 mp3） | 音效 | 本專案以 Python（numpy、scipy）程式合成，無任何外部錄音或素材；程式在同資料夾 src/synth.py，可重現 | 本專案自有 | 是 | 待定（試作小樣） | wav 原檔不放 repo（8 MB），可用 synth.py 重新產生 |
+| 01_proto-web/tech/sound-v1/spectro/ | 圖 | 自審用頻譜圖（matplotlib 產生） | 本專案自有 | 是 | 否 | |
+| 聲音來源評估（Freesound、Kenney、Sonniss、ElevenLabs 等） | 文件 | 見 sound-design.md 第二節 | — | — | — | 只評估，**沒有**下載或放入任何外部音檔；Freesound 僅考慮 CC0／CC BY（標示），Sonniss、ElevenLabs 暫不用 |
