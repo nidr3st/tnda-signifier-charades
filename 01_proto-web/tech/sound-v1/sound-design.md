@@ -163,3 +163,6 @@ Adobe／Canva／Figma 連接器目前沒有音效生成工具，本次沒用。
 - **客觀自檢**（src/measure_binaural.py，白噪音在 16 個方位；圖 review/v12_engine_measure.png）：兩個引擎都是左右時間差最大約 0.75 ms、遠耳 4 kHz 以上最多小 20+ dB（PannerNode）／約 15 dB（Resonance）。**前後頻譜差**：PannerNode 後方比前方 4–8 kHz −7.7 dB、8–14 kHz −13.6 dB（本身就有後方遮蔽）；Resonance 後方高頻反而 +3 dB（沒有後方音色線索，靠房間與距離）。
 - **右側不消失**（review/v12_ear_levels.png，聲源有質感）：PannerNode 與 Resonance 最安靜耳最低約 −35 到 −38 dBFS，左右差最多 9／7 dB；Unheard 式純聲像一耳可到 −79 dBFS、左右差達 50 dB（等於一耳沒聲音）。
 - **聲源**：src/textured_source.py（腳步＋衣物摩擦＋類人聲低語＋嘶音），全自製。
+
+### 5h. v12b：前到後偏右耳的修正
+使用者兩耳都戴，但「前到後」那檔右耳明顯（因為路徑走右側，聲源靠近右耳）。新增：PB2／RB2 從頭頂越過（左右耳完全一樣，左−右＝0 dB），PB3 走左側（與 PB 對照）。注意：正中線上沒有雙耳差，只剩音色差與距離，容易有「在頭中央」的感覺，需使用者聽驗。
