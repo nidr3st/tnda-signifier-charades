@@ -12,6 +12,7 @@
 | 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | 同檔另在 05_prototypes-archive/v3/mp/ |
 | 01_proto-web/assets/avatar-kit/ | 圖 | 同造型庫 | 本專案自有 | 是 | 是 | |
 | 00_docs/proposal/script-v1/images/ | 圖 | 本專案自製（Python PIL 示意圖，無外部素材） | 本專案自有 | 是 | 否 | 劇本示意 |
+| 00_docs/research/net-backup/images/（4 張連線說明圖） | 圖 | 本專案自製（Python PIL 繪製，無外部素材，字型文泉驛正黑僅用於繪製） | 本專案自有 | 是 | 否 | 連線備案說明用 |
 | 字型 | 字型 | 網頁只指定 `Noto Sans TC` 名稱，**未內嵌字型檔** | Noto Sans TC 為 SIL OFL 1.1 | 是 | 是 | 若日後內嵌要附授權 |
 
 ## 2. 已移出 repo（授權不明或屬他人作品；2026-12-21）
