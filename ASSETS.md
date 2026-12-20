@@ -11,6 +11,7 @@
 | 00_docs/research/photo-to-model/images/（3 張比較圖） | 圖 | 本專案以腳本產生；內含的示範照片為 Wikimedia Commons 的 CC0 與 CC BY 2.0（作者與頁面見 00_docs/research/photo-to-model/photo-sources.md；CC BY 2.0 的 khh3 作者 xiquinhosilva，需標示）及其深度、重建衍生圖；經 Blender 重建改作 | CC0／CC BY 2.0（標示於 photo-sources.md） | 是 | 否（研究示範） | 照片到模型流程示範 |
 | 00_docs/art-direction/timediff/（motion1–4 的 mp4 與 png／jpg） | 圖／影片 | 本專案自製概念示意：人偶與背景沿用自畫造型庫，無外部像素；參考圖未放入 repo | 本專案自有 | 是 | 否（示意） | 兩地時差視覺的方向評估 |
 | 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | |
+| 00_docs/research/ux-review-v1/images/（9 張問題板與介面設計示意） | 圖 | 本專案自製，場景與化身用自畫造型庫，無第三方截圖 | 本專案自有 | 是 | 否（審查示意） | UX 審查 |
 | 01_proto-web/assets/avatar-kit/ | 圖 | 同造型庫 | 本專案自有 | 是 | 是 | |
 | 00_docs/proposal/script-v1/images/ | 圖 | 本專案自製（Python PIL 示意圖，無外部素材） | 本專案自有 | 是 | 否 | 劇本示意 |
 | 00_docs/research/net-backup/images/（5 張連線說明圖） | 圖 | 本專案自製（Python PIL 繪製，無外部素材，字型文泉驛正黑僅用於繪製） | 本專案自有 | 是 | 否 | 連線備案說明用 |
