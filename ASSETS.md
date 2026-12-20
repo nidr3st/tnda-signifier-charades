@@ -49,3 +49,11 @@
 | 00_docs/overview-images/handoff-art.png、file-guide.png、status.png、art-report.png | 圖 | 本專案以 Pillow 自繪；file-guide.png 內含本專案原型（stage.html、costume.html）的畫面截圖；文字以文泉驛正黑渲染成點陣圖，未內嵌字型檔 | 本專案自有 | 是 | 否（說明圖） | 美術接手與導覽用 |
 | 00_docs/art-direction/timediff/blend-vs-overprint.png | 圖 | 本專案自製的概念示意（混色與疊印前後對照），無外部素材 | 本專案自有 | 是 | 否（示意） | 兩地時差融合畫面的選項說明 |
 | 00_docs/proposal/card-draft-v1/images/（3 張草稿圖與空白範本） | 圖 | 本專案以 Pillow 自繪，無外部素材；文字以文泉驛正黑渲染成點陣圖，未內嵌字型檔 | 本專案自有 | 是 | 否（草稿） | 牌內容初版 |
+
+## 5. 補登（2026-12-21 盤點發現尚未登記的資料夾）
+| 檔案／資料夾 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
+|---|---|---|---|---|---|---|
+| 01_proto-web/clips/（18 個 json） | 動作資料 | 專案內產生的姿勢關鍵格（無外部動作捕捉資料）；**製作者待確認** | 待確認 | 待確認 | 否（原型示範用） | 由 stage.html、play.html 讀取 |
+| 00_docs/proposal/after-flip-v1/（5 張 png） | 圖 | 專案說明示意圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 翻牌後方案示意 |
+| 00_docs/research/net-diagrams/（5 張 png） | 圖 | 專案連線說明圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 與 net-backup/images 同類 |
+| 00_docs/flowcharts/v9-1/png、simple、source | 圖 | 專案流程圖；內含示意畫面 | 本專案自有 | 是 | 否 | 若內嵌測試照需另行確認，見第 2 節 |
