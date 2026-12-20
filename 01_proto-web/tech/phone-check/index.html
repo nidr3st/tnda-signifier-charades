@@ -10,8 +10,8 @@ button{font-size:16px;padding:10px 14px;margin:4px 4px 4px 0;border:0;border-rad
 button.g{background:#666}
 pre{white-space:pre-wrap;word-break:break-all;background:#eee;padding:8px;border-radius:6px;font-size:12px;margin:6px 0 0}
 #pad{height:200px;background:#dfe9f3;border-radius:10px;position:relative;touch-action:none;overflow:hidden}
-.dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%}
-#me{background:#2b6cb0}#you{background:#d9534f;left:-50px}#you2{background:#d9534f55}
+.dot{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;will-change:transform;transform:translate3d(-50px,0,0)}
+#me{background:#2b6cb0}#you{background:#d9534f}#you2{background:#d9534f55}
 input{font-size:16px;padding:8px;width:90px}
 .ok{color:#176b2c}.bad{color:#b00020}
 </style></head><body>
@@ -171,9 +171,9 @@ function setup(c){conn=c;c.on('open',()=>{log('已連上');R.netRole=role;route(
   c.on('close',()=>log('斷線'))}
 function stat(a){const s=[...a].sort((x,y)=>x-y);return{n:s.length,avg:+(s.reduce((x,y)=>x+y,0)/s.length).toFixed(1),p50:+s[s.length/2|0].toFixed(1),p95:+s[s.length*.95|0].toFixed(1),max:+s[s.length-1].toFixed(1)}}
 async function route(c){try{const st=await c.peerConnection.getStats();let pr;st.forEach(r=>{if(r.type==='transport'&&r.selectedCandidatePairId)pr=st.get(r.selectedCandidatePairId)});if(pr){const l=st.get(pr.localCandidateId),m=st.get(pr.remoteCandidateId);R.route=[l.candidateType,m.candidateType].join('/')}}catch(e){}upd()}
-pad.addEventListener('pointermove',e=>{const r=pad.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;me.style.left=x+'px';me.style.top=y+'px';
+pad.addEventListener('pointermove',e=>{const r=pad.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;me.style.transform='translate3d('+x+'px,'+y+'px,0)';
   const now=performance.now(),iv=1000/+$('hz').value;if(conn&&conn.open&&now-lastSend>=iv){lastSend=now;conn.send({k:'m',s:seq++,x:x/r.width,y:y/r.height})}});
-(function loop(){if($('smooth').checked){cur.x+=(tgt.x-cur.x)*.25;cur.y+=(tgt.y-cur.y)*.25}else{cur.x=tgt.x;cur.y=tgt.y}you.style.left=cur.x+'px';you.style.top=cur.y+'px';requestAnimationFrame(loop)})();
+(function loop(){if($('smooth').checked){cur.x+=(tgt.x-cur.x)*.25;cur.y+=(tgt.y-cur.y)*.25}else{cur.x=tgt.x;cur.y=tgt.y}you.style.transform='translate3d('+cur.x+'px,'+cur.y+'px,0)';requestAnimationFrame(loop)})();
 setInterval(()=>{if(conn&&conn.open){$('neto').textContent='已連上 '+(R.route||'')+'\nRTT '+JSON.stringify(R.rttMs||{})+'\n收到 '+got+' 筆，缺 '+miss+'\n間隔 '+JSON.stringify(R.rxIntervalMs||{});upd()}},1500);
 upd();
 </script></body></html>

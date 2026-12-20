@@ -11,7 +11,7 @@
 | 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | |
 | 01_proto-web/assets/avatar-kit/ | 圖 | 同造型庫 | 本專案自有 | 是 | 是 | |
 | 00_docs/proposal/script-v1/images/ | 圖 | 本專案自製（Python PIL 示意圖，無外部素材） | 本專案自有 | 是 | 否 | 劇本示意 |
-| 00_docs/research/net-backup/images/（4 張連線說明圖） | 圖 | 本專案自製（Python PIL 繪製，無外部素材，字型文泉驛正黑僅用於繪製） | 本專案自有 | 是 | 否 | 連線備案說明用 |
+| 00_docs/research/net-backup/images/（5 張連線說明圖） | 圖 | 本專案自製（Python PIL 繪製，無外部素材，字型文泉驛正黑僅用於繪製） | 本專案自有 | 是 | 否 | 連線備案說明用 |
 | 字型 | 字型 | 網頁只指定 `Noto Sans TC` 名稱，**未內嵌字型檔** | Noto Sans TC 為 SIL OFL 1.1 | 是 | 是 | 若日後內嵌要附授權 |
 
 ## 2. 已移出 repo（授權不明或屬他人作品；2026-12-21）
@@ -41,7 +41,7 @@
 ## 5. 連線層新增（v10）
 | 檔案 | 類型 | 來源 | 授權 | 備註 |
 |---|---|---|---|---|
-| 01_proto-web/vendor/peerjs/peerjs.min.js（v1.5.5） | 程式庫 | https://github.com/peers/peerjs（npm `peerjs`） | MIT（授權檔在同資料夾） | 只用免費公用總機與免費 STUN；TURN 帳密由使用者貼在瀏覽器，不進 repo |
+| 01_proto-web/vendor/peerjs/peerjs.min.js（v1.5.5） | 程式庫 | https://github.com/peers/peerjs（npm `peerjs`） | MIT（授權檔在同資料夾） | 只用免費公用總機與免費 STUN；TURN 帳密由各人貼在瀏覽器，不進 repo |
 | 00_docs/overview-images/overview-1page.png（由 04_tools/overview/make_overview_png.py 產生） | 圖 | 本專案以 Pillow 程式自繪，無外部素材；圖中文字以文泉驛正黑（WenQuanYi Zen Hei，GPL＋字型例外，可用於產出文件）渲染成點陣圖，未內嵌字型檔 | 本專案自有 | 是 | 否（導讀圖） | 總覽導讀用 |
 
 ## 6. 聲音小樣（sound-v1，v3）
