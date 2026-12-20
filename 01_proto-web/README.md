@@ -71,3 +71,4 @@ python3 01_proto-web/tools/server.py 8790
 |---|---|
 | `tech/phone-check/index.html` | 手機功能體檢：震動／觸覺（Android vibrate、iPhone 真開關、透明開關蓋按鈕）、背景暫停記錄、傾斜、聲音、兩支手機拖曳同步；按「複製回報」貼回。報告見 `00_docs/research/phone-capabilities-check.md` |
 | `tech/haptic-lab/index.html` | 觸覺實驗室：每項一個按鈕、一句預期效果、按「有震／沒震」記錄；含真開關、透明開關蓋按鈕、cobalt 式程式觸發、Android 圖樣、聲音替代 |
+| `tech/sound-v1/index.html` | 聲音小樣試聽（試作，非定案）：牌、提示、環境聲、遠近測試；合成與自審程式在 `04_tools/sound-v1/` |
