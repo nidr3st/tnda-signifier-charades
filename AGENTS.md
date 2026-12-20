@@ -21,7 +21,6 @@
 | 阿姆斯特丹端能拍什麼、人數、網路、展演時長 | 向組員確認 |
 
 ## 3. 先讀順序
-0. `VERSIONS.md`（版本對照表：每個 v 幾是做什麼的、哪個是現行）
 1. `00_docs/proposal/spec-v6/spec.md`（規格）
 2. `00_docs/proposal/handoff-v3.md`（交接單：能先做什麼、驗收、失敗路徑、第一句指令）
 3. `00_docs/proposal/concept-v1/concept-anchor.md`（保留／不採／偏離原企劃書之處）
