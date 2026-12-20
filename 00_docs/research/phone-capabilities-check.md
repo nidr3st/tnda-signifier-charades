@@ -73,6 +73,23 @@ F 一排開關橫滑、G 系統選單與滑桿、H Android 圖樣庫、I 聲音�
 - **純網頁最大化觸覺**：①只在「手指點下去」的確認上放觸覺（放牌、確認、遞、接），用蓋在按鈕上的真開關或 label，每次只期待一下；②Android 用 `vibrate` 做圖樣；③iPhone 上對方的動作、紙線打結、抵達，用聲音與畫面補（見 1b 對照表）；④偵測方式：`navigator.vibrate` 有就用 Android 路徑，否則用 iOS 路徑，兩者都沒有就只用聲音與畫面。
 - **要不要走包殼 App**：目前**不建議當主線**。理由：展演要的是開網址就能玩、兩地兩個人；包殼需要 Mac、付費帳號才能發給阿姆斯特丹的組員，7 天過期的免費版不能給別人。若 D／D2 實測在你手機上有感，純網頁已經夠用；若團隊之後認為「對方放牌時要能震」是核心，才值得評估 Capacitor＋TestFlight（US$99／年），並列為備案而非預設。
 
+## 1d 系統怎麼做觸覺、別人怎麼在網頁做（回答「你在 iOS 設定的滑桿有震，網頁為什麼不行」）
+**系統機制【部分已查證】**
+- **iOS 原生 App**：用 `UIFeedbackGenerator`（選擇、衝擊、通知三類）或 Core Haptics 呼叫 Taptic Engine，Apple 的 UIKit 元件（滑桿、選單、開關、長按預覽）自己在內部呼叫；原生 App 的程式可以在任何時間點觸發【已查證：Apple 文件頁面只讀到「所有回饋產生器的父類別」，三類細節是我的既有知識，歸推測】。
+- **Android**：App 用 `Vibrator`／`VibrationEffect`（內建 CLICK、TICK、DOUBLE_CLICK，也可自訂波形、Android 11 起可組合）或 `View.performHapticFeedback`，需要 VIBRATE 權限；沒有振動馬達的裝置呼叫無效；振幅調整要硬體支援，不支援時只剩全開或全關【已查證：Android 開發者文件，2026-12-20】。Chrome 把 Web 的 `navigator.vibrate()` 接到這個系統接口，所以 Android 網頁能震。
+- **網頁在 iPhone 上**：Safari 沒有把任何觸覺接口開給網頁（Apple 反對 Vibration API），只有「Safari 自己渲染的原生控制項被手指真的操作時，控制項內部會呼叫 Taptic」這一條路。**所以你在 iOS 設定裡拉滑桿有震，是因為那是原生 UI；網頁裡的滑桿與選單是 Safari 畫的，實測（G）沒有觸覺**；目前確定有觸覺的網頁控制項只有 `<input type=checkbox switch>`【已實測】。
+- 在網頁裡「做出」觸覺的人，都是利用這顆開關。
+**可參考的實作（只讀做法，沒有複製程式碼）**
+| 來源 | 做法 | 授權 |
+|---|---|---|
+| cobalt.tools（imputnet/cobalt，這是技巧的最早來源）`web/src/lib/haptics.ts` | 臨時建立隱藏 label＋switch，加到 `document.head`，`click()` 後立刻移除；確認＝兩下相隔 120 ms，錯誤＝三下相隔 120 ms；先檢查裝置支援與使用者有沒有關閉動態效果 | 我印象是 AGPL-3.0，**未查證**，所以只參考做法，不貼程式碼 |
+| ios-haptics（npm） | 同上 | MIT |
+| tappt | 26.5 之後改成蓋 label（點擊當下第一下有感） | MIT |
+| web-haptics-polyfill | iOS 隱藏開關、Android 脈衝模擬強弱、桌機聲音替代 | MIT |
+| WICG Web Haptics 提案 | 未來 `navigator.playHaptics()`；尚無實作 | — |
+cobalt 的做法就是我們測試的「程式觸發」，**在 iOS 26.5 以後已失效**（實測 B 與新頁第 5 項）。能用的是蓋真開關。
+**回覆使用者的疑問**：①「按鍵會消失」那一欄我沒有辨認出是哪一項，新頁 `01_proto-web/tech/haptic-lab/index.html` 重做成每項一個按鈕、一句預期、有震／沒震要按，並顯示「已記錄」，且畫面元素不會消失，若再出現請截圖；②「介面設計不太可能做不到」：做得到，做法是把重要的點擊做成真開關外觀（第 2、3 項）；做不到的是系統主動觸發與拖曳中連續。
+
 ## 2 傾斜 DeviceOrientation / DeviceMotion
 - `DeviceOrientationEvent.requestPermission()` 要求 **HTTPS**，且必須由**點擊等使用者動作**直接呼叫；沒有動作會 NotAllowedError，回傳 granted 或 denied【已查證，MDN】。
 - 這個函式只有 iOS（Safari 13 起）有；沒有這個函式的瀏覽器（Android Chrome）直接監聽事件就好，不用授權，但仍需 HTTPS【MDN 範例用 `typeof ...requestPermission !== "function"` 判斷；「iOS 13 起、Android 不需授權」是我的既有知識，MDN 頁沒寫，歸【推測】，【待實機】確認】。
