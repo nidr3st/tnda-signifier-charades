@@ -8,7 +8,9 @@ import matplotlib.pyplot as plt
 from scipy.signal import spectrogram
 d, outpng, title = sys.argv[1:4]
 files = sorted(glob.glob(os.path.join(d, "*.wav")))
-fig, axs = plt.subplots(7, 3, figsize=(15, 21))
+import math
+rows_n = math.ceil(len(files)/3)
+fig, axs = plt.subplots(rows_n, 3, figsize=(15, 3*rows_n))
 rows = []
 for ax, f in zip(axs.ravel(), files):
     sr, x = wavfile.read(f)
@@ -20,10 +22,11 @@ for ax, f in zip(axs.ravel(), files):
     cen = (F*fr).sum()/F.sum()
     seam = abs(m[0]-m[-1])
     typ = np.abs(np.diff(m)).mean()
-    rows.append((os.path.basename(f), len(m)/sr, peak, rms, cen, seam/(typ+1e-9)))
+    corr = np.corrcoef(x[:,0], x[:,1])[0,1] if x.ndim==2 else 1.0
+    rows.append((os.path.basename(f), len(m)/sr, peak, rms, cen, seam/(typ+1e-9), corr))
     fq, tt, S = spectrogram(m, sr, nperseg=1024, noverlap=768)
     ax.pcolormesh(tt, fq/1000, 10*np.log10(S+1e-12), vmin=-110, vmax=-30, cmap="magma", shading="auto")
     ax.set_ylim(0, 12); ax.set_title(os.path.basename(f)[:-4], fontsize=9); ax.set_ylabel("kHz")
 fig.suptitle(title); plt.tight_layout(); plt.savefig(outpng, dpi=80)
-print("file dur peak rms centroid seam/typ")
-for r in rows: print("%-28s %5.2fs %6.1f %6.1f %6.0fHz %6.2f" % r)
+print("file dur peak rms centroid seam/typ LRcorr")
+for r in rows: print("%-26s %5.2fs %6.1f %6.1f %6.0fHz %6.2f %5.2f" % r)

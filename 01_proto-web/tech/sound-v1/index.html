@@ -1,66 +1,106 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>聲音小樣 sound-v1</title>
-<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f3ecdf;color:#2b2620}
-h1{font-size:20px}h2{font-size:16px;margin-top:28px;border-bottom:1px solid #b9ad97}
-.row{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}.row b{min-width:210px;font-size:14px}.row small{color:#6b6052;flex:1 1 200px}
-audio{height:32px}button{font-size:15px;padding:8px 14px;border-radius:6px;border:1px solid #6b6052;background:#fffaf0}#start{font-size:20px;padding:16px 22px;background:#b84f16;color:#fff;border:0;border-radius:10px;width:100%}
-#demo{background:#fffaf0;padding:12px;border-radius:8px;border:1px solid #b9ad97}input[type=range]{width:100%}
-.tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:12px;background:#d8cdb6}</style></head><body>
-<h1>雙城比手畫腳 · 聲音小樣 v2（全部自製合成）</h1>
-<p><b>用手機直接開即可。</b>戴耳機較準。iPhone：第一次要先按下方大按鈕才會出聲；請關掉靜音鍵（iOS 17 以上多半不受影響，舊版會被靜音鍵消音）。全部為專案自製合成音（試作版，非定案）。</p>
-<h2>A. 靠近體驗（把滑桿從遠拉到近）</h2>
+<title>聲音小樣 sound-v1（v3）</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f3ecdf;color:#2b2620;line-height:1.5}
+h1{font-size:20px}h2{font-size:17px;margin-top:30px;border-bottom:2px solid #b9ad97;padding-bottom:4px}
+.item{margin:12px 0;padding:10px;background:#fffaf0;border-radius:8px;border:1px solid #d8cdb6}.item b{font-size:15px}
+.item p{margin:4px 0;font-size:13px;color:#4a4036}.item .when{color:#6b6052}
+audio{width:100%;height:34px;margin-top:4px}button{font-size:15px;padding:8px 14px;border-radius:6px;border:1px solid #6b6052;background:#fffaf0}
+#start{font-size:20px;padding:16px 22px;background:#b84f16;color:#fff;border:0;border-radius:10px;width:100%}
+#demo{background:#fffaf0;padding:12px;border-radius:10px;border:1px solid #b9ad97}input[type=range]{width:100%}
+select{font-size:15px;padding:6px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.tag{font-size:12px;background:#d8cdb6;border-radius:4px;padding:1px 6px}</style></head><body>
+<h1>雙城比手畫腳 · 聲音小樣 v3（試作，非定案）</h1>
+<p>手機直接開、戴耳機聽。iPhone 要先按下面的大按鈕才會出聲，並請關掉靜音鍵。全部是專案程式自製合成音，沒有外部素材。每個音下面寫了「白話用途」和「什麼時候播」。</p>
+
+<h2>A. 距離體驗：兩城聲音由遠到近疊合</h2>
 <div id="demo">
-<div class="row"><button id="start">▶ 點這裡開始（先點才會出聲）</button><span id="st">未開始</span></div>
-<label>距離：<span id="dv">遠</span></label><input id="dist" type="range" min="0" max="100" value="100" disabled>
-<div class="row"><label><input type="checkbox" id="pan"> 對方在右邊（紙線聲偏右）</label></div>
-<div class="row"><button id="bf">遠</button><button id="bm">中</button><button id="bn">很近→會合</button></div><small>遠：只有自己城市的環境聲＋鬆的紙線；中：對方城市環境聲從悶到清楚，紙線收緊；近：到最近自動「打結→會合音」，環境聲退下。</small>
+<button id="start">▶ 點這裡開始（先點才會出聲）</button>
+<div class="row"><label>我的城市：</label><select id="selOwn"><option value="khh">高雄</option><option value="ams">阿姆斯特丹</option></select>
+<label>時段：</label><select id="selSlot"><option value="morning">早</option><option value="noon">午</option><option value="evening">傍晚</option><option value="night">夜</option></select></div>
+<p style="font-size:13px;margin:4px 0">對方城市會用<b>同一個時段</b>的環境聲（也可以換時段試試）。距離越近：對方聲音越清楚、越乾（混響減少）、聲像由側邊移到中間，我的城市聲退後一點。</p>
+<div class="row"><label>對方時段：</label><select id="selOther"><option value="same">同時段</option><option value="morning">早</option><option value="noon">午</option><option value="evening">傍晚</option><option value="night">夜</option></select>
+<label><input type="checkbox" id="side"> 對方在右邊（預設左）</label></div>
+<label>距離：<b id="dv">遠</b></label><input id="dist" type="range" min="0" max="100" value="100" disabled>
+<div class="row"><button id="bf">遠</button><button id="bm">中</button><button id="bn">很近（會合）</button><span id="st">未開始</span></div>
 </div>
-<h2>B. 事件音</h2><div id="list"></div>
+
+<div id="list"></div>
 <script>
-const items=[
-["01_card_place","放牌","桌面軟拍＋紙落下餘響"],["02_card_flip","翻牌","氣流揮過＋落下輕響"],["03_paper_rustle","紙張摩擦","拿起／拖動紙"],
-["04_scissors_cut","剪紙","兩次咬合＋撕開（貼紙被剪／被換掉）"],["08_knot_tie","打結","繞線→拉緊→悶響→膠帶→壓平"],
-["09_meet_chime","會合","兩個木質音，不像通知鈴"],["10_freeze_frame","定格","雙響快門＋屏息＋環境被抽走"],
-["13_paper_step_a","紙偶走一步 A",""],["14_paper_step_b","紙偶走一步 B","與 A 輪流播避免機械感"],
-["15_cue_can_place","提示：可以放牌","輕敲兩下"],["16_cue_partner_placed","提示：對方放牌了","紙滑來壓桌，可左右 pan"],
-["17_cue_countdown_3s","提示：剩 3 秒","三下木質滴答"],["18_cue_disconnect","提示：斷線","紙線鬆落＋聲音蒙紗"],["19_cue_reconnect","提示：恢復","線重新拉緊＋輕木質音"],
-["05_rope_loose_loop","紙線 鬆（循環）",""],["06_rope_mid_loop","紙線 中（循環）",""],["07_rope_tight_loop","紙線 緊（循環）",""],
-["11_ambient_kaohsiung_loop","高雄環境聲（循環）","機車、港口汽笛、麻雀、市場人聲底"],["12_ambient_amsterdam_loop","阿姆斯特丹環境聲（循環）","水聲、教堂鐘、腳踏車鈴、海鷗"]];
+const SECTIONS=[
+["B. 牌的聲音（每次播放隨機挑一個變體＋音量輕重不同）",[
+["cards/01a_place_soft_1","放牌・輕","手指輕輕把牌放下","每次放牌，力道小時（例如猶豫、慢慢放）。程式在 soft／medium／firm 三組裡隨機挑，再加音高 ±3%、音量隨機"],
+["cards/01a_place_soft_2","放牌・輕（變體）","同上，另一個版本","同上，避免連放兩次聽起來一樣"],
+["cards/01b_place_medium_1","放牌・中","一般力道放下","大多數放牌"],
+["cards/01b_place_medium_2","放牌・中（變體）","同上","同上"],
+["cards/01c_place_firm_1","放牌・重","較用力放下","決定放牌、手快時"],
+["cards/02a_flip_gentle_1","翻牌・輕柔","手指捻起一角、慢慢翻過去、輕落","一般翻牌（兩張牌一起翻開時兩張各播一個，時間差 80–200 ms）"],
+["cards/02a_flip_gentle_2","翻牌・輕柔（變體）","同上","同上"],
+["cards/02b_flip_quick_1","翻牌・俐落","翻得比較快、落桌稍明顯","揭曉的那一刻（想要有一點戲劇感時）"],
+["cards/02b_flip_quick_2","翻牌・俐落（變體）","同上","同上"],
+["cards/03_paper_rustle","拿起／拖動紙","手指把紙拿起來、拖一下的沙沙聲","手指按住牌拖動的期間"]]],
+["C. 提示音（沒看畫面也知道發生什麼；每個都有視覺備援）",[
+["cues/15_cue_can_place","可以放牌了","輕敲兩下紙板，像在說「換你」","一段開始、輪到你放牌時"],
+["cues/16_cue_partner_placed","對方放牌了","一張紙從遠處滑來壓在桌上","對方放下牌的那一刻；用左右聲道表示對方在哪一側"],
+["cues/17_cue_countdown_3s","剩 3 秒","三下木質滴答，音高微微上升","同框演 10 秒時，剩最後 3 秒"],
+["cues/18_cue_disconnect","斷線","聲音像被蓋上一層紗、悶掉","對方連線中斷時（讓你知道是對方不見了，不是你壞了）"],
+["cues/19_cue_reconnect","恢復連線","被蓋住的聲音慢慢打開，加一個輕木質音","連線恢復時；比「會合」小聲，不搶戲"]]],
+["D. 重要時刻",[
+["moments/09_meet_chime","會合","兩個溫暖的木質音","兩人的化身會合的那一刻（不是連線成功）。使用者聽過覺得不錯，先保留，美術風格定案後可能微調"],
+["moments/10_freeze_frame","定格","兩聲快門、一口屏息、環境聲被抽走","10 秒結束、畫面定格那一刻"],
+["moments/13_paper_step_a","紙偶走一步 A","紙片輕點桌面","化身每走一步（A、B 輪流播）。身體走路做不到時，用按鈕走也會有腳步實感"],
+["moments/14_paper_step_b","紙偶走一步 B","同上，音高略不同","同上"]]],
+["E. 環境聲（各城四個時段，18 秒無縫循環，含左右移動與遠近變化）",[
+["ambient/11a_khh_morning_loop","高雄・早","早餐店人聲底、機車左右經過（有遠有近）、麻雀、遠處餐具聲","高雄的「早」段落背景"],
+["ambient/11b_khh_noon_loop","高雄・午","蟬、悶熱的低頻、遠處車流、冷氣室外機","高雄的「午」段落背景"],
+["ambient/11c_khh_evening_loop","高雄・傍晚","港邊風浪、遠處汽笛、船駛過、下班機車","高雄的「傍晚」段落背景"],
+["ambient/11d_khh_night_loop","高雄・夜","蟲鳴、很安靜、偶爾一台遠遠的機車","高雄的「夜／清晨」段落背景"],
+["ambient/12a_ams_morning_loop","阿姆斯特丹・早","運河水聲、腳踏車通勤經過、教堂鐘、海鷗","阿姆斯特丹的「早」段落背景"],
+["ambient/12b_ams_noon_loop","阿姆斯特丹・午","市集人聲、電車鈴與駛過、腳踏車鈴","阿姆斯特丹的「午」段落背景"],
+["ambient/12c_ams_evening_loop","阿姆斯特丹・傍晚","河岸露天座人聲、鐘聲旋律、海鷗、船","阿姆斯特丹的「傍晚」段落背景"],
+["ambient/12d_ams_night_loop","阿姆斯特丹・夜","很安靜的水聲、石板路腳步聲、遠處鐘聲","阿姆斯特丹的「夜」段落背景"]]]];
 const L=document.getElementById('list');
-for(const [f,n,d] of items){const r=document.createElement('div');r.className='row';
-r.innerHTML=`<b>${n}</b><audio controls preload="none" src="mp3/${f}.mp3"></audio><small>${d}</small>`;L.appendChild(r);}
-// ---- 靠近體驗 ----
-let ctx,g={},src={},lpf,pannerRope,bufs={},met=false;
-async function load(n){const r=await fetch('mp3/'+n+'.mp3');return ctx.decodeAudioData(await r.arrayBuffer());}
-function loop(n,dest){const s=ctx.createBufferSource();s.buffer=bufs[n];s.loop=true;s.connect(dest);s.start();return s;}
-function once(n,dest,vol=1){const s=ctx.createBufferSource();s.buffer=bufs[n];const gg=ctx.createGain();gg.gain.value=vol;s.connect(gg).connect(dest||ctx.destination);s.start();}
-document.getElementById('start').onclick=async()=>{
+for(const [h,items] of SECTIONS){const e=document.createElement('h2');e.textContent=h;L.appendChild(e);
+for(const [f,n,what,when] of items){const d=document.createElement('div');d.className='item';
+d.innerHTML=`<b>${n}</b><p>${what}</p><p class="when">什麼時候播：${when}</p><audio controls preload="none" src="mp3/${f}.mp3"></audio>`;L.appendChild(d);}}
+// ---- 距離體驗 ----
+let ctx,own,oth,bufs={},nodes={},met=false,ir;
+const sel=id=>document.getElementById(id);
+const key=(city,slot)=>`ambient/${city==='khh'?'11':'12'}${{morning:'a',noon:'b',evening:'c',night:'d'}[slot]}_${city}_${slot}_loop`;
+async function load(k){if(bufs[k])return bufs[k];const r=await fetch('mp3/'+k+'.mp3');bufs[k]=await ctx.decodeAudioData(await r.arrayBuffer());return bufs[k];}
+function makeIR(sec=2.2){const n=ctx.sampleRate*sec,b=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);}return b;}
+async function startStreams(){
+ const ownCity=sel('selOwn').value,othCity=ownCity==='khh'?'ams':'khh',slot=sel('selSlot').value,oslot=sel('selOther').value==='same'?slot:sel('selOther').value;
+ const k1=key(ownCity,slot),k2=key(othCity,oslot);
+ sel('st').textContent='載入中…';await load(k1);await load(k2);
+ for(const s of ['own','oth'])if(nodes[s])try{nodes[s].stop()}catch(e){}
+ nodes.own=ctx.createBufferSource();nodes.own.buffer=bufs[k1];nodes.own.loop=true;nodes.own.connect(own.in);nodes.own.start();
+ nodes.oth=ctx.createBufferSource();nodes.oth.buffer=bufs[k2];nodes.oth.loop=true;nodes.oth.connect(oth.in);nodes.oth.start();
+ sel('st').textContent='播放中';update();}
+sel('start').onclick=async()=>{
  if(ctx)return;
- try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}  // iOS 17+：靜音鍵不再消音
+ try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
  ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
- const names=['11_ambient_kaohsiung_loop','12_ambient_amsterdam_loop','05_rope_loose_loop','06_rope_mid_loop','07_rope_tight_loop','08_knot_tie','09_meet_chime'];
- document.getElementById('st').textContent='載入中…';
- for(const n of names)bufs[n]=await load(n);
- for(const k of ['own','other','r1','r2','r3'])g[k]=ctx.createGain();
- lpf=ctx.createBiquadFilter();lpf.type='lowpass';
- pannerRope=ctx.createStereoPanner();
- loop('11_ambient_kaohsiung_loop',g.own).connect;g.own.connect(ctx.destination);
- loop('12_ambient_amsterdam_loop',lpf);lpf.connect(g.other);g.other.connect(ctx.destination);
- loop('05_rope_loose_loop',g.r1);loop('06_rope_mid_loop',g.r2);loop('07_rope_tight_loop',g.r3);
- for(const k of ['r1','r2','r3'])g[k].connect(pannerRope);pannerRope.connect(ctx.destination);
- document.getElementById('dist').disabled=false;document.getElementById('st').textContent='已開始，拖滑桿';update();};
-document.getElementById('pan').onchange=()=>{if(ctx)pannerRope.pan.value=document.getElementById('pan').checked?0.7:0;};
-function update(){const v=+document.getElementById('dist').value/100,c=ctx.currentTime,near=1-v;
- document.getElementById('dv').textContent=v>0.66?'遠':v>0.2?'中':'很近';
- const duck=v<0.06?0.15:1;
- g.own.gain.setTargetAtTime((0.5+0.5*v)*duck,c,0.15);
- g.other.gain.setTargetAtTime(Math.pow(near,1.3)*duck*1.1,c,0.15);
- lpf.frequency.setTargetAtTime(500+Math.pow(near,2)*11000,c,0.15);
- g.r1.gain.setTargetAtTime(Math.max(0,1-near*2.2)*duck*(v<0.06?0:1),c,0.15);
- g.r2.gain.setTargetAtTime(Math.max(0,1-Math.abs(near-0.5)*3)*(v<0.06?0:1),c,0.15);
- g.r3.gain.setTargetAtTime(Math.max(0,(near-0.45)*1.8)*(v<0.06?0:1),c,0.15);
- if(v<0.04&&!met){met=true;once('08_knot_tie');setTimeout(()=>once('09_meet_chime',null,0.9),1500);}
+ ir=makeIR();
+ own={in:ctx.createGain(),g:ctx.createGain()};own.in.connect(own.g);own.g.connect(ctx.destination);
+ const lp=ctx.createBiquadFilter();lp.type='lowpass';
+ const dry=ctx.createGain(),wet=ctx.createGain(),conv=ctx.createConvolver();conv.buffer=ir;
+ const pan=ctx.createStereoPanner(),g=ctx.createGain();
+ oth={in:lp,lp,dry,wet,pan,g};
+ lp.connect(dry);lp.connect(conv);conv.connect(wet);dry.connect(pan);wet.connect(pan);pan.connect(g);g.connect(ctx.destination);
+ sel('dist').disabled=false;
+ await load('moments/09_meet_chime');
+ await startStreams();};
+for(const id of ['selOwn','selSlot','selOther'])sel(id).onchange=()=>ctx&&startStreams();
+function update(){if(!ctx)return;const v=+sel('dist').value/100,near=1-v,c=ctx.currentTime;
+ sel('dv').textContent=v>0.66?'遠':v>0.2?'中':'很近';
+ const duck=v<0.06?0.5:1,sgn=sel('side').checked?1:-1;
+ own.g.gain.setTargetAtTime((0.55+0.45*v)*duck,c,0.2);
+ oth.g.gain.setTargetAtTime((0.12+0.95*Math.pow(near,1.4))*duck,c,0.2);
+ oth.lp.frequency.setTargetAtTime(500+Math.pow(near,2)*13000,c,0.2);
+ oth.dry.gain.setTargetAtTime(0.25+0.75*near,c,0.2);
+ oth.wet.gain.setTargetAtTime(1.2*v,c,0.2);
+ oth.pan.pan.setTargetAtTime(sgn*(0.1+0.85*v),c,0.2);
+ if(v<0.04&&!met){met=true;const s=ctx.createBufferSource();s.buffer=bufs['moments/09_meet_chime'];const gg=ctx.createGain();gg.gain.value=0.9;s.connect(gg).connect(ctx.destination);s.start(ctx.currentTime+0.3);}
  if(v>0.25)met=false;}
-document.getElementById('dist').oninput=()=>ctx&&update();
-for(const [id,v] of [['bf',100],['bm',45],['bn',0]])document.getElementById(id).onclick=()=>{if(!ctx)return;document.getElementById('dist').value=v;update();};
+sel('dist').oninput=update;sel('side').onchange=update;
+for(const [id,v] of [['bf',100],['bm',45],['bn',0]])sel(id).onclick=()=>{if(!ctx)return;sel('dist').value=v;update();};
 </script></body></html>

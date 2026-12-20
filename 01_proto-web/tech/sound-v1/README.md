@@ -1,5 +1,5 @@
-# sound-v1：聲音小樣與試聽頁（試作，非定案）
-- `index.html`：手機／電腦直接開。19 個音可逐一試聽，另有「靠近體驗」滑桿（環境聲疊合、紙線收緊、打結、會合）。iPhone 要先按大按鈕才出聲。
-- `sound-design.md`：完整設計說明（來源與授權比較、事件對應表、手機限制、自審紀錄）。文中提到的 `wav/` 原檔不在 repo，用 `python3 src/synth.py wav 2` 可重新產生。
-- `mp3/`：網頁用，128 kbps，共約 1.2 MB。`src/`：合成與自審程式。`spectro/`：三版頻譜圖與數值。
-- 全部為本專案程式合成，無外部素材。聽感未經人耳驗證，iPhone 實機行為未測。
+# sound-v1（聲音小樣 v3，試作）
+- `index.html` 試聽頁（手機可開；iPhone 先按大按鈕）｜`sound-design.md` 設計說明
+- `mp3/`（cards、cues、moments、ambient，約 2.8 MB）｜`wav/`（原檔 27 MB，**不進 repo**，可用 src 重產）
+- `src/`：`synth.py`＋`synth2.py` 產生音檔（`python3 src/synth.py wav 2 && python3 src/synth2.py wav`）、`analyze.py` 頻譜自審｜`review/`：三版頻譜圖與數值
+- 全部自製合成，無外部素材。

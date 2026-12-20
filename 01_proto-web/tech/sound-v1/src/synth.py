@@ -573,7 +573,7 @@ def cue_countdown():
 
 
 def cue_disconnect():
-    """斷線：紙線鬆開掉落，聲音像被蓋上一層紗（往下掃的低通噪音 + 鬆線輕落）"""
+    """斷線：聲音像被蓋上一層紗（低通往下掃），尾端一個很輕的低沉落音。不綁特定畫面物件"""
     sec = 1.6
     n = int(sec * SR)
     t = np.arange(n) / SR
@@ -582,20 +582,23 @@ def cue_disconnect():
     lo_v = lp(air, 250)
     mix = np.clip(t / 1.0, 0, 1)
     veil = (hi_v * (1 - mix) + lo_v * mix) * np.exp(-t / 0.9) * 0.5 * np.clip((sec - t) / 0.4, 0, 1)
-    slack = rope(0.5, 0.9, 0.05, 9) * np.linspace(1, 0, int(0.5 * SR)) * 0.9
     out = veil
-    place(out, slack, 0.0)
     drop = lp(white(0.2), 700) * adsr(int(0.2 * SR), 0.002, 0.04) + np.sin(2 * np.pi * 70 * t_(0.2)) * adsr(int(0.2 * SR), 0.003, 0.05)
-    place(out, drop * 0.7, 0.45)
+    place(out, drop * 0.6, 0.15)
     return reverb(out, 0.9, 0.3, 2000)
 
 
 def cue_reconnect():
-    """恢復：紙線重新拉緊 + 一個輕的木質音（比會合小聲，不搶戲）"""
-    out = np.zeros(int(2.0 * SR))
-    r = rope(0.7, 0.1, 0.8, 11) * np.hanning(int(0.7 * SR)) ** 0.4
-    place(out, r, 0.0)
-    place(out, mallet(659.25, 1.2, 0.6) * 0.5, 0.62)
+    """恢復：被蓋住的聲音往上打開（低通上掃）＋一個輕的木質音，比會合小聲、不搶戲"""
+    sec = 2.0
+    n = int(sec * SR)
+    t = np.arange(n) / SR
+    air = pink(sec)
+    lo_v = lp(air, 250)
+    hi_v = lp(air, 3000)
+    mix = np.clip(t / 0.6, 0, 1)
+    out = (lo_v * (1 - mix) + hi_v * mix) * np.sin(np.pi * np.clip(t / 1.2, 0, 1)) * 0.35
+    place(out, mallet(659.25, 1.2, 0.6) * 0.5, 0.45)
     return reverb(out, 0.9, 0.22, 4000)
 
 
@@ -614,20 +617,8 @@ if __name__ == "__main__":
     save(out, "01_card_place", card_place(), -4)
     save(out, "02_card_flip", card_flip(), -4)
     save(out, "03_paper_rustle", paper_rustle(), -6)
-    save(out, "04_scissors_cut", scissors(), -4)
-    if VER >= 2:
-        save(out, "05_rope_loose_loop", rope_loop(0.12), -10, -34)
-        save(out, "06_rope_mid_loop", rope_loop(0.5), -10, -30)
-        save(out, "07_rope_tight_loop", rope_loop(0.92), -10, -26)
-    else:
-        save(out, "05_rope_loose_loop", rope_loop(0.12), -8)
-        save(out, "06_rope_mid_loop", rope_loop(0.5), -8)
-        save(out, "07_rope_tight_loop", rope_loop(0.92), -8)
-    save(out, "08_knot_tie", knot_tie(), -3)
     save(out, "09_meet_chime", meet_chime(), -4)
     save(out, "10_freeze_frame", freeze_frame(), -4)
-    save(out, "11_ambient_kaohsiung_loop", ambient_khh(), -8, -30 if VER >= 2 else None)
-    save(out, "12_ambient_amsterdam_loop", ambient_ams(), -8, -30 if VER >= 2 else None)
     save(out, "13_paper_step_a", paper_step(0), -6)
     save(out, "14_paper_step_b", paper_step(1), -6)
     save(out, "15_cue_can_place", cue_can_place(), -6)
