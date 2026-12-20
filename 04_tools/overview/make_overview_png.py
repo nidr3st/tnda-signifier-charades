@@ -67,8 +67,8 @@ text(540, 324, '網站放 GitHub Pages（免費、https）', 21, GREEN, 'mm')
 # 總機
 line(190, 520, 450, 450, GREY, 3, 9); line(890, 520, 630, 450, GREY, 3, 9)
 d.ellipse(P(430, 392, 650, 462), fill=(238, 232, 218), outline=GREY, width=2 * S)
-text(540, 427, '總機（牽線）', 24, INK, 'mm')
-text(540, 474, 'PeerJS 免費公用．只幫找到彼此', 18, GREY, 'ma')
+text(540, 427, '總機＝PeerJS', 24, INK, 'mm')
+text(540, 474, '像電話總機：只牽線，接通就退場．免費', 18, GREY, 'ma')
 # 手機
 phone(190, 520, BLUE, '高雄組員')
 phone(890, 520, ORANGE, '阿姆斯特丹組員')
@@ -79,16 +79,20 @@ text(540, 595, '大螢幕＝房主', 21, INK, 'mm')
 text(540, 662, '遊戲狀態唯一權威', 18, GREY, 'ma')
 # 牽線虛線
 text(250, 452, '① 牽線', 20, GREY)
+for (x0,x1,t1,t2) in [(40,320,'NAT＝大樓門房','擋住外面的人，所以要打洞'),(760,1040,'STUN＝問外部門牌','免費公用，幫直連找到門')]:
+    d.rounded_rectangle(P(x0,292,x1,356),12*S,fill=(238,232,218),outline=GREY,width=2*S)
+    text((x0+x1)/2,314,t1,19,INK,'mm'); text((x0+x1)/2,338,t2,16,GREY,'mm')
 # 直連
 arrow(255, 590, 435, 590, GREEN, 7); arrow(825, 590, 645, 590, GREEN, 7)
-text(345, 548, '② 直連', 22, GREEN, 'ma'); text(735, 548, '② 直連', 22, GREEN, 'ma')
-text(345, 622, '不用額度', 18, GREEN, 'ma'); text(735, 622, '不用額度', 18, GREEN, 'ma')
+text(345, 548, '② WebRTC 直連', 20, GREEN, 'ma'); text(735, 548, '② WebRTC 直連', 20, GREEN, 'ma')
+text(345, 612, '像直接通話', 17, GREEN, 'ma'); text(735, 612, '像直接通話', 17, GREEN, 'ma')
+text(345, 634, '不用額度', 17, GREEN, 'ma'); text(735, 634, '不用額度', 17, GREEN, 'ma')
 # TURN
 line(190, 725, 190, 770, ORANGE, 3, 8); line(890, 725, 890, 770, ORANGE, 3, 8)
 d.rounded_rectangle(P(310, 756, 770, 826), 16 * S, fill=(250, 236, 220), outline=ORANGE, width=2 * S)
 line(190, 770, 310, 790, ORANGE, 3, 8); line(890, 770, 770, 790, ORANGE, 3, 8)
-text(540, 778, '③ 直連不通 → TURN 轉接員', 23, ORANGE, 'mm')
-text(540, 808, '只有它有額度：免費約 500 MB／月', 18, ORANGE, 'mm')
+text(540, 778, '③ TURN 轉接員（如 Metered）直連不通才用', 21, ORANGE, 'mm')
+text(540, 808, '像轉接員幫兩邊轉話．唯一有額度：免費約 500 MB／月', 17, ORANGE, 'mm')
 # 預錄
 d.rounded_rectangle(P(310, 840, 770, 884), 14 * S, fill=(240, 224, 222), outline=RED, width=2 * S)
 text(540, 862, '④ 還是不通 → 大螢幕播預錄（標紅，最後保底）', 20, RED, 'mm')
