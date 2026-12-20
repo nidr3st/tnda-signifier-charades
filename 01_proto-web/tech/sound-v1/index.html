@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>聲音小樣 sound-v1（v3）</title>
+<title>聲音小樣 sound-v1</title>
 <style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f3ecdf;color:#2b2620;line-height:1.5}
 h1{font-size:20px}h2{font-size:17px;margin-top:30px;border-bottom:2px solid #b9ad97;padding-bottom:4px}
 .item{margin:12px 0;padding:10px;background:#fffaf0;border-radius:8px;border:1px solid #d8cdb6}.item b{font-size:15px}
@@ -8,9 +8,9 @@ audio{width:100%;height:34px;margin-top:4px}button{font-size:15px;padding:8px 14
 #start{font-size:20px;padding:16px 22px;background:#b84f16;color:#fff;border:0;border-radius:10px;width:100%}
 #demo{background:#fffaf0;padding:12px;border-radius:10px;border:1px solid #b9ad97}input[type=range]{width:100%}
 select{font-size:15px;padding:6px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.tag{font-size:12px;background:#d8cdb6;border-radius:4px;padding:1px 6px}</style></head><body>
-<h1>雙城比手畫腳 · 聲音小樣 v3（試作，非定案）</h1>
+<h1>雙城比手畫腳 · 聲音小樣（試作，非定案）</h1>
+<p><b>先看這裡：</b><a href="TRIALS.md">聲音試驗總表（v1–v16 做了什麼、聽感結論、採用或不採用）</a>、<a href="trials.png">總表圖版</a>。下面「耳機空間音訊」是目前效果最好的基準檔，請戴雙耳耳機聽；其餘為牌、提示、環境聲。<b>「後方」仍是未解題</b>（T1、T4 為嘗試中的版本）。</p>
 <p>手機直接開、戴耳機聽。iPhone 要先按下面的大按鈕才會出聲，並請關掉靜音鍵。全部是專案程式自製合成音，沒有外部素材。每個音下面寫了「白話用途」和「什麼時候播」。</p>
-
 <h2>A. 距離體驗：兩城聲音由遠到近疊合</h2>
 <div id="demo">
 <button id="start">▶ 點這裡開始（先點才會出聲）</button>
@@ -23,7 +23,6 @@ select{font-size:15px;padding:6px}.row{display:flex;gap:8px;flex-wrap:wrap;align
 <label>距離：<b id="dv">遠</b></label><input id="dist" type="range" min="0" max="100" value="100" disabled>
 <div class="row"><button id="bf">遠</button><button id="bm">中</button><button id="bn">很近（會合）</button><span id="st">未開始</span></div>
 </div>
-
 <div id="list"></div>
 <script>
 const SECTIONS=[
@@ -57,48 +56,23 @@ const SECTIONS=[
 ["ambient/12a_ams_morning_loop","阿姆斯特丹・早","運河水聲、腳踏車通勤經過、教堂鐘、海鷗","阿姆斯特丹的「早」段落背景"],
 ["ambient/12b_ams_noon_loop","阿姆斯特丹・午","市集人聲、電車鈴與駛過、腳踏車鈴","阿姆斯特丹的「午」段落背景"],
 ["ambient/12c_ams_evening_loop","阿姆斯特丹・傍晚","河岸露天座人聲、鐘聲旋律、海鷗、船","阿姆斯特丹的「傍晚」段落背景"],
-["demo/dist8_sweep_K2_continuous","遠近（房間版）連續掃過","聲源從 0.5 m 走到 10 m，約 9 秒；用真的大廳模擬，近的很乾、遠的被房間包住（直達聲與殘響比 +9 → −12 dB）","先聽這個：有沒有「從耳邊退到大廳另一頭」的感覺"],
-["demo/dist8_sweep_K1_continuous","遠近（房間版）連續掃過：只有房間","同上，但不額外變悶，只有房間本身的差別","看單靠房間夠不夠"],
-["demo/dist8_K1_room_only_4pt","遠近 K1：只有房間（4 個點）","0.5／1.5／4／10 m，段前 1～4 下木魚記號；殘響大小固定，只有聲源離麥克風的距離不同","主軸"],
-["demo/dist8_K2_room_plus_brightness_4pt","遠近 K2：房間＋變悶（4 個點）","K1 再加空氣吸收（遠的更悶）","輔助"],
-["binaural/U_繞頭_Unheard式只有左右聲像","【耳機】U 繞頭：Unheard 式（對照）","只有左右聲像（依評論描述）；到最左／最右時一耳幾乎沒聲","看「疑案追聲做法」其實是什麼"],
-["binaural/P_繞頭_PannerNode","【耳機】P 繞頭：瀏覽器 PannerNode","瀏覽器內建 HRTF；聲源是腳步＋衣物＋類人聲低語","手機網頁可直接用的方案"],
-["binaural/PB_前到後_PannerNode","【耳機】PB 前到後（走右側）：PannerNode","正前方經右側到正後方","聽後方"],
-["binaural/R_繞頭_Resonance","【耳機】R 繞頭：Resonance Audio","Google 空間音訊引擎（三階 Ambisonics＋HRTF＋房間）","比較兩個引擎"],
-["binaural/RB_前到後_Resonance","【耳機】RB 前到後：Resonance","同上，前到後","聽後方"],
-["binaural/PB2_前到後_頭頂越過_PannerNode","【耳機】PB2 前到後：頭頂越過","從正前方經頭頂到正後方，左右耳完全對稱（不再偏右耳）","聽後方"],
-["binaural/RB2_前到後_頭頂越過_Resonance","【耳機】RB2 前到後：頭頂越過（Resonance）","同上，用 Resonance","聽後方"],
-["binaural/PB3_前到後_走左側_PannerNode","【耳機】PB3 前到後：走左側","從正前方經左側到正後方（PB 是右側）","和 PB 左右對照"],
-["binaural/RD_近到遠_Resonance","【耳機】RD 近到遠：Resonance","（注意：此檔實際是偏左 30°，已由 Q3／Q4 取代）0.5→14 m","遠近"],
-["binaural/X_誘餌音_繞頭_PannerNode","【耳機】X 誘餌音繞頭（對照）","同 P，但聲源換成單一測試音","聲源有質感 vs 只有誘餌"],
-["binaural/Q1_前到後_走左側_寬頻碎粒聲源","【耳機】Q1 前到後（走左側）：新聲源","聲源＝質感＋寬頻碎粒（高頻平坦），經左側從正前到正後","看前後有沒有變清楚"],
-["binaural/Q2_前到後_頭頂越過_寬頻碎粒聲源","【耳機】Q2 前到後（頭頂越過）：新聲源","同上，經頭頂，左右對稱","前後"],
-["binaural/Q3_近到遠_正前方_Resonance","【耳機】Q3 近到遠：正前方","Resonance，正前方直線 0.5→14 m，左右耳完全平衡","遠近"],
-["binaural/Q4_近到遠_偏右20度_Resonance","【耳機】Q4 近到遠：偏右 20°","同上，偏右 20°（先前 RD 誤設成偏左 30°）","遠近"],
-["binaural/Q5_繞頭_寬頻碎粒聲源_PannerNode","【耳機】Q5 繞頭：新聲源","和 X、P 同路徑，新聲源","對照"],
-["binaural/QX1_近到遠_正前方_對比加大","【耳機】QX1 近到遠（對比加大）","Q3 改：0.25→30 m（Q3 是 0.5→14 m）、大廳牆面改硬（殘響更多）、遠處空氣吸收低通到 2.5 kHz","遠近極端版"],
-["binaural/QX2_近到遠_偏右20度_對比加大","【耳機】QX2 近到遠（偏右 20°，對比加大）","同 QX1，偏右 20°","遠近"],
-["binaural/QX3_前到後_頭頂越過_對比加大","【耳機】QX3 前到後（頭頂越過，對比加大）","Q2 改：後方 3.5 kHz 降約 26 dB、後方推到 3 倍遠","前後極端版"],
-["binaural/QX4_前到後_走左側_對比加大","【耳機】QX4 前到後（走左側，對比加大）","Q1 改：同 QX3","前後"],
-["binaural/R1_近到遠_正前方_保留高頻細節","【耳機】R1 近到遠（保留細節）","相對 QX1：改回 Q 的房間（不加硬牆殘響）、拿掉 2.5 kHz 低通，只在 7 kHz 以上輕削 4 dB，遠處聲音寬度變窄，距離維持 0.25→30 m","遠近＋高頻細節"],
-["binaural/R2_近到遠_偏右20度_保留高頻細節","【耳機】R2 近到遠（偏右 20°，保留細節）","同 R1，偏右 20°","遠近"],
-["binaural/R3_前到後_頭頂越過_窄音色缺口","【耳機】R3 前到後（頭頂越過，窄缺口）","相對 QX3：不再整段變暗，只在 3.5 kHz（−10）與 6.5 kHz（−8）做窄缺口、1 kHz +4，8 kHz 以上不動；後方推遠 2 倍","後方"],
-["binaural/R4_前到後_走左側_窄音色缺口","【耳機】R4 前到後（走左側，窄缺口）","同 R3，走左側","後方"],
-["binaural/T1_前後交替_基準","【耳機】T1 正前↔正後 交替（基準）","同一個聲源在正前與正後每 1.6 秒交替，瀏覽器 PannerNode 原樣","直接比前後有沒有差"],
-["binaural/T2_前後交替_加早期反射","【耳機】T2 前後交替＋早期反射","T1 再加 4 道早期反射（延遲 6–23 ms，從聲源方位附近經 HRTF 來）","後方的反射也從後面來"],
-["binaural/T3_前後交替_反射加窄缺口加去相關","【耳機】T3 ＋窄缺口＋去相關","T2 再加：後方 3.5／6.5 kHz 窄缺口、後方推遠 1.6 倍、後方兩耳訊號去相關（相關度 0.83→0.73）","後方更寬更散"],
-["binaural/T4_前後交替_再加轉頭模擬","【耳機】T4 ＋轉頭模擬","T3 再加：聲源方位隨「頭左右轉 ±15°」擺動（0.4 Hz）","動態線索"],
-["binaural/T5_前到後_走左側_後方全補強","【耳機】T5 前到後（走左側，全補強）","T4 的做法，路徑經左側到正後方","路徑版"],
-["binaural/R2b_近到遠_偏右40度","【耳機】R2b 近到遠（偏右 40°）","R2 改：偏右 20°→40°，左右差更明顯","左右"],
-["binaural/PB4_前到後_頭頂越過_後方補強_PannerNode","【耳機】PB4 前到後（後方補強）","PB2 改：後方 1 kHz +、3.5 kHz −、8 kHz −，並推遠","後方"],
-["binaural/RB3_前到後_頭頂越過_後方補強_Resonance","【耳機】RB3 前到後（Resonance 補強）","RB2 改：Resonance 本身沒有後方音色線索，補上同一組音色缺口＋推遠","修 RB2"],
-["binaural/P2_繞頭_右耳加3dB_PannerNode","【耳機】P2 繞頭（右耳 +3 dB）","P 改：右耳整體 +3 dB","右耳力度"],
-["binaural/S2_單耳_只戴右耳_繞頭","【單耳】S2 只戴右耳","Q5 只留右聲道（單邊耳機的情況）","看單邊耳機會怎樣"],
-["binaural/S3_單耳_兩邊混成單聲道_繞頭","【單耳】S3 混成單聲道","Q5 左右混成單聲道再放兩耳（單耳也能聽完整內容的做法）","單耳建議做法"],
-["binaural/S4_手機外放_繞頭","【外放】S4 手機外放：繞頭","Q5 混成單聲道、切成手機喇叭頻段","外放會剩什麼"],
-["binaural/S5_手機外放_近到遠_房間版","【外放】S5 手機外放：近到遠","房間版（直達聲與殘響比＋變悶），單聲道、手機頻段","外放的遠近做法"],
-["demo/phone_speaker_band_test","手機喇叭頻段測試","11 段等音量的窄頻噪音，由低到高：100、160、250、400、630 Hz，1、1.6、2.5、4、6.3、10 kHz","用來確認你的手機從哪一段開始聽得到、哪一段變小聲；請告訴我最低聽得到哪一段"],
-["ambient/12d_ams_night_loop","阿姆斯特丹・夜","很安靜的水聲、石板路腳步聲、遠處鐘聲","阿姆斯特丹的「夜」段落背景"]]]];
+["ambient/12d_ams_night_loop","阿姆斯特丹・夜","很安靜的水聲、石板路腳步聲、遠處鐘聲","阿姆斯特丹的「夜」段落背景"],
+]],
+["F. 耳機空間音訊（目前效果最好的基準檔；請戴雙耳耳機；外放與單耳只剩距離）",[
+["binaural/P2_繞頭_右耳加3dB_PannerNode","P2 繞頭（採用基準）","聲源順時針繞頭一圈（1.5 m），瀏覽器內建 HRTF；右耳 +3 dB","耳機版「對方的化身繞著你」這類左右方位提示。使用者聽後：很好"],
+["binaural/Q5_繞頭_寬頻碎粒聲源_PannerNode","Q5 繞頭（新聲源）","同路徑，聲源改為「質感＋寬頻碎粒」","使用者：Q 系列目前效果最好"],
+["binaural/X_誘餌音_繞頭_PannerNode","X 繞頭（單一測試音，對照）","同路徑，聲源為單一測試音（短噪音脈衝）","使用者：非常好，有從左耳繞頭頂到右耳的感覺；用來和 Q5 比聲源差異"],
+["binaural/Q3_近到遠_正前方_Resonance","Q3 近到遠（正前方）","Resonance Audio，0.5→14 m 直線遠離，左右耳完全平衡","使用者：遠近有出來了"],
+["binaural/R1_近到遠_正前方_保留高頻細節","R1 近到遠（採用基準）","Resonance，0.25→30 m，遠處聲音寬度變窄、7 kHz 以上輕削 4 dB，保留高頻細節與動態","使用者：效果很好。遠近提示（例如對方靠近到會合）"],
+["binaural/R2b_近到遠_偏右40度","R2b 近到遠（偏右 40°，待聽）","同 R1，偏右 40°；R2（偏右 20°）使用者覺得偏右稍弱，所以加大","待使用者聽"],
+["binaural/Q4_近到遠_偏右20度_Resonance","Q4 近到遠（偏右 20°）","同 Q3，偏右 20°","左右角度有出來"],
+["binaural/Q1_前到後_走左側_寬頻碎粒聲源","Q1 前到後（走左側）","從正前方經左側到正後方；新聲源","前方感明顯；後方仍不足（未解）"],
+["binaural/Q2_前到後_頭頂越過_寬頻碎粒聲源","Q2 前到後（頭頂越過）","經頭頂到正後方，左右耳對稱","同上"],
+["binaural/T1_前後交替_基準","T1 前↔後交替（基準，後方嘗試）","同一聲源在正前與正後每 1.6 秒交替","後方是未解題；T1 為基準"],
+["binaural/T4_前後交替_再加轉頭模擬","T4 前↔後交替（加強後方嘗試）","T1 加早期反射、窄音色缺口、兩耳去相關、轉頭模擬","待使用者聽"],
+["binaural/S3_單耳_兩邊混成單聲道_繞頭","S3 單耳（混成單聲道）","把雙耳訊號混成單聲道，只戴一邊耳機也聽得完整","使用者：略比只戴單邊多一點空間感。偵測不到雙耳耳機時的做法"],
+["binaural/S5_手機外放_近到遠_房間版","S5 手機外放：近到遠（採用基準）","房間版：直達聲與殘響比＋變悶，單聲道，手機頻段","使用者：方向正確，真的像在房間。外放只做距離"],
+["binaural/U_繞頭_Unheard式只有左右聲像","U 繞頭（對照：只有左右聲像）","疑案追聲評論描述的做法：只有左右聲像","對照：到最左／最右時一耳幾乎沒聲"]]]];
 const L=document.getElementById('list');
 for(const [h,items] of SECTIONS){const e=document.createElement('h2');e.textContent=h;L.appendChild(e);
 for(const [f,n,what,when] of items){const d=document.createElement('div');d.className='item';
