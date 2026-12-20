@@ -17,18 +17,35 @@ const writeWav = (p, L, R, sr) => { const n = L.length, b = Buffer.alloc(44 + n 
       const dur = job.dur || (f.length / sr), tail = job.tail || 1.5, len = Math.ceil((dur + tail) * sr);
       const ctx = new OfflineAudioContext(2, len, sr), ab = ctx.createBuffer(1, f.length, sr); ab.copyToChannel(f, 0);
       const s = ctx.createBufferSource(); s.buffer = ab; s.loop = false;
-      const pos = t => { let k = 0; const T = job.traj; while (k < T.length - 2 && T[k + 1][0] < t) k++; const a = T[k], b = T[Math.min(k + 1, T.length - 1)]; const u = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 0;
+      const pos0 = t => { const a = pos(t, true); return a; };
+      const pos = (t, raw) => { let k = 0; const T = job.traj; while (k < T.length - 2 && T[k + 1][0] < t) k++; const a = T[k], b = T[Math.min(k + 1, T.length - 1)]; const u = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 0;
         const az = (a[1] + (b[1] - a[1]) * u) * Math.PI / 180, el = (a[2] + (b[2] - a[2]) * u) * Math.PI / 180, r = a[3] + (b[3] - a[3]) * u;
-        return [-r * Math.cos(el) * Math.sin(az), r * Math.sin(el), -r * Math.cos(el) * Math.cos(az)]; };   // 方位 0＝正前、+90＝左（Web Audio：前＝−Z、右＝+X）
+        const bkn = Math.max(0, -Math.cos(az) * Math.cos(el)); if (raw) return [0, 0, 0, bkn]; const rr = r * (1 + (job.rearDist || 0) * bkn);
+        return [-rr * Math.cos(el) * Math.sin(az), rr * Math.sin(el), -rr * Math.cos(el) * Math.cos(az)]; };   // 方位 0＝正前、+90＝左（Web Audio：前＝−Z、右＝+X）
       const step = 0.02;
+      // 後方補強（job.rearEq=強度、job.rearDist=後方推遠倍率）：依「在後面的程度」b=max(0,−cos(方位)·cos(仰角)) 動態調音色與距離
+      const bk = t => { const q = pos0(t); return Math.max(0, q[3]); };
+      let head = s;
+      if (job.rearEq) {
+        const mk = (f, q) => { const b = ctx.createBiquadFilter(); b.type = 'peaking'; b.frequency.value = f; b.Q.value = q; return b; };
+        const f1 = mk(1000, 1.2), f2 = mk(3500, 1.0), f3 = mk(8000, 0.8);
+        for (let t = 0; t <= dur; t += step) { const b = bk(t) * job.rearEq; f1.gain.setValueAtTime(6 * b, t); f2.gain.setValueAtTime(-7 * b, t); f3.gain.setValueAtTime(-3 * b, t); }
+        s.connect(f1); f1.connect(f2); f2.connect(f3); head = f3;
+      }
+      if (job.farLp) {   // 空氣吸收（加強）：隨距離把低通從 16 kHz 拉到 farLp Hz
+        const lpf = ctx.createBiquadFilter(); lpf.type = 'lowpass'; lpf.Q.value = 0.7;
+        const r0 = Math.min(...job.traj.map(p => p[3])), r1 = Math.max(...job.traj.map(p => p[3]));
+        for (let t = 0; t <= dur; t += step) { const r = job.traj.length ? pos(t, false).reduce((a, v) => a + v * v, 0) ** 0.5 : 1; const u = Math.min(1, Math.max(0, Math.log(r / r0) / Math.log(r1 / r0))); lpf.frequency.setValueAtTime(16000 * Math.pow(job.farLp / 16000, u), t); }
+        head.connect(lpf); head = lpf;
+      }
       if (job.engine === 'panner') {
         const p = ctx.createPanner(); p.panningModel = 'HRTF'; p.distanceModel = job.distanceModel || 'inverse'; p.refDistance = job.refDistance || 1; p.rolloffFactor = job.rolloff == null ? 1 : job.rolloff;
         for (let t = 0; t <= dur; t += step) { const q = pos(t); p.positionX.setValueAtTime(q[0], t); p.positionY.setValueAtTime(q[1], t); p.positionZ.setValueAtTime(q[2], t); }
-        s.connect(p); p.connect(ctx.destination);
+        head.connect(p); p.connect(ctx.destination);
       } else {   // resonance
         const sc = new ResonanceAudio(ctx, { ambisonicOrder: 3 }); sc.output.connect(ctx.destination);
         const rm = job.room || {}; sc.setRoomProperties(rm.dim || { width: 20, height: 5, depth: 14 }, rm.mat || { left: 'plaster-smooth', right: 'plaster-smooth', front: 'plaster-smooth', back: 'plaster-smooth', down: 'wood-panel', up: 'acoustic-ceiling-tiles' });
-        const so = sc.createSource({ position: pos(0), minDistance: job.minDist || 1, maxDistance: 100, rolloff: job.rolloffModel || 'logarithmic', gain: job.gain == null ? 1 : job.gain }); s.connect(so.input);
+        const so = sc.createSource({ position: pos(0), minDistance: job.minDist || 1, maxDistance: 100, rolloff: job.rolloffModel || 'logarithmic', gain: job.gain == null ? 1 : job.gain }); head.connect(so.input);
         const upd = t => { const q = pos(Math.min(t, dur)); so.setPosition(q[0], q[1], q[2]); };
         for (let t = step * 5; t < dur; t += step * 5) ctx.suspend(t).then(() => { upd(t); ctx.resume(); });
       }
