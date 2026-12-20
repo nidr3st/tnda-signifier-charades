@@ -41,6 +41,19 @@ def cloth(sec, seed=7):
         y[j:j + L] += b[: n - j] * 0.12
     return y
 
+def grains(sec, seed=11, rate=9.0):
+    """寬頻碎粒（像腳下碎石、衣物纖維的小爆點）：平均頻譜接近平坦，耳廓造成的頻譜起伏才聽得出來。"""
+    rg = np.random.default_rng(seed); n = int(sec * SR); y = np.zeros(n)
+    for s0 in rg.uniform(0.05, sec - 0.1, int(sec * rate)):
+        L = int(rg.uniform(0.012, 0.05) * SR); j = int(s0 * SR)
+        b = sosfilt(butter(2, [1800, 15000], 'band', fs=SR, output='sos'), rg.standard_normal(L)) * np.exp(-np.arange(L) / (0.3 * L)) * rg.uniform(0.3, 1.0)
+        y[j:j + L] += b[: n - j]
+    return y
+
+def make2(sec=10.0):
+    x = make(sec) * 0.8 + grains(sec) * 0.45
+    return x / (np.max(np.abs(x)) + 1e-9) * 0.8
+
 def make(sec=10.0):
     n = int(sec * SR); x = np.zeros(n)
     x += vowel_babble(sec) * 0.55
