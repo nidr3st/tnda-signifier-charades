@@ -155,3 +155,11 @@ Adobe／Canva／Figma 連接器目前沒有音效生成工具，本次沒用。
 - **「悶」不是「後」**：只削高頻會變成被包住。依 Blauert 方向頻帶（後方偏 1 kHz，前方偏 500 Hz 與 3–4 kHz，上方偏 8 kHz；Aalto ICA2022 論文整理，個人差異大）改成：往後時 1 kHz +6 dB、3.5 kHz −7 dB、8 kHz −3 dB，不再用低通。
 - **量測（正後方相對正前方）**：G 1 kHz +3.1、3.5 kHz −2.3 dB；H 1 kHz +5.5、3.5 kHz −1.0；I 1 kHz +5.7、3.5 kHz −6.8 dB；整體音量約 −0 到 −2 dB（不是整體變悶）。
 - **限制**：Blauert 頻帶只是統計傾向，因人而異；沒有換 HRTF 資料集；檔 I、J 的轉頭是預錄的。
+
+## 5g. v12：改用成熟引擎、換有質感的聲源（取代 v9–v11 的手刻 HRTF）
+
+- **Unheard（疑案追聲，NEXT Studios／Neat Corporation）實際做法**：PC Gamer 說有雙耳與靠近距離的音訊；TechRaptor 評測描述的是依角色朝向的左右聲像、離得近才聽見、聲音關在房間內；**沒有找到任何開發者談 HRTF 的技術文章**（gamelook 的〈解密疑案追聲音效〉擋 robots，沒讀到）。所以它不是我們以為的頭部傳遞函數 3D。
+- **引擎**：Web Audio PannerNode（HRTF）與 Resonance Audio（Apache-2.0，三階 Ambisonics＋HRTF＋房間）以 Chromium 離線渲染（src/render_webaudio.js）。Steam Audio、Omnitone 這次沒渲染。
+- **客觀自檢**（src/measure_binaural.py，白噪音在 16 個方位；圖 review/v12_engine_measure.png）：兩個引擎都是左右時間差最大約 0.75 ms、遠耳 4 kHz 以上最多小 20+ dB（PannerNode）／約 15 dB（Resonance）。**前後頻譜差**：PannerNode 後方比前方 4–8 kHz −7.7 dB、8–14 kHz −13.6 dB（本身就有後方遮蔽）；Resonance 後方高頻反而 +3 dB（沒有後方音色線索，靠房間與距離）。
+- **右側不消失**（review/v12_ear_levels.png，聲源有質感）：PannerNode 與 Resonance 最安靜耳最低約 −35 到 −38 dBFS，左右差最多 9／7 dB；Unheard 式純聲像一耳可到 −79 dBFS、左右差達 50 dB（等於一耳沒聲音）。
+- **聲源**：src/textured_source.py（腳步＋衣物摩擦＋類人聲低語＋嘶音），全自製。
