@@ -1,4 +1,5 @@
 # 美術接手說明（一頁版）：這次的範圍是美術
+> 總說明見 [HANDOFF.md](HANDOFF.md)。
 > 給接手的美術組員與使用的 AI 工具。**這次接手的範圍是美術（圖、配色、字體、畫法）；玩法、流程、連線、牌與任務文字已定稿，若想調整請先在 PR 留言討論。** 最後更新：2026-12-21。
 > 一頁 PNG 總覽：`overview-images/handoff-art.png`。不知道每個檔案是什麼、該先看哪個？先讀 [檔案導覽](FILE-GUIDE.md)。目前進度見 [STATUS.md](STATUS.md)。完成後請用 [回報單](ART-REPORT.md) 回報。
 
