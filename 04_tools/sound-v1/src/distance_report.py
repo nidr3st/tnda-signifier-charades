@@ -23,9 +23,9 @@ def attack(x):  # 最大起音斜率（相對）
 rows = {}
 print("%-34s %-4s %9s %9s %9s %9s" % ("變因", "距離", "手機模擬音量dB", "重心Hz", "乾濕比DRR dB", "起音斜率"))
 for name, cfg in CONFIGS.items():
-    ref0 = D.prms(proc(src, **{k: v for k, v in cfg[0].items() if k != 'lv'})); ref = None
+    p00 = proc(src, **{k: v for k, v in cfg[0].items() if k not in ('lv', 'fm')}); ref0 = D.prms(p00); rf0 = D.frms(p00); ref = None
     for lab, p in zip(("近", "中", "遠"), cfg):
-        y = proc(src, ref=ref0, **p); yd = proc(src, ref=ref0, **{**p, "wet": 0.0}); yw = y[: len(yd)] - yd if len(y) >= len(yd) else y
+        y = proc(src, ref=ref0, rf=rf0, **p); yd = proc(src, ref=ref0, rf=rf0, **{**p, "wet": 0.0}); yw = y[: len(yd)] - yd if len(y) >= len(yd) else y
         ph = phone(y[: int(2.6 * SR) + int(1.5 * SR)])
         drr = 10 * np.log10(np.sum(yd ** 2) / (np.sum((y[: len(yd)] - yd) ** 2) + 1e-9)) if p.get("wet", 0) > 0 else float("inf")
         r = rms(ph); ref = r if ref is None else ref
@@ -48,7 +48,7 @@ plt.tight_layout(); plt.savefig(OUT + "/dist_curves.png", dpi=75)
 fig, ax = plt.subplots(1, 2, figsize=(12, 4))
 for j, key in enumerate(("A_volume_only", "E_combined_plus_softer_attack")):
     for lab, p, c in zip(("近", "中", "遠"), CONFIGS[key], ("tab:green", "tab:orange", "tab:red")):
-        y = proc(src, ref=D.prms(proc(src, **{k: v for k, v in CONFIGS[key][0].items() if k != "lv"})), **p)[: int(4 * SR)]; F = np.abs(np.fft.rfft(y)) ** 2; f = np.fft.rfftfreq(len(y), 1 / SR)
+        y = proc(src, ref=D.prms(proc(src, **{k: v for k, v in CONFIGS[key][0].items() if k not in ("lv", "fm")})), **p)[: int(4 * SR)]; F = np.abs(np.fft.rfft(y)) ** 2; f = np.fft.rfftfreq(len(y), 1 / SR)
         edges = np.geomspace(100, 16000, 50); idx = np.digitize(f, edges)
         ax[j].plot(edges[1:], [10 * np.log10(F[idx == i].sum() + 1e-12) for i in range(1, len(edges))], color=c, label=lab)
     ax[j].axvspan(800, 8000, color="gold", alpha=.15); ax[j].set_xscale("log"); ax[j].set_title(("A 只改音量" if j == 0 else "E 組合（建議）") + " 的近中遠頻譜"); ax[j].legend(); ax[j].set_xlabel("Hz（金色＝手機放得出）")

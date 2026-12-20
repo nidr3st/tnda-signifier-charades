@@ -35,7 +35,11 @@ def prms(x):
     return 20 * np.log10(np.sqrt(np.mean(phone(x) ** 2)) + 1e-12)
 
 
-def proc(x, lp_hz=14000, pres_db=0, wet=0.0, dry=1.0, pre=0.0, tshape=0.0, rt=1.4, lv=None, ref=None):
+def frms(x):
+    return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12)
+
+
+def proc(x, lp_hz=14000, pres_db=0, wet=0.0, dry=1.0, pre=0.0, tshape=0.0, rt=1.4, lv=None, ref=None, fm=False, rf=None):
     """lv：手機模擬（單聲道、800 Hz–8 kHz）下相對「近」的音量 dB；ref：近的手機模擬音量"""
     y = x.copy()
     if tshape > 0:         # 柔化起音：遠處的聲音沒有尖銳的起音（壓低瞬間突出的部分）
@@ -50,6 +54,8 @@ def proc(x, lp_hz=14000, pres_db=0, wet=0.0, dry=1.0, pre=0.0, tshape=0.0, rt=1.
     if wet > 0:
         w = reverb(lp(y, 3500, 2), rt, 1.0, 3000, pre=max(pre, 0.001))[: len(x) + int(rt * SR)]
         out = np.concatenate([out, np.zeros(len(w) - len(out))]); out += w * wet
+    if fm and rf is not None:   # B、C：整體音量對齊「近」（全頻段），只留音色差異
+        out = out * 10 ** ((rf - frms(out)) / 20)
     if lv is not None and ref is not None:
         out = out * 10 ** ((ref + lv - prms(out)) / 20)
     return out
@@ -57,8 +63,8 @@ def proc(x, lp_hz=14000, pres_db=0, wet=0.0, dry=1.0, pre=0.0, tshape=0.0, rt=1.
 
 CONFIGS = {   # lv＝手機模擬下相對「近」的音量；只有 A、D、E 改音量
  "A_volume_only":      [dict(lv=0), dict(lv=-7), dict(lv=-14)],
- "B_brightness_only":  [dict(lp_hz=14000, pres_db=4, lv=0), dict(lp_hz=3500, lv=0), dict(lp_hz=1600, lv=0)],
- "C_reverb_only":      [dict(dry=1.0, wet=0.0, lv=0), dict(dry=0.8, wet=0.5, pre=0.015, lv=0), dict(dry=0.5, wet=1.1, pre=0.045, lv=0)],
+ "B_brightness_only":  [dict(lp_hz=14000, pres_db=4, fm=True), dict(lp_hz=3500, fm=True), dict(lp_hz=1600, fm=True)],
+ "C_reverb_only":      [dict(dry=1.0, wet=0.0, fm=True), dict(dry=0.8, wet=0.5, pre=0.015, fm=True), dict(dry=0.5, wet=1.1, pre=0.045, fm=True)],
  "D_combined":         [dict(lp_hz=14000, pres_db=3, lv=0), dict(lp_hz=4000, dry=0.85, wet=0.35, pre=0.012, lv=-6), dict(lp_hz=2200, dry=0.6, wet=0.8, pre=0.035, lv=-12)],
  "E_combined_plus_softer_attack": [dict(lp_hz=14000, pres_db=3, lv=0), dict(lp_hz=4000, dry=0.85, wet=0.35, pre=0.012, tshape=0.5, lv=-6), dict(lp_hz=2200, dry=0.6, wet=0.8, pre=0.035, tshape=0.9, lv=-12)],
 }
@@ -66,12 +72,13 @@ CONFIGS = {   # lv＝手機模擬下相對「近」的音量；只有 A、D、E 
 
 def build(cfg):
     src = source(); segs = []
-    ref = prms(proc(src, **{k: v for k, v in cfg[0].items() if k != 'lv'}))
+    p0 = proc(src, **{k: v for k, v in cfg[0].items() if k not in ('lv', 'fm')})
+    ref = prms(p0); rf = frms(p0)
     for i, p in enumerate(cfg):
         for k in range(i + 1):
             t = tick(); segs.append(np.concatenate([t, np.zeros(int(0.22 * SR) - 0)]))
         segs.append(np.zeros(int(0.35 * SR)))
-        segs.append(proc(src, ref=ref, **p)); segs.append(np.zeros(int(0.9 * SR)))
+        segs.append(proc(src, ref=ref, rf=rf, **p)); segs.append(np.zeros(int(0.9 * SR)))
     return np.concatenate(segs)
 
 if __name__ == "__main__":
