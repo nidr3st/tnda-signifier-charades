@@ -37,3 +37,8 @@
 | 00_docs/art-direction/avatar-update-v6/heads/ | 圖 | 美術以程式自繪 | 本專案自有 | 是 | 待定 | 頭是地標替身 |
 | 00_docs/art-direction/style-eval-v7/src/ | 程式 | 美術自寫 | 本專案自有 | 是 | 否 | 腳本會讀測試照，測試照不在 repo，無法直接重跑 |
 未放入（含授權未確認的測試照）：style-eval-v7/images 全部、avatar-update-v6 的「抵達的一刻」與「片段卡」示意圖。
+
+## 5. 連線層新增（v10）
+| 檔案 | 類型 | 來源 | 授權 | 備註 |
+|---|---|---|---|---|
+| 01_proto-web/vendor/peerjs/peerjs.min.js（v1.5.5） | 程式庫 | https://github.com/peers/peerjs（npm `peerjs`） | MIT（授權檔在同資料夾） | 只用免費公用總機與免費 STUN；TURN 帳密由使用者貼在瀏覽器，不進 repo |
