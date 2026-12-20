@@ -8,6 +8,7 @@
 | 03_collage-render/avatar-kit/parts、icons、stickers、scenes、previews（參考圖總圖除外） | 圖 | 美術以程式與手繪邏輯自製（本專案） | 本專案自有 | 是 | 是 | 頭是地標替身，非照片；逐檔來源待美術補 |
 | 00_docs/proposal/meaning-v1/、archive/*（示意圖、截圖、影片） | 圖／影片 | 本專案自製 | 本專案自有 | 是 | 否 | 示意用 |
 | 01_proto-web/demo（mp4） | 影片 | 本專案錄製 | 本專案自有 | 是 | 否 | |
+| 00_docs/art-direction/timediff/（motion1–4 的 mp4 與 png／jpg） | 圖／影片 | 本專案自製概念示意：人偶與背景沿用自畫造型庫，無外部像素；參考圖未放入 repo | 本專案自有 | 是 | 否（示意） | 兩地時差視覺的方向評估 |
 | 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | |
 | 01_proto-web/assets/avatar-kit/ | 圖 | 同造型庫 | 本專案自有 | 是 | 是 | |
 | 00_docs/proposal/script-v1/images/ | 圖 | 本專案自製（Python PIL 示意圖，無外部素材） | 本專案自有 | 是 | 否 | 劇本示意 |
