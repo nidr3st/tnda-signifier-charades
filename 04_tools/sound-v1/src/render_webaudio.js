@@ -18,8 +18,8 @@ const writeWav = (p, L, R, sr) => { const n = L.length, b = Buffer.alloc(44 + n 
       const ctx = new OfflineAudioContext(2, len, sr), ab = ctx.createBuffer(1, f.length, sr); ab.copyToChannel(f, 0);
       const s = ctx.createBufferSource(); s.buffer = ab; s.loop = false;
       const pos0 = t => { const a = pos(t, true); return a; };
-      const pos = (t, raw) => { let k = 0; const T = job.traj; while (k < T.length - 2 && T[k + 1][0] < t) k++; const a = T[k], b = T[Math.min(k + 1, T.length - 1)]; const u = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 0;
-        const az = (a[1] + (b[1] - a[1]) * u) * Math.PI / 180, el = (a[2] + (b[2] - a[2]) * u) * Math.PI / 180, r = a[3] + (b[3] - a[3]) * u;
+      const pos = (t, raw, azOff, elOff) => { let k = 0; const T = job.traj; while (k < T.length - 2 && T[k + 1][0] < t) k++; const a = T[k], b = T[Math.min(k + 1, T.length - 1)]; const u = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 0;
+        const az = (a[1] + (b[1] - a[1]) * u + (azOff || 0) - (job.sway ? job.sway * Math.sin(2 * Math.PI * (job.swayHz || 0.4) * t) : 0)) * Math.PI / 180, el = Math.min(Math.PI / 2, (a[2] + (b[2] - a[2]) * u + (elOff || 0)) * Math.PI / 180), r = a[3] + (b[3] - a[3]) * u;
         const bkn = Math.max(0, -Math.cos(az) * Math.cos(el)); if (raw) return [0, 0, 0, bkn]; const rr = r * (1 + (job.rearDist || 0) * bkn);
         return [-rr * Math.cos(el) * Math.sin(az), rr * Math.sin(el), -rr * Math.cos(el) * Math.cos(az)]; };   // 方位 0＝正前、+90＝左（Web Audio：前＝−Z、右＝+X）
       const step = 0.02;
@@ -54,6 +54,10 @@ const writeWav = (p, L, R, sr) => { const n = L.length, b = Buffer.alloc(44 + n 
         const p = ctx.createPanner(); p.panningModel = 'HRTF'; p.distanceModel = job.distanceModel || 'inverse'; p.refDistance = job.refDistance || 1; p.rolloffFactor = job.rolloff == null ? 1 : job.rolloff;
         for (let t = 0; t <= dur; t += step) { const q = pos(t); p.positionX.setValueAtTime(q[0], t); p.positionY.setValueAtTime(q[1], t); p.positionZ.setValueAtTime(q[2], t); }
         head.connect(p); p.connect(ctx.destination);
+        for (const [dly, off, eo, gdb] of (job.reflections || [])) {   // 早期反射：延遲的副本，從「聲源方位＋偏移」來，同樣過 HRTF；反射會跟著聲源在前面或後面
+          const d = ctx.createDelay(0.1); d.delayTime.value = dly; const g = ctx.createGain(); g.gain.value = Math.pow(10, gdb / 20); const pp = ctx.createPanner(); pp.panningModel = 'HRTF'; pp.distanceModel = 'inverse'; pp.refDistance = job.refDistance || 1; pp.rolloffFactor = job.rolloff == null ? 1 : job.rolloff;
+          for (let t = 0; t <= dur; t += step) { const q = pos(t, false, off, eo); pp.positionX.setValueAtTime(q[0], t); pp.positionY.setValueAtTime(q[1], t); pp.positionZ.setValueAtTime(q[2], t); }
+          head.connect(d); d.connect(g); g.connect(pp); pp.connect(ctx.destination); }
       } else {   // resonance
         const sc = new ResonanceAudio(ctx, { ambisonicOrder: 3 }); sc.output.connect(ctx.destination);
         const rm = job.room || {}; sc.setRoomProperties(rm.dim || { width: 20, height: 5, depth: 14 }, rm.mat || { left: 'plaster-smooth', right: 'plaster-smooth', front: 'plaster-smooth', back: 'plaster-smooth', down: 'wood-panel', up: 'acoustic-ceiling-tiles' });
