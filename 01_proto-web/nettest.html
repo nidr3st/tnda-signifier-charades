@@ -38,7 +38,7 @@ R.ua = navigator.userAgent; R.https = isHttps; R.turnConfigured = turn.length; R
 R.net = (navigator.connection && (navigator.connection.type || '') + ' ' + (navigator.connection.effectiveType || '')) || '?';
 $('env').innerHTML = `<span class="tag ${isHttps ? 'ok' : 'red'}">${isHttps ? 'https 正常' : '不是 https（跨裝置請用 https 網址）'}</span><span class="tag ${turn.length ? 'ok' : ''}">TURN：${turn.length ? '已設定' : '未設定'}</span>` + (R.forceRelay ? '<span class="tag red">強制中繼模式</span>' : '');
 $('turn').value = ''; $('rl').checked = R.forceRelay;
-$('bt').onclick = () => { try { const j = JSON.parse($('turn').value); if (!Array.isArray(j)) throw 0; localStorage.setItem('tnda_turn', NetCfg.j2b64(j)); location.reload(); } catch (e) { alert('不是正確的 JSON 陣列'); } };
+$('bt').onclick = () => { try { let j = JSON.parse($('turn').value); if (j && !Array.isArray(j) && Array.isArray(j.iceServers)) j = j.iceServers; if (!Array.isArray(j) || !j.length) throw 0; localStorage.setItem('tnda_turn', NetCfg.j2b64(j)); location.reload(); } catch (e) { alert('格式不對：要貼 JSON 陣列（[ { urls, username, credential } ]），或含 iceServers 的物件'); } };
 $('bc').onclick = () => { localStorage.removeItem('tnda_turn'); location.reload(); };
 $('rl').onchange = () => { const u = new URL(location.href); $('rl').checked ? u.searchParams.set('relay', '1') : u.searchParams.delete('relay'); location.href = u; };
 $('sh').onchange = () => { if (!$('sh').checked) { $('sharelink').textContent = ''; return; } const t = localStorage.getItem('tnda_turn'); if (!t) { alert('先儲存 TURN 設定'); $('sh').checked = false; return; } const u = new URL(location.href); u.search = '?turn=' + encodeURIComponent(t); $('sharelink').textContent = '（含帳密，只傳給自己人）' + u.href; };
@@ -56,7 +56,7 @@ dg(2, isHttps && navigator.mediaDevices ? 'ok' : (isHttps ? 'wait' : 'bad'), isH
 })();
 function diagConn(ok, err) { // 連線結果出來後判斷第 4、5 層
   const i = R.ice || {}, hint = [];
-  if (!ok) { if (!R.ice) hint.push('先按「網路體檢」可得到更精準的原因'); else { if (!i.srflx) hint.push('這個網路的 UDP 可能被擋（學校／公司／飯店常見）'); if (i.symmetricSuspect) hint.push('疑似對稱 NAT，無法直連'); if (!turn.length) hint.push('你還沒設定 TURN 中繼 → 到下方「進階」貼上 TURN，兩端都要設'); else if (!i.relay) hint.push('TURN 已設定但拿不到 relay：帳密過期／打錯、或主機被擋；試 turns:…:443?transport=tcp'); else hint.push('TURN 拿得到 relay 但仍連不上：另一端可能沒設 TURN，或房號打錯／對方已離開'); } dg(4, 'bad', '一直轉圈後逾時。' + hint.join('；') + '。'); dg(5, 'wait', '還沒連上，無法判斷'); return; }
+  if (!ok) { if (!R.ice) hint.push('先按「網路體檢」可得到更精準的原因'); else { if (!i.srflx) hint.push('這個網路的 UDP 可能被擋（學校／公司／飯店常見）'); if (i.symmetricSuspect) hint.push('你的網路出口很封閉（4G／5G、學校、公司常見，不是壞掉），沒有中繼站就很難直連'); if (!turn.length) hint.push('你還沒設定 TURN 中繼站 → 到下方「進階」貼上設定，兩個人都要設'); else if (!i.relay) hint.push('TURN 已設定但拿不到 relay：帳密過期／打錯、或主機被擋；試 turns:…:443?transport=tcp'); else hint.push('TURN 拿得到 relay 但仍連不上：另一端可能沒設 TURN，或房號打錯／對方已離開'); } dg(4, 'bad', '一直轉圈後逾時。' + hint.join('；') + '。'); dg(5, 'wait', '還沒連上，無法判斷'); return; }
   const rt = R.route, relay = rt && (rt.local === 'relay' || rt.remote === 'relay'); dg(4, 'ok', relay ? '連上了，走中繼（TURN）。比較慢但穩，網路很嚴格時正常' : '連上了，走直連（P2P）。最理想');
 }
 function diag5() { const r = R.rtt, f = R.frame12k; if (!r) return; const bad = r.lost > 3 || (f && f.ok < 18); dg(5, bad ? 'bad' : 'ok', bad ? `資料有掉（ping 掉 ${r.lost}/30、影格 ${f ? f.ok : '?'}/20）。網路不穩；這一層是網路品質，不是設定問題。下一步：靠近 Wi-Fi 或換網路再測。` : `資料通了：延遲平均 ${r.avg} ms、掉 ${r.lost}/30`); }
@@ -71,7 +71,7 @@ $('b0').onclick = async () => {
   const ports = [...new Set(srf.filter(c => c.proto === 'udp').map(c => c.port))];
   R.ice = { host: by('host').length, srflx: srf.length, relay: rel.length, srflxFirstMs: srf[0] && Math.round(srf[0].ms), relayFirstMs: rel[0] && Math.round(rel[0].ms), srflxPorts: ports.length, relayProtos: [...new Set(rel.map(c => c.proto))] };
   li('chk', srf.length ? 'ok' : 'bad', srf.length ? `STUN 通（第一個回應 ${R.ice.srflxFirstMs} ms）` : 'STUN 沒回應：UDP 可能被擋（學校／公司網路常見）→ 需要 TURN（tcp/443）');
-  if (ports.length > 1) { li('chk', 'bad', '同一個 socket 對兩個 STUN 得到不同對外埠 → 疑似「對稱 NAT」（推測），直連多半失敗，需要 TURN'); R.ice.symmetricSuspect = true; }
+  if (ports.length > 1) { li('chk', 'bad', '白話：你的網路出口很「封閉」（疑似對稱 NAT，推測）。這【不是壞掉】，4G／5G 行動網路、學校、公司網路都很常見。這種網路下兩支手機很難直接牽手，需要一個「中繼站（TURN）」幫忙轉送資料。下一步：到下方「進階」貼上 TURN 設定，再重測。'); R.ice.symmetricSuspect = true; }
   else if (ports.length === 1) li('chk', 'ok', '對外埠一致 → 不是對稱 NAT（推測），直連成功機會高');
   if (turn.length) li('chk', rel.length ? 'ok' : 'bad', rel.length ? `TURN 通（relay 候選 ${R.ice.relayFirstMs} ms，協定 ${R.ice.relayProtos.join('/')}）` : 'TURN 已設定但拿不到 relay 候選：帳密、網址或連接埠被擋'); else li('chk', 'wait', '沒設定 TURN，不測中繼');
   render();
