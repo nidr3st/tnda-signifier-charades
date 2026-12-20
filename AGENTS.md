@@ -4,7 +4,7 @@
 
 ## 0. 一定要先知道的三件事
 1. **唯一規格依據：`00_docs/proposal/spec-v6/spec.md`。** 有出入以它為準。
-2. **spec-v5（事件卡＋全場貼紙）以及更早的玩法（比手畫腳、眾人蓋一天、同格對撞、邀請卡、城市規則／吊橋、符號落差、翻譯、極簡猜答等）都已被使用者否決，不要照做。** 它們只在 `00_docs/proposal/archive/`、`05_prototypes-archive/` 當思考紀錄。
+2. **spec-v5（事件卡＋全場貼紙）以及更早的玩法（比手畫腳、眾人蓋一天、同格對撞、邀請卡、城市規則／吊橋、符號落差、翻譯、極簡猜答等）都已被使用者否決，不要照做。** 它們的檔案已在 12/21 整理時刪除，只剩 git 歷史（整理前 commit `2e6d7cc`）與 `VERSIONS.md` 的玩法時間線，當思考紀錄。
 3. 規格裡標「待定」的地方不要自己補成定案：先做可抽換的「暫代版」，並在畫面上標「暫代」。
 
 ## 1. 現行玩法一句話（spec-v6，未試玩）
@@ -27,52 +27,52 @@
 4. `00_docs/proposal/meaning-v1/`（1–6 號示意圖，6 號＝抵達的一刻）
 5. `00_docs/research/`（技術查證：網路、鏡頭、費用、金鑰；`feasibility-checklist-8-tests.md`＝真機要測的 8 項，舊版寫的但仍有用）
 6. 美術：`03_collage-render/avatar-kit/STYLE.md`、`README.md`
-7. 流程圖 v9.1：`00_docs/flowcharts/v9-1/index.html`（簡易版 `simple/`、與前版差異 `CHANGES.md`；舊版在 `archive/`）；畫法：`00_docs/flowcharts/method/`（劇本式：誰→動作→系統→畫面變化；一頁一觸發；切換前後兩格；補失敗路徑）
-8. 舊版處理建議：`00_docs/proposal/archive-candidates.md`
+7. 流程圖 v9.1：`00_docs/flowcharts/v9-1/index.html`（簡易版 `simple/`、與前版差異 `CHANGES.md`；舊版已刪）；畫法：`00_docs/flowcharts/method/`（劇本式：誰→動作→系統→畫面變化；一頁一觸發；切換前後兩格；補失敗路徑）
+8. 舊版整理結果：`00_docs/proposal/archive-candidates.md`；新檔放哪看 `00_docs/FILING-RULES.md`
 
 ## 4. 現況：哪些已是新版、哪些還是舊版
 | 項目 | 狀態 |
 |---|---|
 | 規格 spec-v6、交接單 handoff-v3、概念錨點、示意圖、技術查證 | 新版（12/21） |
-| 流程圖 | **v9.1（現行）：`00_docs/flowcharts/v9-1/index.html`**，依 spec-v6.1；玩法串仍在調整，之後會更新；`archive/` 內 v3–v8 是舊版，只當畫法範本 |
+| 流程圖 | **v9.1（現行）：`00_docs/flowcharts/v9-1/index.html`**，依 spec-v6.1；玩法串仍在調整，之後會更新；v3–v8 舊版已刪（畫法見 `method/`） |
 | 網頁原型 `01_proto-web/`（v9） | 新版，依 spec-v6；Chrome 桌機測過，真手機、真鏡頭、跨國連線都沒測 |
 | 造型庫 `03_collage-render/avatar-kit/` | 大致可用；頭是地標替身，不是人臉，待美術決定 |
-| 題庫 | 比手畫腳題庫（02_gesture-bank）與事件卡題庫（05_prototypes-archive/visitor-bank-v1-event-cards）都是舊玩法，不要用 |
+| 題庫 | 比手畫腳題庫與事件卡題庫都是舊玩法，已刪除，不要用 |
 
 ## 5. 跑原型 v9（依 spec-v6 與流程圖 v8，現行）
 - 在 repo 根目錄執行 `python3 01_proto-web/tools/server.py 8790`（只用標準庫，**埠 8790**）。
 - 首頁 `http://localhost:8790/index.html`；大螢幕 `/stage.html`；組員手機 `/play.html?me=khh`（高雄）、`/play.html?me=ams`（阿姆斯特丹）；主持控台 `/host.html`；造型 `/costume.html`。手機用同一個 Wi-Fi，連終端機印出的 `http://<電腦IP>:8790/...`。
 - **不開伺服器的單機模式**：`python3 -m http.server 8791` 在 `01_proto-web/` 底下執行，同一個瀏覽器開多個分頁（大螢幕＋兩個 play＋控台），用 BroadcastChannel 同步。也能放 GitHub Pages（只能單一瀏覽器示範）。
 - 手機開鏡頭要 https 或 localhost；鏡頭失敗不影響玩。細節、已測與未測項、已知缺口：`01_proto-web/README.md`。
-- 舊 v8（事件卡玩法）已移到 `05_prototypes-archive/v8/`；MediaPipe 在 `01_proto-web/vendor/mp/`。
+- 舊 v8（事件卡玩法）已刪除（git 歷史 `2e6d7cc`，摘要見 `05_prototypes-archive/README.md`）；MediaPipe 在 `01_proto-web/vendor/mp/`。
 - 全部任務文字、牌、段數都是佔位，只改 `01_proto-web/data/content.json`。
 - 新版下一步：真 iPhone／Android 實測、真鏡頭、跨城連線（PeerJS 或通道，未測）、組員決定牌內容與每格「為什麼這樣放」。
 
 ## 6. 路徑對照（交接單與規格寫的是專案工作區路徑，在本 repo 為）
 | 文件裡的路徑 | 本 repo |
 |---|---|
-| proposal-v2/ | 00_docs/proposal/（舊版在 archive/） |
+| proposal-v2/ | 00_docs/proposal/ |
 | research/ | 00_docs/research/ |
 | flowcharts-v3/、flowchart-method/ | 00_docs/flowcharts/、00_docs/flowcharts/method/ |
 | gesture-proto/v9/ | 01_proto-web/ |
-| gesture-proto/v1 到 v8、concept-ab | 05_prototypes-archive/ |
+| gesture-proto/v1 到 v8、concept-ab | 已刪除（git 歷史 `2e6d7cc`；摘要 05_prototypes-archive/README.md） |
 | collage-style/avatar-kit/ | 03_collage-render/avatar-kit/（v9 內另有一份 01_proto-web/assets/avatar-kit） |
 | collage-style/refs、materials、images | 00_docs/art-direction/ |
-| gesture-bank/ | 02_gesture-bank/（舊玩法） |
+| gesture-bank/ | 已刪除（舊玩法） |
 
 ## 7. 規則
 - 不呼叫付費 API、不租主機、不買網域；公開頁面（GitHub Pages）不能放任何金鑰；預錄備案要能斷網跑完。
 - 畫面不出現分數、成功、失敗、排名；不做計分欄位。所有範例數據、預錄內容標「示意」「預錄」。
-- 每次更新，同步更新 00_docs 的規格、交接單、流程圖與 README 資料夾表；舊版移 archive，不直接刪。
+- 每次更新，同步更新 00_docs 的規格、交接單、流程圖與 README 資料夾表；舊版在新版合併時直接刪除（git 歷史可還原），不再建 archive 資料夾。
 - 資料夾與檔名英文小寫（既有中文檔名沿用）；單檔超過約 50 MB 才用 Git LFS（雲端推不了 LFS，需從使用者電腦推）。
 - 介面語意色：藍＝高雄、橘＝阿姆斯特丹（形象服裝色另計）。
 
 ## 8. 協作規則（保護 repo；人與 AI agent 都要遵守）
 - **不得直接推 `main`，不得強制推送、不得刪分支或改寫歷史。** `main` 有保護規則，直接推會被擋。
 - 流程：從 `main` 開自己的分支（`名字/主題`，例如 `ming/day-config`）→ 在分支上改 → 開 Pull Request → 等 `@nidr3st` 審核合併。CI 會自動檢查。
-- **唯讀（只能新增檔案，不能修改或刪除）**：`00_docs/proposal/spec-v6/`、`handoff-v3.md`、`concept-v1/`、`meaning-v1/`、`archive/`、`05_prototypes-archive/`、`AGENTS.md`、`.github/`。規格要改，請在 PR 或 issue 寫建議，由 `@nidr3st` 改。
+- **唯讀（只能新增檔案，不能修改或刪除）**：`00_docs/proposal/spec-v6/`、`handoff-v3.md`、`concept-v1/`、`meaning-v1/`、`AGENTS.md`、`.github/`。規格要改，請在 PR 或 issue 寫建議，由 `@nidr3st` 改。
 - **可以改**：`01_proto-web/`（新版原型）、`03_collage-render/`、`04_tools/`、`00_docs/flowcharts/`（新增版本，舊版不覆蓋）、`00_docs/data-sources/`、`00_docs/research/`。
-- 想淘汰舊檔：移到 archive 資料夾放新檔，不要刪（受保護路徑下的既有檔不能動，請在 PR 提出，由擁有者處理）。
+- 想淘汰舊檔：在新版的 PR 裡直接刪除（git 歷史可還原）；受保護路徑下的既有檔不能動，請在 PR 提出，由擁有者處理。新檔位置與命名見 `00_docs/FILING-RULES.md`，PR 前跑 `python3 04_tools/check_layout.py origin/main`。
 - 本機自檢：`python3 04_tools/check_protected.py origin/main`。
 - 不要提交 `.env`、金鑰、組員個人資料（學號、電話、信箱）、他人作品的未授權圖片。
 - 一個 PR 做一件事；說明寫「改了什麼、為什麼、有沒有動到待定項」。
