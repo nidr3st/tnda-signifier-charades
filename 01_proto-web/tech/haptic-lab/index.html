@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>觸覺實驗室（每項一個按鈕）</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:12px;background:#f4efe6;color:#222}
+h1{font-size:19px;margin:4px 0}
+.t{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0002}
+.t h2{font-size:16px;margin:0 0 4px}
+.exp{color:#555;font-size:14px;margin:0 0 8px}
+.exp b{color:#a40}
+button.go{font-size:18px;padding:14px 18px;border:0;border-radius:10px;background:#2b6cb0;color:#fff;margin:2px 0}
+.ans{margin-top:8px}.ans button{font-size:16px;padding:9px 14px;border:0;border-radius:8px;background:#777;color:#fff;margin:2px 4px 2px 0}
+.ans button.on{background:#176b2c}.ans button.no.on{background:#b00020}
+.st{font-size:13px;color:#176b2c;min-height:18px;margin-top:4px}
+.ov{position:relative;display:inline-block}
+.ov input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.02}
+.ov label{position:absolute;inset:0;display:block}
+pre{white-space:pre-wrap;word-break:break-all;background:#eee;padding:8px;border-radius:6px;font-size:12px}
+.note{background:#fff7d6;border-radius:8px;padding:8px;font-size:14px}
+</style></head><body>
+<h1>觸覺實驗室</h1>
+<div class="note"><b>怎麼測：</b>每一項只有一個要按的東西，上面一句話寫「預期會怎樣」。按完請在下面選「有震」或「沒震」，選了會變色並顯示「已記錄」。全部測完按最下面「複製回報」。畫面上的東西不會消失；如果有東西消失或不對勁，請截圖。<br>iPhone 請把靜音鍵打開也測一次（觸覺不受靜音影響，聲音才會）。</div>
+<div class="t"><b>你的手機</b><pre id="env"></pre></div>
+<div id="tests"></div>
+<div class="t"><button class="go" onclick="rep()">複製回報</button><pre id="rep"></pre></div>
+<script>
+const R={ts:new Date().toISOString(),ua:navigator.userAgent,hasVibrate:typeof navigator.vibrate==='function',answers:{},counts:{}};
+const $=id=>document.getElementById(id);
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+$('env').textContent='系統：'+(isIOS?'iPhone/iPad':'非 iOS')+'\nnavigator.vibrate：'+(R.hasVibrate?'有（Android 做法可用）':'沒有（iPhone 做法）')+'\n螢幕觸控點數：'+navigator.maxTouchPoints;
+function upd(){$('rep').textContent=JSON.stringify(R,null,1)}
+function rep(){upd();const t=$('rep').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const r=document.createRange();r.selectNode($('rep'));getSelection().addRange(r);document.execCommand('copy')});alert('已複製。若沒成功，請長按下方文字選取複製。')}
+function count(k){R.counts[k]=(R.counts[k]||0)+1;$('st_'+k).textContent='程式收到「按下」事件 '+R.counts[k]+' 次（這只代表有按到，不代表有震）';upd()}
+function ans(k,v,btn){R.answers[k]=v;btn.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');$('ok_'+k).textContent='已記錄：'+v;upd()}
+function addTest(k,title,exp,ctl,when){const d=document.createElement('div');d.className='t';
+ d.innerHTML='<h2>'+title+'</h2><p class="exp">預期：'+exp+'</p><div id="ctl_'+k+'"></div><div class="st" id="st_'+k+'"></div><div class="ans">有震嗎？ <button onclick="ans(\''+k+'\',\'有震\',this)">有震</button><button class="no" onclick="ans(\''+k+'\',\'沒震\',this)">沒震</button>'+(when?' 　震在何時？ <button onclick="ans(\''+k+'_when\',\'按下時\',this)">按下時</button><button onclick="ans(\''+k+'_when\',\'放開時\',this)">放開時</button>':'')+'</div><div class="st" id="ok_'+k+'"></div><div class="st" id="ok_'+k+'_when"></div>';
+ $('tests').appendChild(d);ctl($('ctl_'+k),k)}
+// 1 真開關
+addTest('sw1','1　直接點一顆真開關','開關滑到另一邊，<b>手指放開那一下</b>手機「喀」一聲。這是 iPhone 唯一確定有效的基準。',(c,k)=>{c.innerHTML='<label style="font-size:48px;line-height:1"><input type="checkbox" switch style="font-size:48px"></label>';c.firstChild.firstChild.addEventListener('change',()=>count(k))},true);
+// 2 透明開關蓋按鈕
+addTest('ov1','2　普通按鈕（其實蓋著透明開關）','看起來是一顆藍色按鈕，按下去畫面上<b>什麼都不會變</b>，但放開時手機「喀」一聲。',(c,k)=>{c.innerHTML='<div class="ov"><button class="go" style="pointer-events:none">放牌</button><input type="checkbox" switch></div>';const i=c.querySelector('input');i.addEventListener('change',()=>{count(k);setTimeout(()=>i.checked=false,150)})},true);
+// 3 透明標籤
+addTest('ov2','3　普通按鈕（蓋著透明標籤，連到畫面外的開關）','同上：畫面不變，放開時「喀」一聲。這是 tappt 函式庫的做法。',(c,k)=>{c.innerHTML='<input type="checkbox" switch id="sh_'+k+'" style="position:fixed;left:0;top:0;opacity:0;pointer-events:none;z-index:-1"><div class="ov"><button class="go" style="pointer-events:none">確認</button><label for="sh_'+k+'"></label></div>';const i=c.querySelector('input');i.addEventListener('change',()=>{count(k);setTimeout(()=>i.checked=false,150)})},true);
+// 4 連點三下
+addTest('ov3','4　快速連點 3 下（同第 2 項的按鈕）','每一下放開都「喀」，一共 3 聲，聽得出分開。',(c,k)=>{c.innerHTML='<div class="ov"><button class="go" style="pointer-events:none">連點我 3 下</button><input type="checkbox" switch></div>';const i=c.querySelector('input');i.addEventListener('change',()=>{count(k);setTimeout(()=>i.checked=false,100)})});
+// 5 cobalt 方式
+addTest('cob','5　程式替你點（cobalt.tools 的做法）','按下藍色按鈕後，程式臨時建立隱藏開關並點它。<b>iOS 26.5 以後預期沒震</b>；舊版 iOS 預期會「喀」。沒震是正常的，不是壞掉。',(c,k)=>{c.innerHTML='<button class="go">程式觸發</button>';c.firstChild.addEventListener('click',()=>{count(k);const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';l.innerHTML='<input type="checkbox" switch>';document.head.appendChild(l);try{l.click()}catch(e){}l.remove()})});
+// 6 延遲
+addTest('late','6　按下後等 3 秒再程式觸發','預期：<b>沒震</b>（延遲後 iPhone 不認）。Android 預期 3 秒後震一下。',(c,k)=>{c.innerHTML='<button class="go">3 秒後觸發</button>';c.firstChild.addEventListener('click',()=>{count(k);setTimeout(()=>{if(navigator.vibrate)navigator.vibrate(200);else{const l=document.createElement('label');l.style.display='none';l.innerHTML='<input type="checkbox" switch>';document.head.appendChild(l);l.click();l.remove()}},3000)})});
+// 7 Android 圖樣
+[['a1','輕點',[20],'非常短的一下，像按鍵'],['a2','雙擊',[30,40,30],'兩下短的'],['a3','心跳',[40,60,90],'一輕一重'],['a4','棘輪',[15,30,15,30,15,30,15,30,15],'連續細碎的喀喀喀'],['a5','錯誤',[200,60,60,60,60],'一長兩短，像警示'],['a6','漸強',[10,20,20,20,30,20,40,20,60,20,90],'越來越長的連震']].forEach(x=>addTest(x[0],'7'+x[0].slice(1)+'　Android 震動：'+x[1],'<b>只有 Android</b>。'+x[3]+'。iPhone 預期「沒有 navigator.vibrate」，不會震，也不會報錯。',(c,k)=>{c.innerHTML='<button class="go">'+x[1]+'</button>';c.firstChild.addEventListener('click',()=>{count(k);const r=navigator.vibrate?navigator.vibrate(x[2]):null;$('st_'+k).textContent='navigator.vibrate 回傳：'+(navigator.vibrate?r:'這支手機沒有此功能')})}));
+// 8 聲音
+let ac;function ctx(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}return ac}
+function nb(c,d){const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;return b}
+function thump(n){const c=ctx(),t0=c.currentTime;for(let i=0;i<n;i++){const t=t0+i*.22,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(50,t+.18);o2.frequency.value=165;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);o2.connect(g);g.connect(c.destination);o.start(t);o2.start(t);o.stop(t+.22);o2.stop(t+.22)}}
+function click(){const c=ctx(),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nb(c,.05);f.type='bandpass';f.frequency.value=2500;g.gain.setValueAtTime(.8,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.04);s.connect(f);f.connect(g);g.connect(c.destination);s.start()}
+function paper(){const c=ctx(),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;s.buffer=nb(c,.5);f.type='highpass';f.frequency.value=3000;g.gain.setValueAtTime(0,t);for(let i=0;i<8;i++){g.gain.linearRampToValueAtTime(.35,t+i*.06+.02);g.gain.linearRampToValueAtTime(.05,t+i*.06+.05)}g.gain.linearRampToValueAtTime(0,t+.5);s.connect(f);f.connect(g);g.connect(c.destination);s.start()}
+[['s1','低頻咚',()=>thump(1),'一聲悶悶的「咚」。看握在手上有沒有微微震（上次結果：只有聲音）'],['s2','心跳咚咚',()=>thump(2),'兩聲「咚咚」'],['s3','短促喀',click,'一聲清脆的「喀」，可以搭配第 2 項的真觸覺'],['s4','紙張摩擦',paper,'沙沙的紙聲，約半秒']].forEach(x=>addTest(x[0],'8'+x[0].slice(1)+'　聲音：'+x[1],x[3]+'。（「有震」請回答有聽到；靜音鍵開著時也應該聽得到。）',(c,k)=>{c.innerHTML='<button class="go">播放</button>';c.firstChild.addEventListener('click',()=>{count(k);x[2]()})}));
+// 9 畫面
+addTest('vis','9　畫面震動＋閃光（沒有觸覺的替代）','整個畫面左右抖一下並閃黃。這項不會有真觸覺；「有震」請回答「看得到抖動」。',(c,k)=>{c.innerHTML='<button class="go">抖一下</button>';c.firstChild.addEventListener('click',()=>{count(k);const b=document.body;b.style.background='#fff7d6';let n=0;const iv=setInterval(()=>{n++;b.style.transform='translateX('+((n%2?-6:6)*(1-n/8))+'px)';if(n>=8){clearInterval(iv);b.style.transform='';b.style.background='#f4efe6'}},40)})});
+upd();
+</script></body></html>
