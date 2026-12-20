@@ -2,7 +2,7 @@
 <style>html,body{margin:0;height:100%;background:#0e0c16;overflow:hidden;font-family:"Noto Sans TC","WenQuanYi Zen Hei",sans-serif}canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.77vh);height:min(56.25vw,100vh)}
 #nx{position:fixed;right:10px;bottom:10px;border:0;border-radius:14px;background:#ffd23f;color:#1b1b1b;font:700 18px inherit;padding:12px 18px;display:none;z-index:5}</style>
 <canvas id=cv width=1280 height=720></canvas><button id=nx onclick="advance()">下一步</button>
-<script src="core/qrcode.js"></script><script src="core/skeleton.js"></script><script src="core/net.js"></script>
+<script src="core/qrcode.js"></script><script src="core/skeleton.js"></script><script src="vendor/peerjs/peerjs.min.js"></script><script src="core/net.js"></script>
 <script src="render/collage_kit.js"></script><script src="render/avatar.js"></script><script src="render/skin_collage.js"></script>
 <script src="render/doll.js"></script><script src="render/scene.js"></script>
 <script>
@@ -109,7 +109,7 @@ function drawLobby() {
   pill('雙城一天', 800, 90, 64, '#fff', '#c1502e'); txt('沒抵達一座城市，能不能完成那座城市的一天？', 800, 170, 32, '#fff');
   ['khh', 'ams'].forEach((c, i) => { const x = i ? 1300 : 300; Doll.draw(ctx, { cx: x, cy: 520, s: 330 }, Doll.walkPose(G.t * 5 + i, 1), costume(c), null, {}); pill(CITY[c] + '組員', x, 690, 30, '#fff', CCOL[c]); });
   const base = (Net.info && Net.info.base) || location.origin + location.pathname.replace('stage.html', '');
-  [['高雄組員手機', base + 'play.html?me=khh'], ['阿姆斯特丹組員手機', base + 'play.html?me=ams']].forEach(([nm, url], i) => { const qr = qrcode(0, 'M'); qr.addData(url); qr.make(); const n = qr.getModuleCount(), cs = 6, ox = 640 + i * 330 - n * cs / 2, oy = 270; ctx.fillStyle = '#fff'; ctx.fillRect(ox - 12, oy - 12, n * cs + 24, n * cs + 24); ctx.fillStyle = '#000'; for (let r = 0; r < n; r++) for (let cc = 0; cc < n; cc++) if (qr.isDark(r, cc)) ctx.fillRect(ox + cc * cs, oy + r * cs, cs, cs); txt(nm, ox + n * cs / 2, oy + n * cs + 34, 26, '#fff'); });
+  [['高雄組員手機', base + 'play.html?me=khh' + (Net.qsOut || '')], ['阿姆斯特丹組員手機', base + 'play.html?me=ams' + (Net.qsOut || '')]].forEach(([nm, url], i) => { const qr = qrcode(0, 'M'); qr.addData(url); qr.make(); const n = qr.getModuleCount(), cs = 6, ox = 640 + i * 330 - n * cs / 2, oy = 270; ctx.fillStyle = '#fff'; ctx.fillRect(ox - 12, oy - 12, n * cs + 24, n * cs + 24); ctx.fillStyle = '#000'; for (let r = 0; r < n; r++) for (let cc = 0; cc < n; cc++) if (qr.isDark(r, cc)) ctx.fillRect(ox + cc * cs, oy + r * cs, cs, cs); txt(nm, ox + n * cs / 2, oy + n * cs + 34, 26, '#fff'); });
   ['khh', 'ams'].forEach((c, i) => pill(CITY[c] + '組員：' + (G.ready[c] ? '準備好了 ✓' : '還沒按準備好'), i ? 1300 : 300, 760, 24, '#fff', G.ready[c] ? GREEN : '#6a6a80')); pill(AUTO ? '自動開始…' : '按空白鍵（或「下一步」）開始', 800, 830, 34, INK, GOLD); pill('示意：內容為佔位，動作可預錄', 1380, 40, 22, '#fff', RED);
 }
 function posterCard(x, y, w, h, si, rot = 0) {
@@ -159,6 +159,7 @@ function drawEnd() {
 function render() {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 1280, 720); ctx.save(); ctx.scale(.8, .8);
   if (G.phase === 'lobby') drawLobby(); else if (G.phase === 'cell') { drawCell(); drawHud(); } else if (G.phase === 'arrival') { drawArrival(); pill(`共同進度 ${progress()}/${total()} 格`, 215, 36, 22, '#fff', '#333'); } else if (G.phase === 'swap') drawSwap(); else drawEnd();
+  if (Net.mode === 'p2p') { const ok = Object.keys(Net.clients).some(k => Net.clients[k].open); ctx.font = '22px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = ok ? '#bfe' : '#fdd'; const rs = Object.values(Net.clients).filter(c => c.open).map(c => (c.role === 'khh' ? '高雄' : c.role === 'ams' ? '阿姆斯特丹' : c.role === 'host' ? '控台' : '?') + ':' + (c.route || '…')).join('  '); ctx.fillText('連線 ' + Net.statusText() + (rs ? '  ' + rs : ''), 16, 884); }
   if (G.forcePre) pill('主持已切預錄', 1380, 90, 22, '#fff', RED);
   ctx.restore(); const nx = document.getElementById('nx'); nx.style.display = ['lobby', 'swap', 'end'].includes(G.phase) || (G.phase === 'arrival' && (G.tearAt == null || G.at - G.tearAt >= T.arrivalMin)) ? 'block' : 'none'; nx.textContent = G.phase === 'end' ? '重來' : G.phase === 'arrival' && G.tearAt == null ? '現在（代在地人按）' : '下一步';
 }
