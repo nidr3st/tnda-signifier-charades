@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>眾人蓋一天 v7｜大螢幕</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07080f;color:#fff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+#root{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:radial-gradient(1200px 700px at 30% 20%,#1b2150,#07080f)}
+#hd{position:absolute;left:32px;top:16px;right:32px;display:flex;justify-content:space-between;align-items:center;font-size:20px;letter-spacing:.1em}
+#hd b{font-size:26px;letter-spacing:.06em}#act{font-weight:900;background:#ffe14d;color:#1b1b1b;padding:2px 14px;border-radius:4px;transform:rotate(-1deg)}
+#fake{position:absolute;left:864px;top:46px;width:384px;text-align:right;font-size:13px;color:#ffb3c7}
+#stageWrap{position:absolute;left:32px;top:68px;width:800px;height:450px;border-radius:24px;overflow:hidden;box-shadow:0 10px 50px #0009;border:2px solid #ffffff22}
+#cv{width:800px;height:450px;display:block}
+#intro{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(600px 400px at 50% 40%,#2c2f58,#14172e);text-align:center}
+#intro .ic{background:#f6f0e2;color:#1b1b1b;padding:26px 40px;transform:rotate(-1.2deg);box-shadow:4px 8px 16px #0009;border:6px solid #fff;max-width:660px}
+#intro h2{margin:0 0 12px;font-size:44px}#intro p{margin:0;font-size:25px;line-height:1.45}
+#bar{position:absolute;left:32px;top:530px;width:800px;height:10px;border-radius:9px;background:#ffffff22;overflow:hidden}#bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd84d,#ff6a4d)}
+#prog{position:absolute;left:32px;top:550px;width:800px;height:92px;background:#ffffff0f;border-radius:14px;padding:8px 14px;font-size:15px}
+.brow{display:flex;align-items:center;gap:8px;margin:3px 0}.brow>b{width:92px;font-size:15px;flex:none}
+.chip{flex:1;padding:5px 8px;border-radius:5px;background:#ffffff14;border:2px dashed #ffffff44;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.cur{border:2px solid #ffe14d}.chip.m{background:#fff0b0;color:#6a4d00;border:2px solid #e0a800}.chip.g{background:#ffd9d4;color:#8a1111;border:2px solid #d62828}
+#st{position:absolute;left:32px;top:650px;width:800px;font-size:20px;opacity:.92}#clue{position:absolute;left:32px;top:681px;width:800px;font-size:16px;opacity:.7}
+#cards{position:absolute;left:864px;top:68px;width:384px}
+.note{background:#f6f0e2;color:#1b1b1b;padding:8px 14px;font-size:20px;font-weight:700;transform:rotate(.6deg);box-shadow:3px 5px 8px #0007;margin-bottom:12px}
+#prem{font-size:14px;opacity:.85;margin-top:2px}.lanes{font-size:18px;font-weight:700;margin-bottom:8px;background:#ffffff12;border-radius:8px;padding:8px 10px}.lanes small{display:block;font-size:13px;opacity:.8;font-weight:500}.ok{color:#ffd23f}.bad{color:#ff8a8a}
+.note.q{background:#ffe14d;transform:rotate(-.8deg);font-size:17px;font-weight:500;margin-top:10px}
+.card{height:84px;margin-bottom:10px;border-radius:6px;transform:rotate(var(--r,0deg));box-shadow:3px 6px 10px #0006;border:5px solid #f6f0e2;display:flex;align-items:center;padding:0 16px;gap:12px;position:relative;overflow:hidden;font-size:27px;font-weight:800}
+.card .L{width:50px;height:50px;border-radius:12px;background:#0004;display:grid;place-items:center;font-size:28px;flex:none}
+.c0{background:#d6304a;--r:-.8deg}.c1{background:#2b6fd6;--r:.6deg}.c2{background:#d6a31c;color:#241a00;--r:-.4deg}.c3{background:#2a9d5c;--r:.9deg}
+.rv{background:#ffffff12;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-size:20px;font-weight:700;border:3px solid transparent}.rv.im{border-color:#9fb0cc}.rv.ac{border-color:#ffb36b}.rv.im.ac{border-color:#ffe14d}
+.rv .tag{font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;margin-left:6px;color:#1b1b1b}
+.bar{height:10px;border-radius:5px;margin-top:4px;position:relative;background:#ffffff15}.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.bar span{position:absolute;right:6px;top:-5px;font-size:11px;font-weight:700}
+#lob{text-align:center;padding-top:18px;font-size:24px}#lob .q{background:#fff;display:inline-block;padding:12px;border-radius:16px}#lob .q svg{display:block;width:250px;height:250px}#lob b{display:block;font-size:34px;margin:0 0 14px}#lob .u{margin-top:12px;font-size:21px;opacity:.9}
+.stk{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;margin-bottom:8px;font-size:24px;font-weight:900;color:#1b1b1b;border:4px solid #fff;box-shadow:2px 4px 6px #0007;transform:rotate(var(--r))}
+#help{position:absolute;right:32px;bottom:6px;font-size:13px;opacity:.45}
+</style>
+<body><div id="root">
+ <div id="hd"><b>SIGNIFIER ・ 眾人蓋一天</b><span id="act"></span><span id="mode"></span><span id="round"></span></div>
+ <div id="fake">範例資料：動作卡與阿姆斯特丹（預錄）答案都是假資料</div>
+ <div id="stageWrap"><canvas id="cv" width="800" height="450"></canvas><div id="intro"><div class="ic"><h2 id="it"></h2><p id="ip"></p></div></div></div>
+ <div id="bar"><i></i></div><div id="prog"></div>
+ <div id="st"></div><div id="clue"></div><div id="cards"></div>
+ <div id="help">空白鍵＝下一步　B＝模擬觀眾　A＝自動展示　R＝重置</div>
+</div>
+<script src="core/qrcode.js"></script>
+<script src="core/skeleton.js"></script><script src="render/collage_kit.js"></script>
+<script src="render/avatar.js"></script><script src="render/skin_v3.js"></script><script src="render/skin_collage.js"></script><script src="render/board_v7.js"></script>
+<script src="core/game.js"></script><script src="core/net.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+onerror = (m, u, l) => { document.title = 'ERR ' + m + ' @' + (u || '').split('/').pop() + ':' + l; };
+const $ = id => document.getElementById(id);
+const fit = () => { const k = Math.min(innerWidth / 1280, innerHeight / 720); $('root').style.transform = `scale(${k})`; }; fit(); onresize = fit;
+let clips = {}, D = null, TREE = {}, G = Game.create(), bots = +Q.get('bots') || 0, auto = Q.has('auto'), introKind = '', introAt = 0, revealAt = 0, EV = [];
+const NAME = { khh: '高雄', ams: '阿姆斯特丹' }, SCOL = ['#ffe14d', '#ff9ec7', '#9fe3d6', '#a9c8ff', '#ffc08a', '#d4f08a'];
+async function load() {
+  const idx = await (await fetch('clips/index.json')).json();
+  for (const c of idx) clips[c.id] = await (await fetch('clips/' + c.file)).json();
+  D = await (await fetch('rounds.json')).json(); TREE = D.nodes;
+  await Net.init(); $('mode').textContent = Net.mode === 'http' ? '區網同步' : '單機分頁';
+  Net.onMsg(onMsg); setInterval(publish, 1000); drawJoin(); publish(); requestAnimationFrame(frame);
+}
+function addEv(side, step, card, t0) { EV.push({ side, step, card, t0: t0 == null ? Date.now() : t0 }); }
+function onMsg(m) {
+  if (m.t === 'join') Game.join(G, m.id, (m.name || '').slice(0, 10));
+  else if (m.t === 'vote') { const st = G.step; if (Game.vote(G, m.id, m.c, Date.now()) && G.phase === 'step') addEv('khh', st, m.c); }
+  publish(); if (Game.allVoted(G)) { const st = G.step, rd = G.round; setTimeout(() => G.phase === 'step' && G.step === st && G.round === rd && next(), 1500); }
+}
+const playUrl = () => Net.mode === 'http' ? Net.info.play : location.origin + location.pathname.replace('stage.html', 'play.html');
+const stepTitle = () => !G.node ? '' : G.step === 1 ? '① 你自己遇到這個，會怎麼做？' : '② 你覺得對岸的人會怎麼做？';
+function publish() {
+  const k = introKind === 'fin' ? Game.FIN : Game.INTRO, rv = G.phase === 'reveal';
+  Net.publish({ phase: G.phase, introTitle: k.title, introPhone: k.phone, round: G.round, total: Game.TOTAL, step: G.step, stepTitle: stepTitle(), title: G.node ? G.node.title : '', premise: G.premiseText || '', options: G.options, startedAt: G.startedAt, endsAt: G.endsAt, now: Date.now(), players: G.players, rev: rv ? G.rev : null, lines: rv ? G.node.lines : null, slots: G.slots, stickers: D ? D.stickers : [], paste: G.phase === 'paste' || G.phase === 'done' ? Game.stickerCounts(G) : null, play: playUrl() });
+}
+function next() {
+  const now = Date.now(), ph = G.phase;
+  if (ph === 'intro') { if (introKind === 'fin') { introKind = ''; Game.beginPaste(G, now); } else { introKind = ''; startNode(D.start); } publish(); render(); return; }
+  if (ph === 'step') { Game.advance(G, now); if (G.phase === 'step') { botVote(2); amsEv(2); } else revealAt = now; publish(); render(); return; }
+  if (ph === 'paste') { G.phase = 'done'; publish(); render(); return; }
+  if (ph === 'done') { const keep = G.players; G = Game.create(); G.players = Object.fromEntries(Object.entries(keep).map(([k, v]) => [k, { name: v.name, hit: 0, tot: 0, sticker: -1 }])); EV = []; introKind = ''; publish(); render(); return; }
+  if (ph === 'reveal') { const nid = G.rev.nextId; if (!nid || G.slots.length >= Game.TOTAL) { introKind = 'fin'; introAt = now; G.phase = 'intro'; } else startNode(nid); publish(); render(); return; }
+  introKind = 'start'; introAt = now; G.phase = 'intro'; publish(); render(); // lobby
+}
+function startNode(nid) { EV = []; Game.begin(G, nid, TREE, Date.now()); botVote(1); amsEv(1); publish(); render(); }
+const pickW = w => { let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < w.length; i++) { r -= w[i]; if (r <= 0) return i; } return 0; };
+function amsEv(step, instant) { // 阿姆斯特丹側：預錄示範資料，貼紙隨機時間飛進來
+  const c = G.node.ams[step === 1 ? 'self' : 'guess'], list = []; c.forEach((n, i) => { for (let k = 0; k < n; k++) list.push(i); });
+  list.sort(() => Math.random() - .5).forEach(card => addEv('ams', step, card, instant ? Date.now() - 5000 : Date.now() + 700 + Math.random() * 6500));
+}
+function botVote(step, instant) { // 高雄側模擬觀眾（偏好值在 rounds.json 的 bias，假資料）
+  for (let i = 0; i < bots; i++) { const id = 'bot' + i; Game.join(G, id, '模擬' + (i + 1)); const go = () => { if (G.phase === 'step' && G.step === step) { const c = pickW(G.node.bias[step === 1 ? 'self' : 'guess']); if (Game.vote(G, id, c, Date.now())) addEv('khh', step, c, instant ? Date.now() - 5000 : undefined); } }; instant ? go() : setTimeout(() => { go(); publish(); }, 1500 + Math.random() * 6000); }
+}
+function ff(n) { // 截圖／錄影用：快轉 n 格（模擬觀眾瞬間答完、揭曉），停在 reveal
+  if (!bots) bots = 14;
+  for (let i = 0; i < n; i++) {
+    const nid = G.phase === 'lobby' ? D.start : G.rev && G.rev.nextId; if (!nid) break; EV = []; introKind = ''; Game.begin(G, nid, TREE, Date.now());
+    botVote(1, true); amsEv(1, true); for (const id in G.players) if (G.votes1[id] == null) Game.vote(G, id, pickW(G.node.bias.self), Date.now()); Game.advance(G, Date.now());
+    botVote(2, true); amsEv(2, true); for (const id in G.players) if (G.votes2[id] == null) Game.vote(G, id, pickW(G.node.bias.guess), Date.now()); Game.advance(G, Date.now());
+  }
+  publish(); render();
+}
+function drawJoin() { const url = playUrl(), qr = qrcode(0, 'M'); qr.addData(url); qr.make(); $('cards').dataset.url = url; $('cards').dataset.qr = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+function progress() {
+  const chips = []; for (let i = 0; i < Game.TOTAL; i++) { const s = G.slots[i], cur = G.node && G.slots.length === i && G.phase === 'step'; chips.push(`<span class="chip ${s ? (s.match ? 'm' : 'g') : cur ? 'cur' : ''}">${i + 1} ${s ? s.title + (s.match ? ' ✓' : ' ≠') : cur ? G.node.title + '…' : '？'}</span>`); }
+  $('prog').innerHTML = `<div class="brow"><b>一天的 4 格</b>${chips.join('')}</div><div id="prem">${G.phase === 'step' || G.phase === 'reveal' ? (G.premiseText ? '前提：' + G.premiseText : '') : ''}</div>`;
+}
+function render() {
+  const cards = $('cards'), st = $('st'), n = Object.keys(G.players).length, ph = G.phase, ik = introKind === 'fin' ? Game.FIN : Game.INTRO;
+  $('round').textContent = G.round && ph !== 'intro' && ph !== 'paste' && ph !== 'done' ? '第 ' + G.round + ' / ' + Game.TOTAL + ' 格' : '';
+  $('act').textContent = ph === 'paste' || ph === 'done' || introKind === 'fin' ? '尾聲' : ph === 'lobby' ? '' : '兩城同時蓋一天'; $('act').style.display = ph === 'lobby' ? 'none' : '';
+  $('intro').style.display = ph === 'intro' ? 'flex' : 'none'; progress();
+  if (ph === 'intro') { $('it').textContent = ik.title; $('ip').textContent = ik.text; cards.innerHTML = ''; st.textContent = '（空白鍵＝跳過說明）'; $('clue').textContent = ''; return; }
+  if (ph === 'lobby') { cards.innerHTML = '<div id="lob"><b>手機掃描加入</b><div class="q">' + cards.dataset.qr + '</div><div class="u">' + cards.dataset.url + '</div><div class="u">已加入 ' + n + ' 人</div></div>'; st.textContent = '按空白鍵開始'; $('clue').textContent = ''; return; }
+  if (ph === 'step') {
+    cards.innerHTML = `<div class="note">${G.node.title}　${stepTitle()}</div>` + G.options.map((o, i) => `<div class="card c${i}"><span class="L">${Game.LETTERS[i]}</span><span>${o}</span></div>`).join('') + `<div class="lanes">貼紙顏色：<span style="color:#ff7fc0">粉＝高雄</span>　<span style="color:#6fb0ff">藍＝阿姆斯特丹（預錄）</span><small>${G.step === 1 ? '自己選的，飛到自己那一板，堆成「真相」' : '猜對岸的，飛到對方那一板，堆成虛線的「想像」'}</small></div>`;
+    st.textContent = `${G.node.title}　高雄已作答 ${Game.voted(G)} / ${n} 人；阿姆斯特丹 24 人（預錄示範資料）`; $('clue').textContent = G.step === 1 ? '第 1 步：每人點一張，貼紙從左右兩側飛到板上' : '第 2 步：猜對岸，貼紙飛過來疊在對方的板上'; return;
+  }
+  if (ph === 'reveal') {
+    const v = G.rev, L = G.options, p = v.pct, mk = c => c ? '<b class="ok">對上</b>' : '<b class="bad">落差</b>';
+    cards.innerHTML = `<div class="lanes">高雄板：真相「${L[v.truth.khh]}」${p.khhTruth[v.truth.khh]}%<br>阿姆斯特丹想像「${L[v.imag.khh]}」${p.khhImag[v.imag.khh]}%　→ ${mk(v.khhMatch)}</div><div class="lanes">阿姆斯特丹板：真相「${L[v.truth.ams]}」${p.amsTruth[v.truth.ams]}%<br>高雄想像「${L[v.imag.ams]}」${p.amsImag[v.imag.ams]}%　→ ${mk(v.amsMatch)}</div>` +
+      `<div class="note q">阿姆斯特丹（假資料）：${v.lines.ams}<br>高雄組員（假資料）：${v.lines.khh}</div><div class="lanes">${v.nextId ? '下一格：' + (v.match ? '對上' : '落差') + ' → 「' + TREE[v.nextId].title + '」' : '這是最後一格'}<small>${v.match ? '' : '落差只在板上留紅線，不再多一個動作'}</small></div>`;
+    st.textContent = v.match ? '兩邊的想像都對上了真相' : '有落差：' + (v.khhMatch ? '' : '高雄板 ') + (v.amsMatch ? '' : '阿姆斯特丹板'); $('clue').textContent = '最高票留下，其他退到底層（空白鍵＝下一格）'; return;
+  }
+  const c = Game.stickerCounts(G), tot = c.reduce((a, b) => a + b, 0);
+  cards.innerHTML = '<div class="note">最後一步：每人貼一張到雙城海報</div>' + D.stickers.map((s, i) => `<div class="stk" style="background:${SCOL[i]};--r:${(i % 3 - 1) * 1.6}deg"><span>${s}</span><span>${c[i]}</span></div>`).join('');
+  const gaps = G.slots.filter(s => !s.match).length; st.textContent = ph === 'paste' ? `每人貼一張　已貼 ${tot} / ${n} 人` : `海報完成！共 ${tot} 張貼紙，一天蓋了 ${G.slots.length} 格：對上 ${G.slots.length - gaps}、發現 ${gaps} 個落差`; $('clue').textContent = ph === 'done' ? '手機出現結果卡，可存下（空白鍵＝回到等候）' : '';
+}
+let lastKey = '';
+function frame(ms) {
+  const t = ms / 1000, ctx = $('cv').getContext('2d'), ph = G.phase, base = { t, clips, cards: D.cards, now: Date.now() };
+  if (ph === 'lobby' || ph === 'intro') Board.draw(ctx, { phase: 'lobby', city: 'ams', q: null, clips, t, since: 0, clocks: { khh: '', ams: '' } });
+  else if (ph === 'step' || ph === 'reveal') Board.drawV7(ctx, Object.assign({ mode: 'slot', title: '第 ' + G.round + ' 格・' + G.node.title, options: G.node.options.map(o => ({ card: o[0], label: o[1] })), ev: EV, rev: ph === 'reveal' ? G.rev : null }, base));
+  else { const ss = Object.values(G.players).filter(p => p.sticker >= 0).map(p => ({ k: p.sticker, text: D.stickers[p.sticker] })), gaps = G.slots.filter(s => !s.match).length; Board.drawV7(ctx, Object.assign({ mode: 'poster', stickers: ss, slots: G.slots, summary: `一天蓋了 ${G.slots.length} 格：對上 ${G.slots.length - gaps}、發現 ${gaps} 個落差` }, base)); }
+  if (ph === 'step' || ph === 'paste') { const left = Math.max(0, G.endsAt - Date.now()), tot = (ph === 'paste' ? Game.PASTE_SEC : Game.STEP_SEC) * 1000; $('bar').firstChild.style.width = left / tot * 100 + '%'; if (left <= 0) next(); }
+  else $('bar').firstChild.style.width = ph === 'reveal' ? '0%' : '100%';
+  if (ph === 'intro' && Date.now() - introAt > 4500) next();
+  if (auto && ph === 'reveal' && Date.now() - revealAt > 8000) next();
+  if (auto && ph === 'lobby' && !window._a) { window._a = 1; setTimeout(next, 3000); }
+  const k = ph + G.round + introKind + G.step + Object.keys(G.players).length + (G.step === 1 ? Object.keys(G.votes1).length : Object.keys(G.votes2).length) + (ph === 'paste' ? Object.values(G.players).filter(p => p.sticker >= 0).length : ''); if (k !== lastKey) { lastKey = k; render(); }
+  requestAnimationFrame(frame);
+}
+onkeydown = e => { if (e.code === 'Space') { e.preventDefault(); next(); } else if (e.key === 'b' || e.key === 'B') { bots = bots ? 0 : 14; $('st').textContent = '模擬觀眾：' + (bots || '關'); } else if (e.key === 'a' || e.key === 'A') auto = !auto; else if (e.key === 'r' || e.key === 'R') { G = Game.create(); EV = []; introKind = ''; publish(); lastKey = ''; render(); } };
+window.__stage = { next, ff, get G() { return G; }, get EV() { return EV; }, setBots: n => bots = n, shift: ms => { G.startedAt -= ms; G.endsAt -= ms; } };
+load();
+</script></html>

@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>比手畫腳｜手機</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#0d1030;color:#fff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:14px 16px;display:flex;justify-content:space-between;font-size:15px;opacity:.85}
+main{flex:1;display:flex;flex-direction:column;padding:8px 16px 20px;gap:12px}.join{justify-content:center}
+h1{font-size:26px;margin:8px 0}p{margin:0;opacity:.8}
+input{font-size:20px;padding:14px;border-radius:12px;border:0;width:100%}
+.btn{border:0;border-radius:16px;padding:18px;font-size:22px;font-weight:800;color:#fff}
+#opts{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.o{border:0;border-radius:20px;color:#fff;font-size:28px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;min-height:150px;transition:opacity .2s,transform .2s}
+.o .l{font-size:22px;opacity:.75}.o .t{font-size:34px}.o0{background:#d6304a}.o1{background:#2b6fd6}.o2{background:#d6a31c;color:#241a00}.o3{background:#2a9d5c}
+.o.dim{opacity:.25}.o.pick{box-shadow:0 0 0 5px #fff}.o.ok{box-shadow:0 0 0 6px #fff,0 0 30px #fff8}
+#bar{height:10px;border-radius:6px;background:#ffffff22;overflow:hidden}#bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd84d,#ff6a4d)}
+.big{font-size:54px;font-weight:900;text-align:center;margin:16px 0}.center{text-align:center}
+</style>
+<body><header><span id="who"></span><span id="sc"></span></header><main id="m"></main>
+<script src="core/game.js"></script><script src="core/net.js"></script>
+<script>
+const $ = id => document.getElementById(id), M = $('m');
+const pid = localStorage.pid || (localStorage.pid = Math.random().toString(36).slice(2, 9));
+let name = localStorage.pname || '', st = null, off = 0, my = null, myRound = 0, joined = false;
+const send = m => Net.send(Object.assign({ id: pid }, m));
+function join() { name = ($('nm') ? $('nm').value : name).trim() || name; localStorage.pname = name; joined = true; send({ t: 'join', name }); draw(); }
+function pick(c) { if (my != null || st.phase !== 'watch') return; my = c; myRound = st.round; send({ t: 'vote', c }); if (navigator.vibrate) navigator.vibrate(30); draw(); }
+function draw() {
+  $('who').textContent = name; const me = st && st.players[pid]; $('sc').textContent = me ? me.score + ' 分' : '';
+  if (!joined) { M.innerHTML = '<h1>比手畫腳</h1><p>看大螢幕上的動作，猜是什麼</p><input id="nm" placeholder="你的暱稱" value="' + name + '" maxlength="10"><button class="btn" style="background:#2b6fd6" onclick="join()">加入遊戲</button>'; return; }
+  if (!st) { M.innerHTML = '<p class="center">連線中…</p>'; return; }
+  if (!st.players[pid]) send({ t: 'join', name });
+  if (st.round !== myRound && st.phase === 'watch') { my = null; }
+  if (st.phase === 'lobby') { M.innerHTML = '<h1 class="center">已加入 ✓</h1><p class="center">等大螢幕開始第一題<br>目前 ' + Object.keys(st.players).length + ' 人</p>'; return; }
+  const left = Math.max(0, Math.round((st.endsAt - st.now - (Date.now() - st.rx)) / 1000));
+  if (st.phase === 'watch') {
+    M.innerHTML = `<div id="bar"><i style="width:${left / Game.WATCH_SEC * 100}%"></i></div><p class="center">${my == null ? '看大螢幕，選一個答案（剩 ' + left + ' 秒）' : '已送出，等其他人…'}</p><div id="opts">` +
+      st.options.map((o, i) => `<button class="o o${i} ${my == null ? '' : (my === i ? 'pick' : 'dim')}" onclick="pick(${i})"><span class=l>${Game.LETTERS[i]}</span><span class=t>${o}</span></button>`).join('') + '</div>'; return;
+  }
+  const g = st.gain && st.gain[pid], ok = my === st.answer, voted = my != null;
+  M.innerHTML = `<div class="big">${!voted ? '沒作答' : ok ? '答對！' : '差一點'}</div><p class="center">${voted && ok ? '+' + g + ' 分' : ''}</p><div id="opts">` +
+    st.options.map((o, i) => `<div class="o o${i} ${i === st.answer ? 'ok' : 'dim'} ${my === i ? 'pick' : ''}"><span class=l>${Game.LETTERS[i]}${st.tally ? '・' + st.tally[i] + '人' : ''}</span><span class=t>${o}</span></div>`).join('') + '</div>' +
+    '<p class="center">' + (st.board || []).slice(0, 3).map((b, i) => (i + 1) + '. ' + b.name + ' ' + b.score).join('　') + '</p>';
+}
+(async () => { await Net.init(); Net.onState(s => { st = s; st.rx = Date.now(); if (st.phase === 'lobby') { my = null; myRound = 0; } draw(); }); if (name) { joined = true; } draw(); setInterval(() => st && st.phase === 'watch' && draw(), 500); })();
+</script></html>

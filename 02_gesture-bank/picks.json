@@ -1,0 +1,82 @@
+{
+ "weather": {
+  "concept": "受不了這天氣",
+  "distractors": [
+   "投籃",
+   "游泳",
+   "溜冰"
+  ],
+  "score": 0.089,
+  "contrast": 0.089
+ },
+ "meal": {
+  "concept": "吃飯",
+  "distractors": [
+   "游泳",
+   "揮手打招呼",
+   "打羽球"
+  ],
+  "score": 0.093,
+  "contrast": 0.063
+ },
+ "rain": {
+  "concept": "下雨了",
+  "distractors": [
+   "投籃",
+   "搬箱子",
+   "划船"
+  ],
+  "score": 0.088,
+  "contrast": 0.136
+ },
+ "boat": {
+  "concept": "划船",
+  "distractors": [
+   "釣魚",
+   "受不了這天氣",
+   "下雨了"
+  ],
+  "score": 0.066,
+  "contrast": 0.126
+ },
+ "toast": {
+  "concept": "乾杯",
+  "distractors": [
+   "游泳",
+   "拍照",
+   "打羽球"
+  ],
+  "score": 0.085,
+  "contrast": 0.077
+ },
+ "shake": {
+  "concept": "搖手搖飲",
+  "distractors": [
+   "揮手打招呼",
+   "搬箱子",
+   "溜冰"
+  ],
+  "score": 0.09,
+  "contrast": null
+ },
+ "skate": {
+  "concept": "溜冰",
+  "distractors": [
+   "投籃",
+   "游泳",
+   "搖手搖飲"
+  ],
+  "score": 0.116,
+  "contrast": null
+ },
+ "smash": {
+  "concept": "打羽球",
+  "distractors": [
+   "釣魚",
+   "吃飯",
+   "下雨了"
+  ],
+  "score": 0.069,
+  "contrast": null
+ }
+}

@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><iframe id=f style="width:1280px;height:720px;border:0" src="stage.html?manual=1"></iframe><pre id=log style="position:absolute;top:0;left:0;color:#0f0;font:12px monospace;background:#000a;margin:0"></pre>
+<script src="draw.js"></script>
+<script>
+const log=m=>{document.getElementById('log').textContent+=m+'\n'};
+const q=new URLSearchParams(location.search), seed=+(q.get('seed')||7), stopAt=q.get('stop')||'';
+const f=document.getElementById('f'); f.contentWindow.onerror=(m,s,l)=>log('ERR '+m+' '+l);
+const wait=()=>new Promise(r=>{const t=setInterval(()=>{if(f.contentWindow.ready&&f.contentWindow.__stage){clearInterval(t);r()}},100)});
+(async()=>{
+ await wait(); const S=f.contentWindow.__stage, D=S.D; f.contentWindow.addEventListener('error',e=>log('ERR '+e.message));
+ D.rounds=VisitorDraw.draw(D,{seed}); log('draw '+D.rounds.map(r=>r.city+'/'+r.tod+'/'+r.scenario).join(' , '));
+ for(let i=0;i<3;i++){
+  const r=D.rounds[i]; S.setup(); S.ff(8.5);
+  r.cards.forEach((id,k)=>{S.onMsg({t:'event',id}); S.ff(3)});
+  S.onMsg({t:'sticker',kind:['umbrella','dragon','crowd','coffee'][i%4],pid:'t'+i}); S.ff(2);
+  if(stopAt==('mid'+i)){log('mid '+i+' '+r.goal+' | '+r.cards.join(','));return}
+  S.ff(40); log('round '+i+' phase='+S.G.phase+' titles='+JSON.stringify(S.G.titles));
+  if(S.G.titles.some(t=>!t||t==='undefined')) log('BAD TITLE');
+  S.pickTitle(0); S.ff(3);
+  if(i<2){S.onMsg({t:'host',cmd:'swap'}); S.ff(1); log('after swap phase='+S.G.phase+' round='+S.G.round);}
+ }
+ S.ff(3); log('end phase='+S.G.phase+' day='+S.G.day.map(d=>d&&d.title).join(' / '));
+ document.title='done';
+})();
+</script>

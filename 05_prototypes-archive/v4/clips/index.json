@@ -1,0 +1,27 @@
+[
+ {
+  "id": "moto",
+  "label": "騎機車",
+  "file": "moto.json"
+ },
+ {
+  "id": "bike",
+  "label": "騎單車",
+  "file": "bike.json"
+ },
+ {
+  "id": "buy",
+  "label": "買早餐",
+  "file": "buy.json"
+ },
+ {
+  "id": "umb",
+  "label": "撐傘走路",
+  "file": "umb.json"
+ },
+ {
+  "id": "wait",
+  "label": "等紅綠燈",
+  "file": "wait.json"
+ }
+]

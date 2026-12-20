@@ -1,0 +1,39 @@
+# ASSETS｜素材與授權登記
+> 規則：**來源或授權查不到，一律不進 repo。** 新增任何圖片、字型、影片、音效、程式庫、模型檔，都要在本表加一列，缺欄位的 PR 不得合併。
+> 最後更新：2026-12-21
+
+## 1. 登記表（新增請照格式往下加）
+| 檔案／資料夾 | 類型 | 來源網址或作者 | 授權 | 可公開？ | 進成品？ | 備註 |
+|---|---|---|---|---|---|---|
+| 03_collage-render/avatar-kit/parts、icons、stickers、scenes、previews（參考圖總圖除外） | 圖 | 美術以程式與手繪邏輯自製（本專案） | 本專案自有 | 是 | 是 | 頭是地標替身，非照片；逐檔來源待美術補 |
+| 00_docs/art-direction/images/ v1–v4 | 圖 | 本專案自製 | 本專案自有 | 是 | 否（探索稿） | |
+| 00_docs/proposal/meaning-v1/、archive/*（示意圖、截圖、影片） | 圖／影片 | 本專案自製 | 本專案自有 | 是 | 否 | 示意用 |
+| 01_proto-web/demo、05_prototypes-archive/*/demo（mp4） | 影片 | 本專案錄製 | 本專案自有 | 是 | 否 | |
+| 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | 同檔另在 05_prototypes-archive/v3/mp/ |
+| 01_proto-web/assets/avatar-kit/ | 圖 | 同造型庫 | 本專案自有 | 是 | 是 | |
+| 字型 | 字型 | 網頁只指定 `Noto Sans TC` 名稱，**未內嵌字型檔** | Noto Sans TC 為 SIL OFL 1.1 | 是 | 是 | 若日後內嵌要附授權 |
+
+## 2. 已移出 repo（授權不明或屬他人作品；2026-12-21）
+| 原路徑 | 內容 | 移出原因 |
+|---|---|---|
+| 00_docs/art-direction/refs/、03_collage-render/avatar-kit/style-refs/（各 9 張，重複） | Hoch、DasUndbild、Picasso、bboard、zines、Tuntex、Pier-2、Harbor、Wendingen（來源自稱 Wikimedia） | 未逐張確認作者與授權；Hoch 為近代藝術家作品，授權風險高 |
+| 00_docs/art-direction/images/參考對應圖.png、avatar-kit/previews/style_ref_map.png | 內含上列參考圖的對照總圖 | 內含授權不明圖 |
+| 00_docs/art-direction/materials/素材來源比較.png | 內含上列參考圖縮圖 | 同上 |
+| 00_docs/proposal/archive/story-card-ref/images/（8 張 jpg） | 他人遊戲（Questline、Storyteller 等）截圖 | 他人作品，無授權 |
+| 00_docs/flowcharts/method/ref-images/、own-images/ | 取自他人 Canva 作品的參考圖與截圖，含他人姓名欄位 | 他人作品＋個資 |
+
+## 3. 規則
+1. **參考圖與測試照只供內部評估**，授權不明不得放進 repo 或成品。要參考就記「網址、作者、授權」，不放圖檔。
+2. 成品只用可確認授權的素材：組員自拍（要確認有權使用，並取得入鏡者同意）、自己掃描的紙品、自繪部件、CC0／公有領域（記出處）。CC BY／BY-SA 要署名，BY-SA 會要求衍生物用同授權，用前先問擁有者。
+3. 別人的作品（Canva 範本、非自由授權的 Wikimedia 檔案、遊戲截圖、品牌圖）不得直接放入。
+4. 程式：不貼 GPL 程式碼（例如 toonshader-webgl 是 GPL-3.0，只參考做法）；用第三方函式庫要記名稱與授權（MediaPipe Apache-2.0、PeerJS MIT）；授權沒寫明的先看其 LICENSE 再用。
+5. 字型要確認可嵌入網頁與展演使用。
+6. 真人鏡頭：拍到的人要取得同意；不放清楚人臉與車牌；阿姆斯特丹組員的即時鏡頭先拼貼化。
+7. AI 生成圖若使用，記平台與條款，不作主視覺。
+
+## 4. 美術串新增（風格評估與造型庫 v6 更新）
+| 檔案／資料夾 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
+|---|---|---|---|---|---|---|
+| 00_docs/art-direction/avatar-update-v6/heads/ | 圖 | 美術以程式自繪 | 本專案自有 | 是 | 待定 | 頭是地標替身 |
+| 00_docs/art-direction/style-eval-v7/src/ | 程式 | 美術自寫 | 本專案自有 | 是 | 否 | 腳本會讀測試照，測試照不在 repo，無法直接重跑 |
+未放入（含授權未確認的測試照）：style-eval-v7/images 全部、avatar-update-v6 的「抵達的一刻」與「片段卡」示意圖。

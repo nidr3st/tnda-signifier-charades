@@ -1,0 +1,9 @@
+# 這些路徑的改動，一定要 @nidr3st 審核才能合併（搭配 main 的保護規則「Require review from Code Owners」）
+*                          @nidr3st
+/AGENTS.md                 @nidr3st
+/.github/                  @nidr3st
+/00_docs/proposal/spec-v6/ @nidr3st
+/00_docs/proposal/handoff-v3.md @nidr3st
+/00_docs/proposal/concept-v1/   @nidr3st
+/00_docs/proposal/archive/ @nidr3st
+/05_prototypes-archive/    @nidr3st

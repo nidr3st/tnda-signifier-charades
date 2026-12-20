@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>在地人｜事件卡</title><link rel=stylesheet href="css/ui.css">
+<div class=wrap><h1 id=h>在地人：事件卡</h1><p class=sub id=sub>等主持開始回合…</p><div class=grid id=cards></div>
+<p class=note>每回合最多 3 張；丟出後事件馬上在大螢幕場景發生，丟出的卡會變灰。事件卡內容是示意，需當地組員確認。</p></div>
+<script src="core/net.js"></script><script>
+const NM={khh:'高雄',ams:'阿姆斯特丹'},IC={rain:'rain',tram:'tram',bike:'bikerush',market:'market',bridge:'bridgeup',scooter:'scooter',queue:'queue',sun:'sun',redlight:'redlight'};
+let TYPE={};fetch('data/content.json').then(r=>r.json()).then(d=>TYPE=Object.fromEntries(Object.entries(d.events).map(([k,v])=>[k,v.type])));
+function throwCard(id){Net.send({t:'event',id});}
+(async()=>{await Net.init();Net.onState(s=>{
+ const sub=document.getElementById('sub'),c=document.getElementById('cards');
+ if(!s.city){sub.innerHTML='等主持開始回合…';c.innerHTML='';return;}
+ document.getElementById('h').innerHTML=`在地人：<span class="tag ${s.city}">${NM[s.city]}</span>`;
+ sub.innerHTML=s.phase!=='play'?'這一格收起來了。':s.open?'<span class="tag y">可丟</span> 點一張，事件馬上發生':'<span class="tag">尚未開放</span> 回合開始後約 8 秒可丟';
+ c.innerHTML=s.cards.map(k=>{const on=s.open&&!k.used;return `<div class="card ${on?'':'off'}" onclick="${on?`throwCard('${k.id}')`:''}"><img src="assets/avatar-kit/icons/events/${IC[TYPE[k.id]]||'rain'}.png"><div>${k.label}</div><div style="font-size:12px;font-weight:400">${k.used?'已丟':on?'可丟':'鎖定'}</div></div>`;}).join('');
+});})();
+</script>

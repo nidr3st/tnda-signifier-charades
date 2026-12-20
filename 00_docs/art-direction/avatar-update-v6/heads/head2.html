@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:transparent"><canvas id=c></canvas><script src=motions.js></script><script src=collage.js></script><script src=kit.js></script><script src=items.js></script><script src=head2.js></script><script>
+window.onerror=(m,s,l)=>{document.title="ERR "+m+" @"+s.split("/").pop()+":"+l};
+const rows=['old','A','B','C'],cols=[['khh',0],['khh',1],['ams',0],['ams',1]];
+const CW=180,CH=170;const cv=document.getElementById('c');const ctx=cv.getContext('2d');
+cv.width=cols.length*CW;cv.height=rows.length*CH;
+rows.forEach((rw,ri)=>cols.forEach(([city,v],ci)=>{ctx.save();ctx.translate(ci*CW+20,ri*CH+10);
+ if(rw==='old')cellDraw(ctx,'head',city,v,3);else{ctx.translate(70,126);ctx.scale(1.15,1.15);ctx.translate(-60,-104);headNew(ctx,city,rw,v,3)}ctx.restore()}));
+document.title='done';
+</script>
