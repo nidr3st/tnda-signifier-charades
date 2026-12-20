@@ -9,6 +9,8 @@
 | 00_docs/proposal/meaning-v1/、archive/*（示意圖、截圖、影片） | 圖／影片 | 本專案自製 | 本專案自有 | 是 | 否 | 示意用 |
 | 01_proto-web/demo（mp4） | 影片 | 本專案錄製 | 本專案自有 | 是 | 否 | |
 | 00_docs/research/photo-to-model/images/（3 張比較圖） | 圖 | 本專案以腳本產生；內含的示範照片為 Wikimedia Commons 的 CC0 與 CC BY 2.0（作者與頁面見 00_docs/research/photo-to-model/photo-sources.md；CC BY 2.0 的 khh3 作者 xiquinhosilva，需標示）及其深度、重建衍生圖；經 Blender 重建改作 | CC0／CC BY 2.0（標示於 photo-sources.md） | 是 | 否（研究示範） | 照片到模型流程示範 |
+| 00_docs/research/photo-to-model/delivery/input_2400.jpg | 圖（照片） | Wikimedia Commons：Amsterdam free canal photo with brick old bridge, location Reguliersgracht 01-2022（作者 Fons Heijnsbroek；頁面見 delivery/CREDIT.json） | CC0 | 是 | 否（研究示範） | 輸入照片，可自願標示作者 |
+| 00_docs/research/photo-to-model/delivery/out/（重建影片、靜幀、並排比較圖） | 影片／圖 | 由上列 CC0 照片經 Depth Anything V2 Small（Apache-2.0）深度估計與 Blender 重建、打光改作 | CC0 衍生（可自願標示 Fons Heijnsbroek） | 是 | 否（研究示範） | 未帶入 CC BY 2.0 的愛河照片 |
 | 00_docs/art-direction/timediff/（motion1–4 的 mp4 與 png／jpg） | 圖／影片 | 本專案自製概念示意：人偶與背景沿用自畫造型庫，無外部像素；參考圖未放入 repo | 本專案自有 | 是 | 否（示意） | 兩地時差視覺的方向評估 |
 | 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | |
 | 01_proto-web/assets/avatar-kit/ | 圖 | 同造型庫 | 本專案自有 | 是 | 是 | |
