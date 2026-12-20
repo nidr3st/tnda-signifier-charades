@@ -1,0 +1,297 @@
+{
+ "_說明": "座標＝部件 PNG 內像素，原點在左上。骨架關節對應：head.neck 對 neck 關節；torso.shoulderL/R 對左右肩；hipL/R 對左右髖；upperarm.top 對肩、bottom 對肘；forearm.top 對肘、wrist 對腕；hand.wrist 對腕；thigh.top 對髖、knee 對膝；shin.top 對膝、ankle 對踝；foot.ankle 對踝；hat.headCenter 對 head.center；prop.grip 對手腕。肢段用「兩端錨點連線」旋轉並沿長度縮放。",
+ "kitScale": 400,
+ "drawOrder": [
+  "shin(R)",
+  "thigh(R)",
+  "foot(R)",
+  "shin(L)",
+  "thigh(L)",
+  "foot(L)",
+  "prop(後)",
+  "torso",
+  "upperarm(L,R)",
+  "forearm(L,R)",
+  "hand(L,R)",
+  "prop(前)",
+  "head",
+  "hat"
+ ],
+ "slots": {
+  "head": {
+   "size": [
+    120,
+    120
+   ],
+   "variants": 5,
+   "anchors": {
+    "neck": [
+     60,
+     104
+    ],
+    "center": [
+     60,
+     60
+    ],
+    "radius": 44
+   }
+  },
+  "hat": {
+   "size": [
+    150,
+    110
+   ],
+   "variants": 4,
+   "anchors": {
+    "headCenter": [
+     75,
+     78
+    ]
+   }
+  },
+  "torso": {
+   "size": [
+    160,
+    180
+   ],
+   "variants": 5,
+   "anchors": {
+    "neck": [
+     80,
+     22
+    ],
+    "shoulderL": [
+     32,
+     26
+    ],
+    "shoulderR": [
+     128,
+     26
+    ],
+    "hipL": [
+     52,
+     150
+    ],
+    "hipR": [
+     108,
+     150
+    ]
+   }
+  },
+  "upperarm": {
+   "size": [
+    60,
+    100
+   ],
+   "variants": 4,
+   "anchors": {
+    "top": [
+     30,
+     18
+    ],
+    "bottom": [
+     30,
+     82
+    ]
+   }
+  },
+  "forearm": {
+   "size": [
+    56,
+    96
+   ],
+   "variants": 4,
+   "anchors": {
+    "top": [
+     28,
+     18
+    ],
+    "wrist": [
+     28,
+     78
+    ]
+   }
+  },
+  "hand": {
+   "size": [
+    50,
+    50
+   ],
+   "variants": 4,
+   "anchors": {
+    "wrist": [
+     25,
+     25
+    ]
+   }
+  },
+  "thigh": {
+   "size": [
+    70,
+    120
+   ],
+   "variants": 4,
+   "anchors": {
+    "top": [
+     35,
+     18
+    ],
+    "knee": [
+     35,
+     100
+    ]
+   }
+  },
+  "shin": {
+   "size": [
+    64,
+    120
+   ],
+   "variants": 4,
+   "anchors": {
+    "top": [
+     32,
+     16
+    ],
+    "ankle": [
+     32,
+     100
+    ]
+   }
+  },
+  "foot": {
+   "size": [
+    90,
+    60
+   ],
+   "variants": 4,
+   "anchors": {
+    "ankle": [
+     28,
+     18
+    ],
+    "toeDir": [
+     1,
+     0
+    ]
+   }
+  },
+  "prop": {
+   "size": [
+    150,
+    170
+   ],
+   "variants": 6,
+   "anchors": {
+    "grip": [
+     75,
+     60
+    ]
+   }
+  }
+ },
+ "variantNames": {
+  "khh": {
+   "head": [
+    "85大樓",
+    "港口吊車",
+    "廟宇屋頂",
+    "輕軌",
+    "榕樹"
+   ],
+   "hat": [
+    "鴨舌帽",
+    "漁夫帽",
+    "機車安全帽",
+    "黃雨帽"
+   ],
+   "torso": [
+    "粉點青上衣",
+    "青黃條紋",
+    "橘色球衣8號",
+    "藍點雨衣",
+    "藍白條紋制服"
+   ],
+   "arm": [
+    "粉黃條紋",
+    "青粉點",
+    "橘",
+    "藍點雨衣"
+   ],
+   "leg": [
+    "橘點",
+    "紫條紋",
+    "墨綠",
+    "米點"
+   ],
+   "hand": [
+    "白",
+    "膚",
+    "黑手套",
+    "黃手套"
+   ],
+   "foot": [
+    "黃球鞋",
+    "藍球鞋",
+    "粉鞋",
+    "白鞋"
+   ]
+  },
+  "ams": {
+   "head": [
+    "運河屋",
+    "橋拱",
+    "電車",
+    "單車輪",
+    "雲與海鷗"
+   ],
+   "hat": [
+    "藍白針織帽",
+    "橘鴨舌帽",
+    "紅單車安全帽",
+    "黃雨帽"
+   ],
+   "torso": [
+    "橘磚上衣",
+    "代爾夫特藍白",
+    "橘色足球衫",
+    "黃雨衣",
+    "藍白條紋"
+   ],
+   "arm": [
+    "代爾夫特",
+    "橘磚",
+    "藍白條紋",
+    "黃"
+   ],
+   "leg": [
+    "紅磚",
+    "藍",
+    "灰條紋",
+    "卡其"
+   ],
+   "hand": [
+    "白",
+    "膚",
+    "黑手套",
+    "黃手套"
+   ],
+   "foot": [
+    "藍鞋",
+    "黑鞋",
+    "黃鞋",
+    "紅鞋"
+   ]
+  },
+  "shared": {
+   "prop": [
+    "傘",
+    "麵包袋",
+    "咖啡杯",
+    "手機",
+    "背包",
+    "報紙"
+   ]
+  }
+ }
+}

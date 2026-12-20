@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""最簡區網同步伺服器（只用標準庫，免費、不租主機）。
-在 repo 根目錄執行：python3 01_proto-web/tools/server.py  → 大螢幕開 http://localhost:8000/01_proto-web/stage.html
-手機（同一個 Wi-Fi）開終端機印出的 http://<筆電IP>:8000/01_proto-web/play.html
-伺服器不懂遊戲，只幫忙轉傳：最新 state（大螢幕寫、手機讀）與訊息佇列 msg（手機寫、大螢幕讀）。"""
-import json, os, socket, sys
+"""最簡同步伺服器（只用標準庫，免費、不租主機、不買網域）。
+在 v9/ 資料夾執行：python3 tools/server.py 8790
+伺服器不懂遊戲，只轉傳：大螢幕寫 state、其他頁讀；其他頁寫 msg 佇列、大螢幕讀；
+心跳 hb（誰最近還在線）；拼貼化後的小圖 frame（只留最新一張）。"""
+import json, os, socket, sys, time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-STATE = {'state': '', 'msgs': [], 'seq': 0}
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+S = {'state': '', 'msgs': [], 'seq': 0, 'hb': {}, 'frame': '', 'fseq': 0}
 class H(SimpleHTTPRequestHandler):
     def __init__(s, *a, **k): super().__init__(*a, directory=ROOT, **k)
     def log_message(s, *a): pass
@@ -15,17 +15,23 @@ class H(SimpleHTTPRequestHandler):
     def _json(s, o, raw=False):
         b = (o if raw else json.dumps(o)).encode(); s.send_response(200); s.send_header('Content-Type', 'application/json'); s.send_header('Content-Length', str(len(b))); s.end_headers(); s.wfile.write(b)
     def do_GET(s):
-        u = urlparse(s.path)
-        if u.path == '/api/ping': return s._json({'ok': 1, 'play': f'http://{lan_ip()}:{s.server.server_port}/01_proto-web/play.html'})
-        if u.path == '/api/state': return s._json(STATE['state'] or 'null', raw=True)
+        u = urlparse(s.path); q = parse_qs(u.query)
+        if u.path == '/api/ping': return s._json({'ok': 1, 'base': f'http://{lan_ip()}:{s.server.server_port}/'})
+        if u.path == '/api/state': return s._json(S['state'] or 'null', raw=True)
         if u.path == '/api/msgs':
-            since = int(parse_qs(u.query).get('since', ['0'])[0]); return s._json({'seq': STATE['seq'], 'msgs': [m for i, m in STATE['msgs'] if i > since]})
+            since = int(q.get('since', ['0'])[0]); return s._json({'seq': S['seq'], 'msgs': [m for i, m in S['msgs'] if i > since]})
+        if u.path == '/api/hb': n = time.time(); return s._json({r: round(n - t, 2) for r, t in S['hb'].items()})
+        if u.path == '/api/frame':
+            since = int(q.get('since', ['0'])[0]); return s._json({'seq': S['fseq'], 'url': S['frame'] if S['fseq'] > since else ''})
         return super().do_GET()
     def do_POST(s):
         n = int(s.headers.get('Content-Length', 0)); body = s.rfile.read(n).decode()
-        if s.path == '/api/state': STATE['state'] = body
+        if s.path == '/api/state': S['state'] = body
+        elif s.path == '/api/frame': S['frame'] = body; S['fseq'] += 1
         elif s.path == '/api/msg':
-            STATE['seq'] += 1; STATE['msgs'].append((STATE['seq'], json.loads(body))); STATE['msgs'] = STATE['msgs'][-500:]
+            m = json.loads(body)
+            if m.get('t') == 'hb': S['hb'][m.get('role', '?')] = time.time()
+            else: S['seq'] += 1; S['msgs'].append((S['seq'], m)); S['msgs'] = S['msgs'][-500:]
         s._json({'ok': 1})
 def lan_ip():
     t = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -33,5 +39,6 @@ def lan_ip():
     except Exception: return '127.0.0.1'
     finally: t.close()
 if __name__ == '__main__':
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-    print(f'大螢幕：http://localhost:{port}/01_proto-web/stage.html\n控台  ：http://localhost:{port}/01_proto-web/host.html\n造型  ：http://localhost:{port}/01_proto-web/costume.html\n訪客  ：http://localhost:{port}/01_proto-web/visitor.html\n在地人：http://{lan_ip()}:{port}/01_proto-web/local.html\n手機  ：http://{lan_ip()}:{port}/01_proto-web/play.html'); ThreadingHTTPServer(('0.0.0.0', port), H).serve_forever()
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8790; ip = lan_ip()
+    print(f'首頁   ：http://localhost:{port}/index.html\n大螢幕 ：http://localhost:{port}/stage.html\n控台   ：http://localhost:{port}/host.html\n在地人 ：http://{ip}:{port}/local.html\n訪客   ：http://{ip}:{port}/visitor.html')
+    ThreadingHTTPServer(('0.0.0.0', port), H).serve_forever()

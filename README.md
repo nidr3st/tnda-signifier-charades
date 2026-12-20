@@ -18,11 +18,11 @@
 | 00_docs/research/ | 技術查證（網路、鏡頭、費用）、真機測項 |
 | 00_docs/flowcharts/ | v8 流程圖（依 spec-v6，現行）；v3–v7 舊玩法；method/ 畫法 |
 | 00_docs/data-sources/、art-direction/ | 資料來源；美術方向與參考圖 |
-| 01_proto-web/ | 網頁原型 v8（舊玩法，技術底子）＋示意影片 |
+| 01_proto-web/ | 網頁原型 v9（依 spec-v6；埠 8790） |
 | 02_gesture-bank/ | 舊比手畫腳題庫（舊玩法） |
 | 03_collage-render/ | 拼貼渲染程式與造型庫 avatar-kit/ |
 | 04_tools/ | 輔助腳本（待放） |
-| 05_prototypes-archive/ | 舊版原型 v1–v7、concept-ab、事件卡題庫（舊玩法，僅供參考） |
+| 05_prototypes-archive/ | 舊版原型 v1–v8、concept-ab、事件卡題庫（舊玩法，僅供參考） |
 
 ## 3. 執行方式
-在 repo 根目錄 `python3 01_proto-web/tools/server.py 8769`，細節見 AGENTS.md 第 5 節。新版原型尚未開工。
+在 repo 根目錄 `python3 01_proto-web/tools/server.py 8790`，細節見 AGENTS.md 第 5 節。

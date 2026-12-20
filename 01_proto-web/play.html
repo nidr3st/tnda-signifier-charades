@@ -1,15 +1,83 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>全場｜貼紙</title><link rel=stylesheet href="css/ui.css">
-<div class=wrap><h1>全場：送一張貼紙</h1><p class=sub id=sub>等回合開始…</p><div class=grid id=g></div>
-<p class=note>貼紙是這座城市的荒謬亂入，會直接出現在大螢幕。每人每回合 1 張，不計分。</p></div>
-<script src="core/net.js"></script><script>
-const K=[['umbrella','傘'],['wind','風'],['crowd','人潮'],['dragon','小龍'],['tulip','鬱金香'],['coffee','咖啡']];
-let pid=localStorage.getItem('v8pid');if(!pid){pid='p'+Math.random().toString(36).slice(2,8);localStorage.setItem('v8pid',pid);}
-let sent=null,round=-1;
-function go(k){Net.send({t:'sticker',kind:k,pid});sent=k;draw(window.S||{});}
-function draw(s){window.S=s;const g=document.getElementById('g'),sub=document.getElementById('sub');
- if(s.round3!==round){round=s.round3;sent=null;}
- const mine=s.stkBy&&s.stkBy[pid]||sent,play=s.phase==='play';
- sub.innerHTML=!s.city?'等主持開始…':!play?'這一格收起來了，等下一回合':mine?'<span class="tag">已送出</span> 下回合再來':'<span class="tag y">可送</span> 點一張';
- g.innerHTML=K.map(([k,n])=>{const on=play&&!mine;return `<div class="card ${on?'':'off'}" onclick="${on?`go('${k}')`:''}" style="${mine===k?'border-color:#2a7d46;opacity:1;filter:none':''}"><img src="assets/avatar-kit/stickers/${k}.png"><div style="font-size:22px">${n}</div></div>`;}).join('');}
-(async()=>{await Net.init();draw({});Net.onState(draw);})();
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>組員手機｜雙城一天 v9</title><link rel=stylesheet href="css/ui.css">
+<div class=wrap id=app>
+ <h1 id=h>組員手機</h1><div id=tags></div><p class=sub id=sub>連線中…</p>
+ <div id=body></div>
+ <div id=walkBox style="display:none;position:sticky;bottom:0;background:#14121fee;padding-top:6px"><button class="btn khh" id=walkBtn ontouchstart="walkDown(event)" ontouchend="walkUp(event)" ontouchcancel="walkUp(event)" onmousedown="walkDown(event)" onmouseup="walkUp(event)">按住：走</button><button class="btn" id=putBtn onclick="putDown()">放下牌</button></div>
+ <div id=camBox style="display:none"><h2 id=camT></h2><canvas class=pv id=pv width=320 height=180></canvas><video id=v playsinline muted style="position:absolute;opacity:0;width:2px;height:2px;pointer-events:none"></video>
+  <button class="btn khh" id=camBtn onclick="startCam()">開鏡頭</button><p class=note id=camMsg></p></div>
+ <p class=note id=foot></p>
+</div>
+<script src="core/net.js"></script><script src="core/skeleton.js"></script><script src="core/collagecam.js"></script>
+<script type="module">
+import { PoseLandmarker, FilesetResolver } from './vendor/mp/vision_bundle.mjs';
+const $ = id => document.getElementById(id), Qs = new URLSearchParams(location.search), CITY = { khh: '高雄', ams: '阿姆斯特丹' };
+let me = Qs.get('me'), S = null, D = null, role = null, walkHeld = false, camMode = null, pl = null, ccam = null, live = null, hist = [];
+const IC = { stk: n => `assets/avatar-kit/stickers/${n}.png`, ic: n => `assets/avatar-kit/icons/events/${n}.png` };
+const imgOf = s => { const [k, n] = s.split(':'); return IC[k](n); };
+const BONE = [['neck','shL'],['neck','shR'],['shL','elL'],['elL','wrL'],['shR','elR'],['elR','wrR'],['neck','head'],['shL','hipL'],['shR','hipR'],['hipL','hipR'],['hipL','knL'],['knL','anL'],['hipR','knR'],['knR','anR']];
+function chooser() { $('h').textContent = '你是哪一位組員？'; $('sub').textContent = '選一次，手機會記住（可在網址加 ?me=khh 或 ?me=ams）'; $('body').innerHTML = `<button class="btn khh" onclick="location.search='?me=khh'">高雄組員</button><button class="btn ams" onclick="location.search='?me=ams'">阿姆斯特丹組員</button>`; }
+const send = m => Net.send(Object.assign({ role }, m));
+window.pickCard = id => { send({ t: 'pick', role, id }); S.__opt = id; render(S); };
+window.readyToggle = () => { const on = !(S.ready && S.ready[me]); Net.send({ t: 'ready', role: me, on }); S.ready = Object.assign({}, S.ready, { [me]: on }); render(S); };
+window.unpickCard = () => send({ t: 'unpick', role });
+window.putDown = () => { Net.send({ t: 'vin', walk: false, put: true }); setTimeout(() => Net.send({ t: 'vin', walk: false, put: false }), 800); };
+function setWalk(v) { walkHeld = v; Net.send({ t: 'vin', walk: v, put: false }); }
+window.walkDown = e => { e.preventDefault(); setWalk(true); }; window.walkUp = e => { e.preventDefault(); setWalk(false); };
+addEventListener('mouseup', () => { if (walkHeld) setWalk(false); }); addEventListener('touchend', () => { if (walkHeld) setWalk(false); });
+setInterval(() => { if (role === 'visitor' && walkHeld) Net.send({ t: 'vin', walk: true, put: false }); }, 1000);
+function render(s) {
+  S = s; if (!me) return; $('h').innerHTML = `<span class="tag ${me}">${CITY[me]}組員</span>`;
+  const ph = s.phase;
+  $('walkBox').style.display = 'none'; if (ph === 'lobby') { role = null; $('sub').textContent = '等大螢幕開始。（預設狀態）'; $('body').innerHTML = `<p class=sub>1. 選造型（可略，預設第 1 款）　2. 按「準備好」　3. 大螢幕「下一步」開始。</p><a class='btn ghost' href='costume.html'>選造型</a><button class='btn ${s.ready && s.ready[me] ? 'ok' : me}' onclick="readyToggle()">${s.ready && s.ready[me] ? '準備好了 ✓（再按取消）' : '準備好'}</button>`; $('camBox').style.display = 'none'; return; }
+  if (ph === 'swap') { role = null; $('sub').textContent = '換邊中：下一邊你的角色會對調。'; $('body').innerHTML = ''; $('camBox').style.display = 'none'; return; }
+  if (ph === 'end') { role = null; $('sub').textContent = '兩張海報完成了。共同進度 ' + s.progress + '/' + s.total + ' 格。'; $('body').innerHTML = ''; $('camBox').style.display = 'none'; return; }
+  role = s.city === me ? 'local' : 'visitor';
+  $('tags').innerHTML = `<span class="tag ${role === 'local' ? me : s.city}">${role === 'local' ? '在地人（你在家鄉放牌）' : '訪客（你去' + CITY[s.city] + '）'}</span>` + (S.forcePre ? '<span class="tag red">主持已切預錄</span>' : '');
+  if (ph === 'arrival') return arrival(s);
+  $('sub').innerHTML = `第 ${s.cell + 1}/${s.nCells} 段・${s.tod}｜${s.task}<br><span style="color:#8d88a8">共同進度 ${s.progress}/${s.total} 格</span>`;
+  $('camBox').style.display = role === 'visitor' ? 'block' : 'none'; $('camT').textContent = '（選用）鏡頭：原地踏步＝走、舉右手＝放下'; if (role === 'visitor') $('camBtn').textContent = camMode ? '鏡頭運作中（只傳關節數值）' : '開鏡頭（MediaPipe，本機運算）';
+  $('walkBox').style.display = role === 'visitor' ? 'block' : 'none';
+  const hand = role === 'local' ? s.lhand : s.vhand, mine = role === 'local' ? s.lpick : s.vpick, locked = s.revealed || s.done, placed = role === 'local' ? !!s.lpick : s.vplaced;
+  const cards = hand.map(c => `<div class="card ${mine === c.id ? 'sel' : ''} ${locked || (role === 'visitor' && s.vplaced) ? 'off' : ''}" onclick="${locked || (role === 'visitor' && s.vplaced) ? '' : `pickCard('${c.id}')`}"><img src="${imgOf(c.img)}"><div>${c.label}</div><small>${c.type}・${CITY[role === 'local' ? s.city : s.visitor]}組員的選擇</small></div>`).join('');
+  let h = '';
+  if (role === 'local') {
+    h += `<ul class=steps><li class="${s.lpick ? 'done' : 'now'}">① 選一張牌放進格子（對方看不到）${s.lpick ? ' ✓' : ''}</li><li class="${s.revealed ? 'done' : s.lpick ? 'now' : ''}">② 等訪客走到目的地放牌 → 兩張一起翻開</li></ul>`;
+    h += `<div class=grid>${cards}</div>`; if (s.lpick && !locked) h += `<button class="btn ghost small" onclick="unpickCard()">收回這張牌，重選</button>`;
+  } else {
+    h += `<ul class=steps><li class="${s.vpick ? 'done' : 'now'}">① 選一張你這邊的牌${s.vpick ? ' ✓' : ''}</li><li class="${s.reached ? 'done' : s.vpick ? 'now' : ''}">② 按住「走」，走到目的地（${s.goal}）${s.reached ? ' ✓' : ''}</li><li class="${s.vplaced ? 'done' : s.reached ? 'now' : ''}">③ 放下牌${s.vplaced ? ' ✓' : ''}</li></ul>`;
+    h += `<div class=grid>${cards}</div>`;
+    $('walkBtn').disabled = !!(s.reached || locked); $('putBtn').disabled = !(s.reached && s.vpick && !s.vplaced);
+    if ((s.vpick || s.vplaced) && !locked) h += `<button class="btn ghost small" onclick="unpickCard()">收回牌，重選</button>`;
+  }
+  if (locked) h += `<p class=sub>牌翻開了。${s.done ? '這一格補滿，等下一段。' : ''} 搭哪兩張沒有標準答案。</p>`;
+  $('body').innerHTML = h; $('foot').textContent = '牌的內容是佔位，待組員決定；沒有分數、沒有對錯。';
+}
+function arrival(s) {
+  $('camBox').style.display = role === 'local' ? 'block' : 'none'; $('walkBox').style.display = 'none'; $('body').innerHTML = role === 'local' ? `<button class='btn ${me}' ${s.tore ? 'disabled' : ''} onclick="nowBtn()">${s.tore ? '已按「現在」✓' : '現在：開鏡頭走進畫面'}</button>` : '';
+  if (role === 'local') { $('sub').textContent = '抵達的一刻：開鏡頭，畫面先在你的手機拼貼化，才傳出去（原始影像不離開手機）。'; $('camT').textContent = '拼貼化預覽（這就是對方會看到的）'; $('camBtn').textContent = camMode === 'collage' ? '鏡頭運作中（傳送拼貼化小圖）' : '開鏡頭'; }
+  else $('sub').textContent = '抵達的一刻：看大螢幕。你的化身會疊進對岸畫面。';
+}
+window.nowBtn = async () => { Net.send({ t: 'now' }); if (!camMode) await startCam(); };
+window.startCam = async () => {
+  try {
+    if (role === 'local') {
+      $('camMsg').textContent = '開啟鏡頭…'; const v = $('v'); v.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: 640, height: 480 } }); await v.play(); ccam = CollageCam.create(v); camMode = 'collage'; $('camMsg').textContent = '運作中。無法開鏡頭時，大螢幕自動改播預錄示意。'; collageLoop(); render(S);
+    } else {
+      $('camMsg').textContent = '載入模型…'; const fs = await FilesetResolver.forVisionTasks('./vendor/mp/wasm'); pl = await PoseLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: './vendor/mp/pose_lite.task' }, runningMode: 'VIDEO', numPoses: 1 });
+      const v = $('v'); v.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } }); await v.play(); camMode = 'pose'; $('camMsg').textContent = '鏡頭運作中（本機）。失敗會自動回按鈕／預錄。'; poseLoop(); render(S);
+    }
+  } catch (e) { camMode = null; $('camMsg').textContent = '鏡頭不可用（' + e.message + '）→ 大螢幕改播預錄；訪客仍可用按鈕。注意：手機要 https 或 localhost 才能開鏡頭。'; }
+};
+let lastF = 0;
+function collageLoop() { if (camMode !== 'collage') return; const o = ccam.frame(); $('pv').getContext('2d').drawImage(o, 0, 0); if (S && S.phase === 'arrival' && performance.now() - lastF > 200) { lastF = performance.now(); Net.sendFrame(o.toDataURL('image/jpeg', .55)); } requestAnimationFrame(collageLoop); }
+let lastSend = 0, lastSeen = performance.now();
+function poseLoop() { if (camMode !== 'pose') return; const v = $('v'), r = pl.detectForVideo(v, performance.now()), c = $('pv').getContext('2d'); c.fillStyle = '#1d1d22'; c.fillRect(0, 0, 320, 180);
+  if (!r.landmarks[0]) { if (performance.now() - lastSeen > 2000) $('camMsg').textContent = '認不到人：請站進框裡（或改用上面的按鈕，一樣能玩）'; } else { lastSeen = performance.now(); const j = Skel.fromLandmarks(r.landmarks[0], v.videoWidth / v.videoHeight); if (!live) live = j; else for (const n in j) live[n] = [live[n][0] * .6 + j[n][0] * .4, live[n][1] * .6 + j[n][1] * .4];
+    hist.push(Math.abs(live.anL[1] - live.anR[1])); if (hist.length > 8) hist.shift(); const walk = hist.length > 5 && (Math.max(...hist) - Math.min(...hist)) > .05, grab = live.wrR[1] < live.head[1];
+    c.strokeStyle = '#4ef0a0'; c.lineWidth = 3; BONE.forEach(([a, b]) => { c.beginPath(); c.moveTo(160 + live[a][0] * 260, 100 + live[a][1] * 260); c.lineTo(160 + live[b][0] * 260, 100 + live[b][1] * 260); c.stroke(); });
+    if (performance.now() - lastSend > 120) { lastSend = performance.now(); Net.send({ t: 'pose', p: Skel.pack(live).map(x => +x.toFixed(2)), w: walk, g: grab }); } }
+  requestAnimationFrame(poseLoop); }
+(async () => {
+  if (!me) { chooser(); return; } await Net.init(); D = 1; Net.hb(me); Net.onState(render); $('foot').textContent = '連線：' + (Net.mode === 'http' ? '區網伺服器' : '同瀏覽器單機（BroadcastChannel）');
+})();
 </script>
