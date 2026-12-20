@@ -35,7 +35,7 @@
 |---|---|
 | 規格 spec-v6、交接單 handoff-v3、概念錨點、示意圖、技術查證 | 新版（12/21） |
 | 流程圖 | **v8（依 spec-v6，現行）：`00_docs/flowcharts/v8/index.html` 與 `flow-script.md`**；v3–v7 是舊玩法，只當畫法範本 |
-| 網頁原型 `01_proto-web/`（v9） | 新版，依 spec-v6；Chrome 桌機測過，真手機、真鏡頭、跨國連線都沒測 |
+| 網頁原型 `01_proto-web/`（v10：含 PeerJS 連線，額度與待辦見 `00_docs/research/network-quota.md`） | 新版，依 spec-v6；Chrome 桌機測過，真手機、真鏡頭、跨國連線都沒測 |
 | 造型庫 `03_collage-render/avatar-kit/` | 大致可用；頭是地標替身，不是人臉，待美術決定 |
 | 題庫 | 比手畫腳題庫（02_gesture-bank）與事件卡題庫（05_prototypes-archive/visitor-bank-v1-event-cards）都是舊玩法，不要用 |
 
