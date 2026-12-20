@@ -36,6 +36,10 @@ input{font-size:16px;padding:8px;width:90px}
 <div class="ovw" style="position:relative;display:inline-block"><button type="button" style="margin:0;pointer-events:none">放牌（D）</button><input type="checkbox" switch id="ovsw" class="ovsw" style="position:absolute;left:0;top:0;width:100%;height:100%;opacity:.02;margin:0;cursor:pointer"></div>
 <span id="dcount"></span>
 <div>有感覺嗎？<button class="g" onclick="hans('D','有感')">有</button><button class="g" onclick="hans('D','沒感覺')">沒有</button>　按住不放再放開，震動在「按下」還是「放開」：<button class="g" onclick="hans('Dwhen','按下時')">按下</button><button class="g" onclick="hans('Dwhen','放開時')">放開</button></div>
+<h3 style="font-size:14px;margin:8px 0 2px">D2 另一種蓋法：按鈕上蓋一張透明「標籤」，連到畫面外的共用真開關（開源庫 tappt 在 iOS 26.5 以上採用的做法）</h3>
+<div style="position:relative;display:inline-block"><button type="button" style="margin:0;pointer-events:none" id="d2btn">放牌（D2）</button><label for="hsw" style="position:absolute;left:0;top:0;width:100%;height:100%;display:block"></label></div>
+<span id="d2count"></span>
+<div>有感覺嗎？<button class="g" onclick="hans('D2','有感')">有</button><button class="g" onclick="hans('D2','沒感覺')">沒有</button></div>
 <h3 style="font-size:14px;margin:8px 0 2px">E 放大的原生開關（直接當「滑動放牌」介面；大小用字級放大）</h3>
 <label style="font-size:44px;display:inline-block;line-height:1"><input type="checkbox" switch id="bigsw" style="font-size:44px"></label>
 <div>有感覺嗎？<button class="g" onclick="hans('E','有感')">有</button><button class="g" onclick="hans('E','沒感覺')">沒有</button>　開關大小合適嗎？<button class="g" onclick="hans('Esize','夠大')">夠大</button><button class="g" onclick="hans('Esize','太小')">太小</button></div>
@@ -94,7 +98,7 @@ const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform===
 R.haptic={isIOS,hasVibrate:typeof navigator.vibrate==='function'};
 $('henv').textContent=(isIOS?'iOS（用 switch 觸覺）':'非 iOS')+'；navigator.vibrate：'+(R.haptic.hasVibrate?'有':'沒有');
 const hl=document.createElement('label');hl.style.cssText='position:fixed;left:0;top:0;width:44px;height:44px;opacity:.01;pointer-events:none;z-index:-1';
-const hi=document.createElement('input');hi.type='checkbox';hi.setAttribute('switch','');hl.appendChild(hi);document.body.appendChild(hl);
+const hi=document.createElement('input');hi.type='checkbox';hi.id='hsw';hi.setAttribute('switch','');hl.appendChild(hi);document.body.appendChild(hl);
 let hlog=[];
 function hlogf(s){hlog.push(s);if(hlog.length>8)hlog.shift();$('vibo').textContent=hlog.join('\n');}
 // pattern = [震,停,震,停,...] 毫秒；Android 直接 vibrate；iOS 用一串 label.click()，震的段每段點一次
@@ -110,6 +114,7 @@ function hans(k,v){R.haptic['ans_'+k]=v;upd()}
 
 (function(){const o=$('ovsw'),b=$('bigsw');let n=0;
  o.addEventListener('change',()=>{n++;$('dcount').textContent='已觸發 '+n+' 次';R.haptic.overlayChanged=n;setTimeout(()=>{o.checked=false},150);upd()});
+ hi.addEventListener('change',()=>{R.haptic.sharedSwitchChanged=(R.haptic.sharedSwitchChanged||0)+1;$('d2count').textContent=' 已觸發 '+R.haptic.sharedSwitchChanged+' 次（含程式點擊）';setTimeout(()=>{hi.checked=false},150);upd()});
  b.addEventListener('change',()=>{R.haptic.bigChanged=(R.haptic.bigChanged||0)+1;upd()})})();
 /* 頁面在背景／卡住的記錄（判斷網路數字異常是不是手機自己暫停）*/
 R.vis={hiddenCount:0,hiddenMsTotal:0,maxTimerGapMs:0};
