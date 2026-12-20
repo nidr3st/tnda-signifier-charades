@@ -16,7 +16,7 @@
 | ExpressTURN | 備選，非必要 | — | 另一家免費中繼（1000 GB/月） | 免費方案確認只有 3478 埠，校園網常擋 | 不影響 |
 
 ## Metered 註冊與設定步驟
-使用者 12/20 已註冊並建好 App（方案頁：Free Trial · Global 500 MB）。**取得憑證的手機逐步說明與額度預算見 [metered-setup-steps.md](metered-setup-steps.md)**；使用者的方案頁寫明每月 500 MB、到上限即停、不扣款。以下為通則：
+使用者 12/20 已註冊並建好 App（方案頁：Free Trial · Global 500 MB）。**取得憑證的手機逐步說明與額度預算見 [metered-setup-steps.md](metered-setup-steps.md)**；使用者的方案頁寫明每月 500 MB、到上限即停、不扣款。**注意：後台 Overview 另顯示 50 GB 與 Top-up balance $30（未驗證）；不要按 Add funds、Auto-reload 保持關閉，預算仍以 500 MB 計，驗證辦法見 metered-setup-steps.md。** 以下為通則：
 1. 用自己的信箱到 Metered 官網註冊免費方案（不需信用卡；若要求信用卡就停手，先回報使用者）。
 2. 在後台建立 TURN 憑證，**記下後台顯示的每月額度**（第一次註冊後請把數字回報給使用者，更新 `network-quota.md`）。
 3. 打開 `nettest.html`，貼上 TURN 設定（「再加一組」按鈕可放多組備援）。它只存在這台瀏覽器。

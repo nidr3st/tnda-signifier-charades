@@ -9,6 +9,12 @@
 - 無 SLA＝偶爾不穩不賠償，所以仍要保留備援與 `preflight.html`。
 - 每月重置的具體日期後台應有顯示，沒看過，請順手記下。
 
+### 後台顯示與方案頁不一致（12/20 發現，**未驗證**）
+使用者後台 Overview 的 TURN Server 卡片顯示「QUOTA REMAINING 50 GB，0% of 50 GB used」，頂端另有「Top-up balance $30.00 · awaiting first usage · Auto-reload disabled」與「Add funds」按鈕。方案頁卻寫 Free 每月 500 MB。**兩者哪個才是實際上限，我無法由畫面判定**（可能是後台預設／促銷額度、預付餘額換算，或方案頁文案未更新；都只是猜測）。
+- **預算一律用 500 MB 保守計**，50 GB 當「顯示、未驗證」。
+- **不要按 Add funds，Auto-reload 保持 disabled**，避免誤花錢；也不要在這個帳號綁信用卡。
+- **驗證辦法（花不到 2 MB）**：① 建好憑證、貼進 `nettest.html` 後，勾「強制只走中繼」跑一次約 1 分鐘（約 0.5–1 MB）；② 回後台 Overview 按 Refresh，記下 QUOTA REMAINING 與「used」百分比（用量條）；③ 看用掉的 MB 對應的百分比：用掉約 1 MB 後，若顯示 0.002% of 50 GB 就是 50 GB 上限，若顯示約 0.2% of 500 MB 就是 500 MB；④ 把這張截圖（遮住 Key）給我；⑤ 同時打開 Read TURN docs 與方案頁的 FAQ／Billing 文字，找「free」「top-up」「credit」說明。若上限仍不明，**就當 500 MB**，並在 1/6 前請 Metered 客服（後台右下角聊天）詢問：「免費方案實際月上限是 500 MB 還是 50 GB？Top-up balance $30 是什麼？會自動扣款嗎？」
+
 ## 二、額度預算（每月 500 MB）
 | 項目 | 估計 | 說明 |
 |---|---|---|
@@ -24,7 +30,7 @@
 ## 三、取得憑證（只放進瀏覽器）
 1. **選方案**：方案頁第一列「Free Trial · Global 500 MB」按 Select。若要求輸入信用卡就停手回報。
 1b. **出現「What are you building?」問卷頁（Realtime Messaging · Get started）**：這是即時訊息功能的開通頁，我們用不到（連線資料走 PeerJS，不走它）。**不要按「Enable Realtime Messaging」，直接離開這頁**回後台首頁；若一定要選才能離開，選「Multiplayer game」。不需信用卡。免費方案本來就含少量 Realtime Messaging 額度，不開不影響。
-2. **找 App 名稱與 API Key，以及 TURN 頁**：離開問卷後回後台，App 頁面可找到名稱與 API Key；TURN 憑證的頁面在 App 內的 TURN（Credentials／TURN Server）相關選單。**我沒登入看過，實際位置未驗證**，找不到請截圖左側選單（遮住 Key）傳我，我更新圖與文件。
+2. **到 TURN Server 卡片建立憑證**（使用者 12/20 截圖確認位置）：離開問卷回後台 Overview，往下找「TURN Server」卡片（狀態 READY），按橘色 **Create your first credential**。建立後頁面會顯示憑證／API Key，**建立畫面的實際欄位我沒看過**，卡住請截圖（遮住 Key）給我。
 3. **取得憑證**：官方文件記載憑證端點為 `https://App名稱.metered.live/api/v1/turn/credentials?apiKey=你的Key`，回傳 `iceServers` 陣列（來源：Metered Open Relay 頁，12/20 查）。在手機瀏覽器開這個網址，畫面會是一長串 `[{...}]`，全選拷貝。**不要截圖、不要貼聊天。** 若後台直接顯示「新增憑證（username／password）」也可使用，格式見下。
 4. **貼進測試頁**：開 `nettest.html`（同一支裝置）→ 貼進「TURN 設定」大框 → 「儲存 TURN 設定並重新載入」。`nettest.html` 能吃整段陣列、`{iceServers:[…]}` 或單一物件。若是 username／password：`[{"urls":["turn:主機:80","turn:主機:443?transport=tcp","turns:主機:443?transport=tcp"],"username":"…","credential":"…"}]`（主機名稱以後台為準）。
 5. **驗證**：TURN 清單該組要顯示「可用」。每個要走中繼的裝置（大螢幕電腦、阿姆斯特丹手機）都要各做一次。
