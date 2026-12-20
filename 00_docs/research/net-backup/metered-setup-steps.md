@@ -32,7 +32,7 @@
 1b. **出現「What are you building?」問卷頁（Realtime Messaging · Get started）**：這是即時訊息功能的開通頁，我們用不到（連線資料走 PeerJS，不走它）。**不要按「Enable Realtime Messaging」，直接離開這頁**回後台首頁；若一定要選才能離開，選「Multiplayer game」。不需信用卡。免費方案本來就含少量 Realtime Messaging 額度，不開不影響。
 2. **到 TURN Server 卡片建立憑證**（使用者 12/20 截圖確認位置）：離開問卷回後台 Overview，往下找「TURN Server」卡片（狀態 READY），按橘色 **Create your first credential**。建立後頁面會顯示憑證／API Key，**建立畫面的實際欄位我沒看過**，卡住請截圖（遮住 Key）給我。
 3. **取得憑證**：官方文件記載憑證端點為 `https://App名稱.metered.live/api/v1/turn/credentials?apiKey=你的Key`，回傳 `iceServers` 陣列（來源：Metered Open Relay 頁，12/20 查）。在手機瀏覽器開這個網址，畫面會是一長串 `[{...}]`，全選拷貝。**不要截圖、不要貼聊天。** 若後台直接顯示「新增憑證（username／password）」也可使用，格式見下。
-4. **貼進測試頁**：開 `nettest.html`（同一支裝置）→ 貼進「TURN 設定」大框 → 「儲存 TURN 設定並重新載入」。`nettest.html` 能吃整段陣列、`{iceServers:[…]}`、單一物件，**也能直接吃 Metered 給的 `const iceServers = [ … ];` 整段（含沒加引號的欄位名）**，stun 那組會自動略過。若是 username／password：`[{"urls":["turn:主機:80","turn:主機:443?transport=tcp","turns:主機:443?transport=tcp"],"username":"…","credential":"…"}]`（主機名稱以後台為準）。
+4. **貼進測試頁**：開 `nettest.html`（同一支裝置）→ 貼進「TURN 設定」大框 → 「儲存 TURN 設定並重新載入」。`nettest.html` 能吃整段陣列、`{iceServers:[…]}`、單一物件，**也能直接吃 Metered 給的 `const iceServers = [ … ];` 或 `var myPeerConnection = new RTCPeerConnection({ iceServers: [ … ], });` 整段（含沒加引號的欄位名、註解）**，整段貼進去就可以，stun 那組會自動略過。若是 username／password：`[{"urls":["turn:主機:80","turn:主機:443?transport=tcp","turns:主機:443?transport=tcp"],"username":"…","credential":"…"}]`（主機名稱以後台為準）。
 5. **驗證**：TURN 清單該組要顯示「可用」。每個要走中繼的裝置（大螢幕電腦、阿姆斯特丹手機）都要各做一次。
 6. 給組員：不要把憑證貼聊天。若要讓對方手機免貼，用 `nettest.html` 的「產生含 TURN 設定的連結」，**只用你與該組員的私訊單獨傳，用完請對方刪除訊息**；懷疑外洩就到 Metered 後台重設憑證，再更新所有裝置。
 
