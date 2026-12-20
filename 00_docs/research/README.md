@@ -3,6 +3,7 @@
 |---|---|---|
 | **network-quota.md** | 連線用了哪些服務、TURN 額度與硬上限、評圖前要確認什麼 | **評圖前必看** |
 | **testing.md** | 組員一頁測試手冊＋1/13 壓力測試計畫與預跑結果 | 要測連線時 |
+| **net-backup/** | 跨國備案（五道門）、還需要的帳號（accounts-and-setup.md）、跨國實測計畫 | 準備 1/13 壓測與 1/14 展演、交接帳號時 |
 | phone-capabilities-check.md | iPhone／Android 的震動、傾斜、音訊、拖曳同步查證 | 做手機互動前 |
 | demo-tech-verification.md | 展演技術不確定項（iPhone 跑 MediaPipe、鏡頭、連線） | 評估鏡頭與骨架時 |
 | live-camera-collage-and-cost.md | 即時鏡頭拼貼化、兩地連線、費用與金鑰（要不要買網域／主機） | 談成本與即時鏡頭時 |

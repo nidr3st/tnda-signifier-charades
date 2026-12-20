@@ -44,3 +44,9 @@
 - `nettest.html` 會逐組檢查 TURN（可用／過期或額度用完），可用「再加一組」放多個備援。
 - 壓力測試：`stresstest.html`（手動，見 `00_docs/research/testing.md`）、`04_tools/stress_p2p.js`（自動，本機）。
 - 組員一頁手冊：`00_docs/research/testing.md`。
+
+## 七、備援通道與展演前自測（12/20 加）
+- 直連與中繼都失敗時（初連 12 秒、斷線後 8 秒），手機頁自動改走「主持電腦備援通道」：大螢幕電腦跑 `tools/server.py`，手機網址帶 `fb=電腦或隧道網址`；此通道不耗任何中繼額度，狀態列顯示「已連上・備援通道」。跨國要靠 Cloudflare Quick Tunnel／Tailscale Funnel 取得公開網址（**尚未真實跨國實測**）。
+- 流量減量：狀態 100 ms 節流＋只送變動；走中繼時影格約 3 張/秒、畫質降低。本機實測約省 12 倍。
+- `preflight.html`：展演前 30 分鐘一鍵自測（裝置、總機、NAT、各組 TURN、備援通道、可選連連看），給綠／黃／紅判讀與可複製回報。
+- 完整說明與跨國實測步驟：`00_docs/research/net-backup/`。
