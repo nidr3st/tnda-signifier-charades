@@ -64,11 +64,10 @@ python3 01_proto-web/tools/server.py 8790
 - 警示條只在 host.html 主持控台出現；大螢幕與手機不放。
 - 帶著的物件：下一段在地人牌堆多一張加牌（判斷規則為佔位，見 stage.html 的 decideCarry，可替換）。
 - 測試與錄影腳本在 04_tools/proto-tests/（Playwright）；tools/demo-frame.html 為三視窗錄影框。
-- `phone-check.html`：手機功能體檢頁（震動、傾斜、拖曳、音訊），說明見 `00_docs/research/phone-capabilities-check.md`。
 - v10 的連線部分已併入本資料夾（NETWORK.md、nettest.html）；舊 v10 資料夾已刪，可從 git 歷史還原。
 
 ## 測試用小頁（tech/）
 | 頁面 | 用途 |
 |---|---|
-| `tech/phone-check/index.html` | 手機功能體檢：震動／觸覺（Android vibrate、iPhone switch 做法）、傾斜、聲音、兩支手機拖曳同步；按「複製回報」貼回。報告見 `00_docs/research/phone-capabilities-check.md` |
+| `tech/phone-check/index.html` | 手機功能體檢：震動／觸覺（Android vibrate、iPhone 真開關、透明開關蓋按鈕）、背景暫停記錄、傾斜、聲音、兩支手機拖曳同步；按「複製回報」貼回。報告見 `00_docs/research/phone-capabilities-check.md` |
 | `tech/sound-v1/index.html` | 聲音小樣試聽（試作，非定案）：牌、提示、環境聲、遠近測試；合成與自審程式在 `04_tools/sound-v1/` |
