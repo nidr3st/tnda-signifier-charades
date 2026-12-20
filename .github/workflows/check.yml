@@ -12,6 +12,8 @@ jobs:
           fetch-depth: 0
       - name: 受保護檔案檢查
         run: python3 04_tools/check_protected.py "origin/${{ github.base_ref }}"
+      - name: 放檔位置檢查（規則見 00_docs/FILING-RULES.md；錯誤才擋，提醒不擋）
+        run: python3 04_tools/check_layout.py "origin/${{ github.base_ref }}"
       - name: 簡單的密鑰掃描
         run: |
           if git diff "origin/${{ github.base_ref }}...HEAD" -U0 | grep -E '^\+' | grep -E "(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{30,}|BEGIN (RSA |EC )?PRIVATE KEY|api[_-]?key *[:=] *['\"][^'\"]{12,})"; then
