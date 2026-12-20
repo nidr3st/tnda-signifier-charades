@@ -1,143 +1,184 @@
 {
  "meta": {
-  "fake": true,
-  "note": "全部內容為假設，需兩邊組員確認（spec-v5 第 7 節）"
+  "placeholder": true,
+  "note": "【待定／佔位】每格任務、牌的內容、「為什麼這樣放」，全部是示意；規格 v6 寫明待組員決定。牌不是已查證的城市事實。"
  },
- "roundSec": 35,
- "playFrom": 5,
- "cardWindow": [
-  8,
-  30
- ],
- "rounds": [
+ "sides": [
   {
+   "id": "A",
    "city": "ams",
-   "visitor": "khh",
-   "tod": "早上",
-   "goal": "08:30 前走到橋邊拿咖啡",
-   "cards": [
-    "ams_rain",
-    "ams_tram",
-    "ams_bike"
-   ],
-   "goalLabel": "咖啡",
-   "prop": 3
+   "visitor": "khh"
   },
   {
+   "id": "B",
    "city": "khh",
-   "visitor": "ams",
+   "visitor": "ams"
+  }
+ ],
+ "cells": [
+  {
+   "tod": "早晨",
+   "tint": "早上"
+  },
+  {
    "tod": "中午",
-   "goal": "12:00 前走到早餐店買蛋餅",
-   "cards": [
-    "khh_rain",
-    "khh_scooter",
-    "khh_sun"
-   ],
-   "goalLabel": "蛋餅",
-   "prop": 2
+   "tint": "中午"
   },
   {
-   "city": "ams",
-   "visitor": "khh",
-   "tod": "晚上",
-   "goal": "19:00 前走到橋邊再拿一杯咖啡",
-   "cards": [
-    "ams_market",
-    "ams_bridge",
-    "ams_tram"
-   ],
-   "goalLabel": "晚餐",
-   "prop": 3
+   "tod": "傍晚",
+   "tint": "晚上"
+  },
+  {
+   "tod": "第四段（試：半夜）",
+   "tint": "半夜"
   }
  ],
- "events": {
-  "ams_rain": {
-   "type": "rain",
-   "label": "下雨了",
-   "title": "撐傘遇見穿雨衣的人",
-   "dur": 14
-  },
-  "ams_tram": {
-   "type": "tram",
-   "label": "電車來了",
-   "title": "等一輛電車的早晨",
-   "dur": 7
-  },
-  "ams_bike": {
-   "type": "bike",
-   "label": "腳踏車衝來",
-   "title": "被腳踏車擦身而過",
-   "dur": 4
-  },
-  "ams_market": {
-   "type": "market",
-   "label": "市集開張",
-   "title": "擠進突然開張的市集",
-   "dur": 12
-  },
-  "ams_bridge": {
-   "type": "bridge",
-   "label": "橋升起",
-   "title": "橋升起來，只好等",
-   "dur": 9
-  },
-  "khh_rain": {
-   "type": "rain",
-   "label": "午後雨",
-   "title": "撐傘遇見穿雨衣的騎士",
-   "dur": 14
-  },
-  "khh_scooter": {
-   "type": "scooter",
-   "label": "機車衝過來",
-   "title": "等一整排機車過去",
-   "dur": 6
-  },
-  "khh_sun": {
-   "type": "sun",
-   "label": "太陽很大",
-   "title": "太陽下搧著風走",
-   "dur": 11
-  },
-  "khh_queue": {
-   "type": "queue",
-   "label": "早餐店排隊",
-   "title": "跟著排隊的人潮",
-   "dur": 12
-  },
-  "khh_redlight": {
-   "type": "redlight",
-   "label": "紅燈",
-   "title": "停在紅燈前",
-   "dur": 6
-  }
+ "tasks": {
+  "ams": [
+   {
+    "text": "【佔位】08:30 前買到早餐並會合",
+    "goal": "早餐",
+    "prop": 3
+   },
+   {
+    "text": "【佔位】走到運河邊會合",
+    "goal": "會合",
+    "prop": 0
+   },
+   {
+    "text": "【佔位】趕上回家的電車",
+    "goal": "電車",
+    "prop": 0
+   },
+   {
+    "text": "【佔位・試】半夜找一個還亮著的地方",
+    "goal": "亮燈處",
+    "prop": 0
+   }
+  ],
+  "khh": [
+   {
+    "text": "【佔位】08:30 前買到早餐並會合",
+    "goal": "早餐",
+    "prop": 2
+   },
+   {
+    "text": "【佔位】走到港邊會合",
+    "goal": "會合",
+    "prop": 0
+   },
+   {
+    "text": "【佔位】趕上回家的捷運",
+    "goal": "捷運",
+    "prop": 0
+   },
+   {
+    "text": "【佔位・試】半夜找一個還亮著的地方",
+    "goal": "亮燈處",
+    "prop": 0
+   }
+  ]
  },
- "stickers": [
-  {
-   "id": "umbrella",
-   "label": "傘"
-  },
-  {
-   "id": "wind",
-   "label": "風"
-  },
-  {
-   "id": "crowd",
-   "label": "人潮"
-  },
-  {
-   "id": "dragon",
-   "label": "小龍"
-  },
-  {
-   "id": "tulip",
-   "label": "鬱金香"
-  },
-  {
-   "id": "coffee",
-   "label": "咖啡"
-  }
- ],
+ "materials": {
+  "ams": [
+   {
+    "id": "a_coffee",
+    "label": "咖啡",
+    "type": "物件",
+    "img": "stk:coffee",
+    "carry": 3
+   },
+   {
+    "id": "a_umb",
+    "label": "雨傘",
+    "type": "物件",
+    "img": "stk:umbrella",
+    "carry": 1
+   },
+   {
+    "id": "a_tram",
+    "label": "電車",
+    "type": "地點",
+    "img": "ic:tram"
+   },
+   {
+    "id": "a_bike",
+    "label": "腳踏車",
+    "type": "人",
+    "img": "ic:bikerush"
+   },
+   {
+    "id": "a_market",
+    "label": "市集",
+    "type": "地點",
+    "img": "ic:market"
+   },
+   {
+    "id": "a_queue",
+    "label": "排隊",
+    "type": "行動",
+    "img": "ic:queue"
+   },
+   {
+    "id": "a_red",
+    "label": "紅燈",
+    "type": "地點",
+    "img": "ic:redlight"
+   }
+  ],
+  "khh": [
+   {
+    "id": "k_sun",
+    "label": "太陽",
+    "type": "物件",
+    "img": "ic:sun"
+   },
+   {
+    "id": "k_scoot",
+    "label": "機車",
+    "type": "人",
+    "img": "ic:scooter"
+   },
+   {
+    "id": "k_queue",
+    "label": "排隊",
+    "type": "行動",
+    "img": "ic:queue"
+   },
+   {
+    "id": "k_red",
+    "label": "紅燈",
+    "type": "地點",
+    "img": "ic:redlight"
+   },
+   {
+    "id": "k_umb",
+    "label": "雨傘",
+    "type": "物件",
+    "img": "stk:umbrella",
+    "carry": 1
+   },
+   {
+    "id": "k_market",
+    "label": "夜市",
+    "type": "地點",
+    "img": "ic:market"
+   },
+   {
+    "id": "k_bike",
+    "label": "腳踏車",
+    "type": "人",
+    "img": "ic:bikerush"
+   }
+  ]
+ },
+ "timing": {
+  "visitorAbsentAfter": 6,
+  "localAbsentAfter": 10,
+  "hbStale": 4,
+  "revealHold": 3,
+  "arrivalMin": 10
+ },
  "defaultCostume": {
   "khh": {
    "city": "khh",
@@ -160,15 +201,6 @@
    "foot": 1
   }
  },
- "icons": {
-  "rain": "rain",
-  "tram": "tram",
-  "bike": "bikerush",
-  "market": "market",
-  "bridge": "bridgeup",
-  "scooter": "scooter",
-  "queue": "queue",
-  "sun": "sun",
-  "redlight": "redlight"
- }
+ "handSize": 3,
+ "poolNote": "每段每人從自己城市的牌堆發 3 張；用掉的不再出現（流程圖 v8 S2、S5）。牌堆 7 張是佔位。"
 }

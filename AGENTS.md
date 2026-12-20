@@ -35,15 +35,18 @@
 |---|---|
 | 規格 spec-v6、交接單 handoff-v3、概念錨點、示意圖、技術查證 | 新版（12/21） |
 | 流程圖 | **v8（依 spec-v6，現行）：`00_docs/flowcharts/v8/index.html` 與 `flow-script.md`**；v3–v7 是舊玩法，只當畫法範本 |
-| 網頁原型 `01_proto-web/`（v8） | **玩法層是舊的事件卡版，不要照做**。可沿用的底子：骨架與網路層、預錄機制、render 分層、控台。玩法層要依 handoff-v3 重寫 |
+| 網頁原型 `01_proto-web/`（v9） | 新版，依 spec-v6；Chrome 桌機測過，真手機、真鏡頭、跨國連線都沒測 |
 | 造型庫 `03_collage-render/avatar-kit/` | 大致可用；頭是地標替身，不是人臉，待美術決定 |
 | 題庫 | 比手畫腳題庫（02_gesture-bank）與事件卡題庫（05_prototypes-archive/visitor-bank-v1-event-cards）都是舊玩法，不要用 |
 
-## 5. 跑原型（舊玩法 v8，當技術底子看）
-- 在 repo 根目錄執行 `python3 01_proto-web/tools/server.py 8769`（只用標準庫，埠 8769）。
-- 大螢幕 `http://localhost:8769/01_proto-web/stage.html`（`?bots=14`、`?auto`），另有 `host.html`、`costume.html`、`visitor.html`、`local.html`、`play.html`。細節見 `01_proto-web/README.md`。
-- 鏡頭用 `05_prototypes-archive/v3/mp/`（MediaPipe，本機運算）。iPhone 開鏡頭必須 https；區網 http 開不了。
-- 新版第一版目標（見 handoff-v3 第 7 節）：單機、不開鏡頭、不連線，能走完 4 段暫代的一天＋抵達的一刻（預錄）＋換邊＋結尾海報。
+## 5. 跑原型 v9（依 spec-v6 與流程圖 v8，現行）
+- 在 repo 根目錄執行 `python3 01_proto-web/tools/server.py 8790`（只用標準庫，**埠 8790**）。
+- 首頁 `http://localhost:8790/index.html`；大螢幕 `/stage.html`；組員手機 `/play.html?me=khh`（高雄）、`/play.html?me=ams`（阿姆斯特丹）；主持控台 `/host.html`；造型 `/costume.html`。手機用同一個 Wi-Fi，連終端機印出的 `http://<電腦IP>:8790/...`。
+- **不開伺服器的單機模式**：`python3 -m http.server 8791` 在 `01_proto-web/` 底下執行，同一個瀏覽器開多個分頁（大螢幕＋兩個 play＋控台），用 BroadcastChannel 同步。也能放 GitHub Pages（只能單一瀏覽器示範）。
+- 手機開鏡頭要 https 或 localhost；鏡頭失敗不影響玩。細節、已測與未測項、已知缺口：`01_proto-web/README.md`。
+- 舊 v8（事件卡玩法）已移到 `05_prototypes-archive/v8/`；MediaPipe 在 `01_proto-web/vendor/mp/`。
+- 全部任務文字、牌、段數都是佔位，只改 `01_proto-web/data/content.json`。
+- 新版下一步：真 iPhone／Android 實測、真鏡頭、跨城連線（PeerJS 或通道，未測）、組員決定牌內容與每格「為什麼這樣放」。
 
 ## 6. 路徑對照（交接單與規格寫的是專案工作區路徑，在本 repo 為）
 | 文件裡的路徑 | 本 repo |
@@ -51,9 +54,9 @@
 | proposal-v2/ | 00_docs/proposal/（舊版在 archive/） |
 | research/ | 00_docs/research/ |
 | flowcharts-v3/、flowchart-method/ | 00_docs/flowcharts/、00_docs/flowcharts/method/ |
-| gesture-proto/v8/ | 01_proto-web/ |
-| gesture-proto/v1 到 v7、concept-ab | 05_prototypes-archive/ |
-| collage-style/avatar-kit/ | 03_collage-render/avatar-kit/（v8 內另有一份 01_proto-web/assets/avatar-kit） |
+| gesture-proto/v9/ | 01_proto-web/ |
+| gesture-proto/v1 到 v8、concept-ab | 05_prototypes-archive/ |
+| collage-style/avatar-kit/ | 03_collage-render/avatar-kit/（v9 內另有一份 01_proto-web/assets/avatar-kit） |
 | collage-style/refs、materials、images | 00_docs/art-direction/ |
 | gesture-bank/ | 02_gesture-bank/（舊玩法） |
 

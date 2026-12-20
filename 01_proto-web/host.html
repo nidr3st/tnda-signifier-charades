@@ -1,18 +1,13 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>控台｜雙城訪客</title><link rel=stylesheet href="css/ui.css">
-<div class=wrap><h1>主持控台</h1><p class=sub>開始回合、換邊、回預錄、代按貼紙。沒有分數。</p>
-<div id=st></div>
-<button class=btn id=start onclick="send('start')">開始（第 1 回合）</button>
-<button class=btn id=swap onclick="send('swap')">換邊（下一回合）</button>
-<button class="btn red small" onclick="send('prerec')">回預錄（訪客動作改播預錄）</button>
-<h1 style="margin-top:14px">代按貼紙（全場手機連不上時用）</h1><div class=grid id=stk></div>
-<button class="btn small off" onclick="send('reset')">重來（回到開場）</button>
-<p class=note>色彩：黃＝可操作、灰＝已鎖定、橘＝阿姆斯特丹、藍＝高雄、紅＝備案。</p></div>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>控台｜雙城一天 v9</title><link rel=stylesheet href="css/ui.css">
+<div class=wrap><h1>主持控台</h1><p class=sub>下一步、回預錄、重來。沒有分數。黃＝可操作、灰＝已鎖定、橘＝阿姆斯特丹、藍＝高雄、紅＝備案。</p>
+<div id=st></div><div id=hb></div>
+<button class=btn onclick="send('next')" id=nx>下一步（開始／換邊／看海報）</button>
+<button class="btn red" onclick="send('prerec')" id=pre>切換預錄（斷線備案；再按一次回正常）</button>
+<button class="btn ghost small" onclick="if(confirm('回到開場？目前進度會清掉'))send('reset')">重來（回開場）</button>
+<p class=note>預錄＝訪客與在地人都改由系統預錄補上，畫面標紅「預錄」。抵達的一刻在沒有拼貼鏡頭時自動播預錄示意。</p></div>
 <script src="core/net.js"></script><script>
-const KINDS=[['umbrella','傘'],['wind','風'],['crowd','人潮'],['dragon','小龍'],['tulip','鬱金香'],['coffee','咖啡']];
-const send=(cmd,extra)=>Net.send(Object.assign({t:'host',cmd},extra||{}));
-document.getElementById('stk').innerHTML=KINDS.map(k=>`<button class="btn small" onclick="send('stk',{kind:'${k[0]}'})">${k[1]}</button>`).join('');
-const NM={khh:'高雄',ams:'阿姆斯特丹'};
-(async()=>{await Net.init();Net.onState(s=>{
- const st=document.getElementById('st');st.innerHTML=`<span class="tag y">${{lobby:'開場',play:'進行中',close:'收格',between:'換邊',poster:'一天海報'}[s.phase]||s.phase}</span>`+(s.city?`<span class="tag ${s.city}">第 ${s.round+1} 回合・${NM[s.city]}${s.tod}</span><span class="tag ${s.visitor}">訪客：${NM[s.visitor]}組員</span>`:'')+`<span class="tag ${s.poseSrc==='cam'?'ok':'red'}">動作：${s.poseSrc==='cam'?'鏡頭':'預錄'}</span><span class="tag">貼紙 ${s.nStk||0}</span>`;
- document.getElementById('start').disabled=s.phase!=='lobby';document.getElementById('swap').disabled=s.phase!=='between';});})();
-</script>
+const send=cmd=>Net.send({t:'host',cmd});const NM={khh:'高雄',ams:'阿姆斯特丹'};let hb={};
+(async()=>{await Net.init();Net.onHb(a=>{hb=a;h();});Net.onState(s=>{window.S=s;h();});function h(){const s=window.S||{phase:'lobby'};
+ document.getElementById('st').innerHTML=`<span class="tag y">${{lobby:'開場',cell:'進行中',arrival:'抵達的一刻',swap:'換邊',end:'兩張海報'}[s.phase]||s.phase}</span>`+(s.city?`<span class="tag ${s.city}">${NM[s.city]}・第 ${s.cell+1}/${s.nCells} 段</span>`:'')+`<span class="tag">共同進度 ${s.progress||0}/${s.total||0}</span>`+(s.forcePre?'<span class="tag red">預錄中</span>':'');
+ document.getElementById('hb').innerHTML=['khh','ams'].map(r=>`<span class="tag ${hb[r]<4?'ok':'red'}">${NM[r]}手機 ${hb[r]<4?'在線':'未連線'}</span>`).join('');
+ document.getElementById('pre').textContent=s.forcePre?'回到正常（取消預錄）':'切換預錄（斷線備案）';}});</script>

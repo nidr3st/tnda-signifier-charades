@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>控台｜雙城訪客</title><link rel=stylesheet href="css/ui.css">
+<div class=wrap><h1>主持控台</h1><p class=sub>開始回合、換邊、回預錄、代按貼紙。沒有分數。</p>
+<div id=st></div>
+<button class=btn id=start onclick="send('start')">開始（第 1 回合）</button>
+<button class=btn id=swap onclick="send('swap')">換邊（下一回合）</button>
+<button class="btn red small" onclick="send('prerec')">回預錄（訪客動作改播預錄）</button>
+<h1 style="margin-top:14px">代按貼紙（全場手機連不上時用）</h1><div class=grid id=stk></div>
+<button class="btn small off" onclick="send('reset')">重來（回到開場）</button>
+<p class=note>色彩：黃＝可操作、灰＝已鎖定、橘＝阿姆斯特丹、藍＝高雄、紅＝備案。</p></div>
+<script src="core/net.js"></script><script>
+const KINDS=[['umbrella','傘'],['wind','風'],['crowd','人潮'],['dragon','小龍'],['tulip','鬱金香'],['coffee','咖啡']];
+const send=(cmd,extra)=>Net.send(Object.assign({t:'host',cmd},extra||{}));
+document.getElementById('stk').innerHTML=KINDS.map(k=>`<button class="btn small" onclick="send('stk',{kind:'${k[0]}'})">${k[1]}</button>`).join('');
+const NM={khh:'高雄',ams:'阿姆斯特丹'};
+(async()=>{await Net.init();Net.onState(s=>{
+ const st=document.getElementById('st');st.innerHTML=`<span class="tag y">${{lobby:'開場',play:'進行中',close:'收格',between:'換邊',poster:'一天海報'}[s.phase]||s.phase}</span>`+(s.city?`<span class="tag ${s.city}">第 ${s.round+1} 回合・${NM[s.city]}${s.tod}</span><span class="tag ${s.visitor}">訪客：${NM[s.visitor]}組員</span>`:'')+`<span class="tag ${s.poseSrc==='cam'?'ok':'red'}">動作：${s.poseSrc==='cam'?'鏡頭':'預錄'}</span><span class="tag">貼紙 ${s.nStk||0}</span>`;
+ document.getElementById('start').disabled=s.phase!=='lobby';document.getElementById('swap').disabled=s.phase!=='between';});})();
+</script>
