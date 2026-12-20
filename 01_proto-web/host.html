@@ -36,6 +36,6 @@ function h(){const s=window.S||{phase:'lobby'};
  const n=s.next||{label:'下一步',enabled:true};$('nx').textContent=n.label;$('nx').disabled=!n.enabled;$('nx').className='btn';
  $('px').style.display=ph==='cell'&&!s.done&&(bad||(!s.revealed&&s.idle>=s.idleHint)||s.forcePre)?'block':'none';$('px').textContent=s.revealed?'代走進會合點（預錄）':'代放一張（預錄）';
  $('pre').textContent=s.forcePre?'回到正常（對岸已回來）':'切換預錄（斷線備案）';
- $('dev').textContent='連線：'+Net.statusText()+(s.carry?'　現在帶著：'+s.carry:'')+(s.pool?'　牌堆剩 在地人 '+s.pool[0]+'／訪客 '+s.pool[1]:'');}
+ const qi=Net.usage();$('dev').textContent='連線：'+Net.statusText()+'　中繼額度（本機估計）：'+qi.mb.toFixed(1)+'/'+qi.quotaMb+' MB（'+Math.round(qi.pct)+'%，準的看 TURN 後台）'+(s.carry?'　現在帶著：'+s.carry:'')+(s.pool?'　牌堆剩 在地人 '+s.pool[0]+'／訪客 '+s.pool[1]:'');}
 (async()=>{await Net.init();Net.onHb(a=>{hb=a;h();});Net.onState(s=>{window.S=s;h();});h();setInterval(h,1000);window.ready=true;})();
 </script>
