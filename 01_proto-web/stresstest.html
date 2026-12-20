@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>壓力測試｜雙城一天 v10</title>
+<link rel="stylesheet" href="css/ui.css"><style>pre{background:#0c0b14;border-radius:12px;padding:10px;font-size:12px;white-space:pre-wrap;color:#d9d2f2}table{width:100%;font-size:12px;border-collapse:collapse}td,th{border-bottom:1px solid #333;padding:3px;text-align:left}</style>
+<body><div class="wrap"><h1 id="h">壓力測試</h1><p class="sub" id="sub"></p><div id="body"></div>
+<h2>回報</h2><button class="btn small ghost" id="cp">複製回報</button><pre id="rep">（還沒測）</pre></div>
+<script src="vendor/peerjs/peerjs.min.js"></script><script src="core/net.js"></script>
+<script>
+const qs = new URLSearchParams(location.search), $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
+const room = qs.get('room'), isHost = qs.get('as') === 'stage', R = { t0: new Date().toISOString(), ua: navigator.userAgent.slice(0, 120) };
+if (!room) { $('sub').innerHTML = '網址要加 <code>?room=房號</code>。一台當「大螢幕」：<code>stresstest.html?room=ABCD&as=stage</code>；其他手機：<code>stresstest.html?room=ABCD&me=名字</code>。'; throw new Error('no room'); }
+const T0 = performance.now(), el = () => ((performance.now() - T0) / 1000) | 0, fmt = s => Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒';
+(async () => {
+  await Net.init();
+  if (isHost) host(); else client();
+})();
+// ===== 大螢幕端：每 250ms 發狀態、統計每個客戶端 =====
+function host() {
+  $('h').textContent = '壓力測試｜大螢幕端（房 ' + room + '）'; $('sub').textContent = '請讓這頁一直開著，不要鎖屏。其他手機連進來後各按它畫面上的按鈕。結束時按「複製回報」。';
+  const C = {}, F = { frames: 0, bytes: 0 }; let opens = 0, n = 0;
+  Net.onHello(() => { opens++; });
+  Net.onMsg(m => { const r = m.role || '?', c = C[r] = C[r] || { n: 0, last: null, maxGap: 0, hic: 0, born: performance.now() }; const now = performance.now(); if (c.last) { const g = now - c.last; if (g > c.maxGap) c.maxGap = g; if (g > 1500) c.hic++; } c.last = now; c.n++; });
+  Net.onFrame(u => { F.frames++; F.bytes += u.length; });
+  Net.onHb(a => { for (const r in a) { const c = C[r] = C[r] || { n: 0, last: null, maxGap: 0, hic: 0, born: performance.now() }; c.age = a[r]; } });
+  // 角色名稱：hb 是 role 名；pose 也帶 role（客戶端會送）
+  setInterval(() => { n++; Net.publish({ n, t: Date.now() }); }, 250);
+  const lines = () => { const up = el(); let s = `房 ${room}｜跑了 ${fmt(up)}｜連線次數 ${opens}｜目前 ${Object.values(Net.clients).filter(c => c.open).length} 台在線｜影格 ${F.frames} 張 ${(F.bytes / 1024).toFixed(0)} KB\n`; s += Object.entries(Net.clients).map(([id, c]) => `  ${c.role}: ${c.open ? '在線' : '離線'} ${c.route || '…'}`).join('\n'); s += '\n名稱  訊息數  最大間隔ms  卡頓(>1.5s)次數  心跳age'; for (const r in C) { const c = C[r]; s += `\n  ${r}  ${c.n}  ${Math.round(c.maxGap)}  ${c.hic}  ${c.age != null ? c.age.toFixed(1) : '-'}`; } return s; };
+  setInterval(() => { $('rep').textContent = `壓力測試（大螢幕端） ${R.t0}\n${R.ua}\n` + lines() + '\n中繼估計：' + (() => { const i = Net.usage(); return i.mb.toFixed(1) + '/' + i.quotaMb + ' MB'; })(); }, 1000);
+  $('body').innerHTML = '<div class="note">這頁自己會每秒更新下方回報。</div>';
+}
+// ===== 手機端：模擬遊戲流量、自動斷線重連 =====
+function client() {
+  const me = qs.get('me') || ('m' + Math.floor(Math.random() * 100)); $('h').textContent = '壓力測試｜手機端（' + me + '）'; $('sub').textContent = '房 ' + room + '。先按「開始模擬遊戲流量」，再依序按下面的測試。整個測試請讓畫面保持亮著。';
+  const S = { states: 0, lastState: null, maxGap: 0, hic: 0, recon: [], sent: 0 }; let sim = null;
+  Net.hb(me); Net.onState(() => { const now = performance.now(); if (S.lastState) { const g = now - S.lastState; if (g > S.maxGap) S.maxGap = g; if (g > 1500) S.hic++; } S.lastState = now; S.states++; });
+  $('body').innerHTML = `<div id="st" class="tag y">…</div><button class="btn khh" id="b1">1. 開始模擬遊戲流量（骨架 8 次/秒＋心跳）</button><button class="btn ams" id="b2">2. 自動斷線重連 ×10（約 2 分鐘）</button><button class="btn small" id="b3">3. 傳 60 秒影格（每秒 5 張，約抵達的一刻）</button><div id="log" class="note"></div>`;
+  const log = t => { $('log').innerHTML += t + '<br>'; };
+  setInterval(() => { $('st').textContent = '連線：' + Net.statusText() + '｜收到狀態 ' + S.states + ' 次｜已跑 ' + fmt(el()); }, 1000);
+  $('b1').onclick = () => { if (sim) return; $('b1').disabled = true; sim = setInterval(() => { Net.send({ t: 'pose', role: me, p: Array.from({ length: 28 }, () => +(Math.random()).toFixed(2)), w: 1, g: 0 }); S.sent++; }, 125); log('模擬流量開始'); };
+  $('b2').onclick = async () => { $('b2').disabled = true; for (let i = 1; i <= 10; i++) { const t = performance.now(); try { Net.conn.close(); } catch (e) {} await sleep(300); let ok = false; for (let k = 0; k < 400; k++) { if (Net.conn && Net.conn.open && Net.status === 'ok') { ok = true; break; } await sleep(100); } const ms = Math.round(performance.now() - t); S.recon.push(ok ? ms : -1); log(`第 ${i} 次斷線→${ok ? '重連成功 ' + ms + ' ms' : '40 秒內沒接回 ✘'}`); await sleep(5000); } };
+  $('b3').onclick = async () => { $('b3').disabled = true; const fake = 'data:image/jpeg;base64,' + 'A'.repeat(12000); for (let i = 0; i < 300; i++) { Net.sendFrame(fake); await sleep(200); } log('影格送完（300 張）'); };
+  setInterval(() => { const rc = S.recon.length ? `${S.recon.filter(x => x > 0).length}/${S.recon.length} 次成功，最慢 ${Math.max(...S.recon)} ms` : '未測'; const i = Net.usage(); $('rep').textContent = `壓力測試（手機端 ${me}） ${R.t0}\n${R.ua}\n連線:${Net.statusText()}\n已跑:${fmt(el())}  送出骨架:${S.sent}  收到狀態:${S.states}（大螢幕每秒約 4 次）\n最大狀態間隔:${Math.round(S.maxGap)} ms  卡頓(>1.5s):${S.hic} 次\n斷線重連:${rc}  各次ms:${S.recon.join(',')}\n中繼估計:${i.mb.toFixed(1)}/${i.quotaMb} MB`; }, 1000);
+}
+$('cp').onclick = async () => { try { await navigator.clipboard.writeText($('rep').textContent); $('cp').textContent = '已複製 ✓'; } catch (e) { $('cp').textContent = '請長按選取後複製'; } };
+</script></html>
