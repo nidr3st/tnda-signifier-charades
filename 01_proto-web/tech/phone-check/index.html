@@ -39,6 +39,19 @@ input{font-size:16px;padding:8px;width:90px}
 <h3 style="font-size:14px;margin:8px 0 2px">E 放大的原生開關（直接當「滑動放牌」介面；大小用字級放大）</h3>
 <label style="font-size:44px;display:inline-block;line-height:1"><input type="checkbox" switch id="bigsw" style="font-size:44px"></label>
 <div>有感覺嗎？<button class="g" onclick="hans('E','有感')">有</button><button class="g" onclick="hans('E','沒感覺')">沒有</button>　開關大小合適嗎？<button class="g" onclick="hans('Esize','夠大')">夠大</button><button class="g" onclick="hans('Esize','太小')">太小</button></div>
+<h3 style="font-size:14px;margin:12px 0 2px;border-top:1px solid #ccc;padding-top:8px">F 一排真開關：手指在上面橫著滑過（看滑過去是否每顆都「喀」）</h3>
+<div id="swrow" style="display:flex;gap:6px;font-size:30px"></div>
+<div>滑過有感覺嗎？<button class="g" onclick="hans('F','滑過有感')">有，每顆都喀</button><button class="g" onclick="hans('F','只有點到的那顆')">只有按到的那顆</button><button class="g" onclick="hans('F','沒感')">沒有</button></div>
+<h3 style="font-size:14px;margin:8px 0 2px">G iPhone 系統自己的選單與滑桿（可能自帶觸覺，不是我們控制的）</h3>
+<select id="sel" style="font-size:16px"><option>高雄</option><option>阿姆斯特丹</option><option>早晨</option><option>中午</option><option>傍晚</option><option>半夜</option></select>
+<input type="range" id="rng" min="0" max="20" step="1" style="width:55%;vertical-align:middle">
+<div>轉動選單滾輪、拖動滑桿時有感覺嗎？<button class="g" onclick="hans('Gselect','選單有感')">選單有</button><button class="g" onclick="hans('Gselect','選單沒感')">選單沒有</button><button class="g" onclick="hans('Grange','滑桿有感')">滑桿有</button><button class="g" onclick="hans('Grange','滑桿沒感')">滑桿沒有</button></div>
+<h3 style="font-size:14px;margin:8px 0 2px">H Android 震動圖樣庫（iPhone 按了不會震，只會顯示「沒有 vibrate」）</h3>
+<button onclick="hap([20],'tick')">輕點 20ms</button><button onclick="hap([30,40,30],'dbl')">雙擊</button><button onclick="hap([15,30,15,30,15,30,15,30,15,30,15],'ratchet')">棘輪連點</button><button onclick="hap([40,60,90],'heart')">心跳（輕重）</button><button onclick="hap([200,60,60,60,60],'error')">錯誤感</button><button onclick="hap([10,20,20,20,30,20,40,20,60,20,90],'ramp')">漸強</button>
+<div>Android 的感覺？<button class="g" onclick="hans('H','圖樣可分辨')">圖樣分得出來</button><button class="g" onclick="hans('H','太像')">全部都差不多</button><button class="g" onclick="hans('H','不震')">不震</button></div>
+<h3 style="font-size:14px;margin:12px 0 2px;border-top:1px solid #ccc;padding-top:8px">I 聲音與畫面替代（震動不可用時用；手機貼著耳朵或握在手上試）</h3>
+<button onclick="thump(1)">低頻咚（一下）</button><button onclick="thump(2)">心跳咚咚</button><button onclick="tickSnd()">短促喀</button><button onclick="paperSnd()">紙張摩擦</button><button onclick="combo()">組合：咚＋畫面震動＋閃光</button>
+<div>低頻咚在手上有「體感」嗎？<button class="g" onclick="hans('Ibody','有體感')">有微微震</button><button class="g" onclick="hans('Ibody','只有聲音')">只有聽到</button><button class="g" onclick="hans('Ibody','聽不到')">聽不到</button>　組合效果：<button class="g" onclick="hans('Icombo','有力')">有力</button><button class="g" onclick="hans('Icombo','普通')">普通</button><button class="g" onclick="hans('Icombo','多餘')">多餘</button></div>
 <pre id="vibo"></pre></section>
 
 <section><h2>2 傾斜（DeviceOrientation）</h2>
@@ -103,6 +116,20 @@ R.vis={hiddenCount:0,hiddenMsTotal:0,maxTimerGapMs:0};
 (function(){let h0=0,last=performance.now();
  document.addEventListener('visibilitychange',()=>{if(document.hidden){h0=performance.now();R.vis.hiddenCount++}else if(h0){R.vis.hiddenMsTotal+=Math.round(performance.now()-h0);h0=0}});
  setInterval(()=>{const n=performance.now(),g=n-last-250;last=n;if(g>R.vis.maxTimerGapMs)R.vis.maxTimerGapMs=Math.round(g)},250)})();
+
+/* F 一排真開關、G 系統控制項 */
+(function(){const r=$('swrow');for(let i=0;i<6;i++){const l=document.createElement('label');l.innerHTML='<input type="checkbox" switch style="font-size:30px">';r.appendChild(l);l.firstChild.addEventListener('change',()=>{R.haptic.rowChanged=(R.haptic.rowChanged||0)+1;upd()})}
+ $('sel').addEventListener('change',()=>{R.haptic.selChanged=(R.haptic.selChanged||0)+1;upd()});$('rng').addEventListener('input',()=>{R.haptic.rngInputs=(R.haptic.rngInputs||0)+1})})();
+/* I 聲音替代：全部用 Web Audio 合成，不用外部音檔 */
+function thump(n){const c=ctx();c.resume();const t0=c.currentTime;for(let i=0;i<n;i++){const t=t0+i*.22,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();
+  o.type='sine';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(50,t+.18);o2.type='sine';o2.frequency.value=165; // 小喇叭放不出很低的音，疊一個較高的倍頻讓人聽得到
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);o2.connect(g);g.connect(c.destination);o.start(t);o2.start(t);o.stop(t+.22);o2.stop(t+.22)}
+ hlogf('低頻咚 x'+n)}
+function noiseBuf(c,d){const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;return b}
+function tickSnd(){const c=ctx();c.resume();const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=noiseBuf(c,.05);f.type='bandpass';f.frequency.value=2500;f.Q.value=1.2;g.gain.setValueAtTime(.8,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.04);s.connect(f);f.connect(g);g.connect(c.destination);s.start();hlogf('短促喀')}
+function paperSnd(){const c=ctx();c.resume();const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;s.buffer=noiseBuf(c,.5);f.type='highpass';f.frequency.value=3000;g.gain.setValueAtTime(0,t);for(let i=0;i<8;i++){g.gain.linearRampToValueAtTime(.35,t+i*.06+.02);g.gain.linearRampToValueAtTime(.05,t+i*.06+.05)}g.gain.linearRampToValueAtTime(0,t+.5);s.connect(f);f.connect(g);g.connect(c.destination);s.start();hlogf('紙張摩擦')}
+function combo(){thump(1);if(navigator.vibrate)navigator.vibrate([40]);const b=document.body;b.style.transition='none';b.style.transform='translateX(6px)';b.style.background='#fff7d6';
+ let k=0;const iv=setInterval(()=>{k++;b.style.transform='translateX('+(k%2?-5:5)*(1-k/6)+'px)';if(k>=6){clearInterval(iv);b.style.transform='';b.style.background='#f4efe6'}},40);hlogf('組合：咚＋畫面震動＋閃光'+(navigator.vibrate?'＋vibrate':''))}
 /* 2 orientation */
 let oc=0,og=[];
 async function ori(){
