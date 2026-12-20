@@ -56,3 +56,10 @@
 | 04_tools/sound-v1/review/ | 圖 | 自審頻譜圖（matplotlib 產生） | 本專案自有 | 是 | 否 | |
 | 聲音來源評估（Freesound、Kenney、Sonniss、ElevenLabs 等） | 文件 | 見 sound-design.md 第 4 節 | — | — | — | 只評估，**沒有**下載或放入任何外部音檔 |
 | 耳機空間音訊測試檔（mp3/binaural/） | 音效 | 聲源為本專案合成（腳步、衣物、類人聲低語、碎粒）；經瀏覽器內建 PannerNode（HRTF）與 Google Resonance Audio（Apache-2.0，npm `resonance-audio`）離線渲染；早期版本用 MIT KEMAR HRIR（Python 套件 slab 內附，使用須註明 MIT Media Lab） | 合成聲源為本專案自有；Resonance Audio＝Apache-2.0 | 是（保留 Apache-2.0 授權聲明與 KEMAR 來源） | 否（試作） | 沒有使用任何外部錄音 |
+## 5. 補登（2026-12-21 盤點發現尚未登記的資料夾）
+| 檔案／資料夾 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
+|---|---|---|---|---|---|---|
+| 01_proto-web/clips/（18 個 json） | 動作資料 | 專案內產生的姿勢關鍵格（無外部動作捕捉資料）；**製作者待確認** | 待確認 | 待確認 | 否（原型示範用） | 由 stage.html、play.html 讀取 |
+| 00_docs/proposal/after-flip-v1/（5 張 png） | 圖 | 專案說明示意圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 翻牌後方案示意 |
+| 00_docs/research/net-diagrams/（5 張 png） | 圖 | 專案連線說明圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 與 net-backup/images 同類 |
+| 00_docs/flowcharts/v9-1/png、simple、source | 圖 | 專案流程圖；內含示意畫面 | 本專案自有 | 是 | 否 | 若內嵌測試照需另行確認，見第 2 節 |
