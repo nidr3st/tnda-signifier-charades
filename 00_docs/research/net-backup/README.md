@@ -3,6 +3,8 @@
 
 ![五道門](images/2_五道門退路.png)
 
+> 還需要註冊什麼帳號：見 [accounts-and-setup.md](accounts-and-setup.md)。跨國實測步驟：見 [cross-country-test-plan.md](cross-country-test-plan.md)。
+
 ## 1. 五道門（依序自動嘗試）
 | 門 | 做什麼（生活比喻） | 耗額度？ | 狀態 |
 |---|---|---|---|
@@ -42,7 +44,7 @@
 - 流量極小（狀態輪詢＋少量影格），不是額度問題，而是穩定度與延遲問題（輪詢比直連慢，約一秒級）。
 
 ## 6. 自架 coturn（選配深度備案）
-Oracle Cloud Always Free：每月 10 TB 對外流量、AMD Micro 2 台，**註冊需信用卡**；資源頁寫閒置 7 天可能被回收，FAQ 又寫不會回收，兩處矛盾，故展演前一週要開機確認仍在。步驟：開 Ubuntu 主機 → 開放 3478（UDP/TCP）與 443 → 裝 coturn → 設 realm、帳密（帳密只放主機與各人瀏覽器，不進 repo）→ 在 `nettest.html` 加入並用診斷驗證。**本專案尚未建，要建需使用者決定並自行註冊。**
+Oracle Cloud Always Free：每月 10 TB 對外流量、AMD Micro 2 台，**註冊需信用卡**；資源頁寫閒置 7 天可能被回收，FAQ 又寫不會回收，兩處矛盾，故展演前一週要開機確認仍在。步驟：開 Ubuntu 主機 → 開放 3478（UDP/TCP）與 443 → 裝 coturn → 設 realm、帳密（帳密只放主機與各人瀏覽器，不進 repo）→ 在 `nettest.html` 加入並用診斷驗證。**本專案尚未建；使用者已確認不需要（要信用卡）。**
 
 ## 7. 沒測過的（請誠實看待）
 真實 PeerJS 公用總機（容器擋）、真跨國、真 iPhone/Android、行動網路、校園／公司網路、真 TURN（Metered 尚未註冊）、turns:443、30 分鐘以上真機掛機、手機背景被凍結、真實相機影格大小（12 KB 為假設）、真實 Cloudflare 隧道、12 秒切換門檻是否合適。
