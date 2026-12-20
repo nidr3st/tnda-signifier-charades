@@ -44,3 +44,11 @@
 | 01_proto-web/vendor/peerjs/peerjs.min.js（v1.5.5） | 程式庫 | https://github.com/peers/peerjs（npm `peerjs`） | MIT（授權檔在同資料夾） | 只用免費公用總機與免費 STUN；TURN 帳密由各人貼在瀏覽器，不進 repo |
 | 00_docs/overview-images/overview-1page.png（由 04_tools/overview/make_overview_png.py 產生） | 圖 | 本專案以 Pillow 程式自繪，無外部素材；圖中文字以文泉驛正黑（WenQuanYi Zen Hei，GPL＋字型例外，可用於產出文件）渲染成點陣圖，未內嵌字型檔 | 本專案自有 | 是 | 否（導讀圖） | 總覽導讀用 |
 | 00_docs/proposal/card-draft-v1/images/（3 張草稿圖與空白範本） | 圖 | 本專案以 Pillow 自繪，無外部素材；文字以文泉驛正黑渲染成點陣圖，未內嵌字型檔 | 本專案自有 | 是 | 否（草稿） | 牌內容初版 |
+
+## 5. 補登（2026-12-21 盤點發現尚未登記的資料夾）
+| 檔案／資料夾 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
+|---|---|---|---|---|---|---|
+| 01_proto-web/clips/（18 個 json） | 動作資料 | 專案內產生的姿勢關鍵格（無外部動作捕捉資料）；**製作者待確認** | 待確認 | 待確認 | 否（原型示範用） | 由 stage.html、play.html 讀取 |
+| 00_docs/proposal/after-flip-v1/（5 張 png） | 圖 | 專案說明示意圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 翻牌後方案示意 |
+| 00_docs/research/net-diagrams/（5 張 png） | 圖 | 專案連線說明圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 與 net-backup/images 同類 |
+| 00_docs/flowcharts/v9-1/png、simple、source | 圖 | 專案流程圖；內含示意畫面 | 本專案自有 | 是 | 否 | 若內嵌測試照需另行確認，見第 2 節 |
