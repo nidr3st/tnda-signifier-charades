@@ -142,7 +142,7 @@ window.startCam = async () => {
   } catch (e) { camMode = null; $('camBox').style.display = 'none'; $('camOpen').style.display = role === 'visitor' && S && S.phase === 'cell' ? 'block' : 'none'; $('foot').textContent = '鏡頭不可用（' + e.message + '）。仍可用按鈕玩；手機要 https 或 localhost 才能開鏡頭。'; }
 };
 let lastF = 0;
-function collageLoop() { if (camMode !== 'collage') return; const o = ccam.frame(); $('pv').getContext('2d').drawImage(o, 0, 0); if (S && S.phase === 'arrival' && performance.now() - lastF > 200) { lastF = performance.now(); Net.sendFrame(o.toDataURL('image/jpeg', .55)); } requestAnimationFrame(collageLoop); }
+function collageLoop() { if (camMode !== 'collage') return; const o = ccam.frame(); $('pv').getContext('2d').drawImage(o, 0, 0); if (S && S.phase === 'arrival' && performance.now() - lastF > (/中繼/.test(Net.route || '') ? 350 : 200)) { lastF = performance.now(); Net.sendFrame(o.toDataURL('image/jpeg', /中繼/.test(Net.route || '') ? .4 : .55)); } requestAnimationFrame(collageLoop); }
 let lastSend = 0, lastSeen = performance.now();
 function poseLoop() { if (camMode !== 'pose') return; const v = $('v'), r = pl.detectForVideo(v, performance.now()), c = $('pv').getContext('2d'); c.fillStyle = '#1d1d22'; c.fillRect(0, 0, 320, 180);
   if (!r.landmarks[0]) { if (performance.now() - lastSeen > 2000) $('camMsg').textContent = '認不到人：請站進框裡（或改用下面的按鈕，一樣能玩）'; } else { lastSeen = performance.now(); const j = Skel.fromLandmarks(r.landmarks[0], v.videoWidth / v.videoHeight); if (!live) live = j; else for (const n in j) live[n] = [live[n][0] * .6 + j[n][0] * .4, live[n][1] * .6 + j[n][1] * .4];

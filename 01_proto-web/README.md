@@ -64,6 +64,5 @@ python3 01_proto-web/tools/server.py 8790
 - 警示條只在 host.html 主持控台出現；大螢幕與手機不放。
 - 帶著的物件：下一段在地人牌堆多一張加牌（判斷規則為佔位，見 stage.html 的 decideCarry，可替換）。
 - 測試與錄影腳本在 04_tools/proto-tests/（Playwright）；tools/demo-frame.html 為三視窗錄影框。
-- v10 存於 05_prototypes-archive/v10。
-
-- 聲音小樣：試聽頁與 mp3 在 `tech/sound-v1/`（試作，非定案；見該資料夾 README）。合成與自審程式在 `04_tools/sound-v1/`。
+- v10 的連線部分已併入本資料夾（NETWORK.md、nettest.html）；舊 v10 資料夾已刪，可從 git 歷史還原。
+- 聲音小樣（試作）：試聽頁與 mp3 在 `tech/sound-v1/`；合成與自審程式在 `04_tools/sound-v1/`。

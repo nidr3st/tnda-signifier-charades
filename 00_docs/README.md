@@ -1,10 +1,14 @@
-# 文件索引
-> 最後更新：2026-12-21
+# 文件目錄（00_docs）
+> 最後更新：2026-12-21。現行版一覽看根目錄 [README.md](../README.md)；版本史看 [VERSIONS.md](../VERSIONS.md)；技術與流程導讀看 [OVERVIEW-tech-and-flow.md](OVERVIEW-tech-and-flow.md)（接手第一份讀）。
 
-| 資料夾 | 內容 |
+| 想知道什麼 | 去哪裡 |
 |---|---|
-| proposal/ | 現行：spec-v6/、handoff-v3.md、concept-v1/、meaning-v1/（1–6 號示意圖）、archive-candidates.md、charades-spec-full-history.md（提案文件完整歷史，第 22 節為現行，其餘舊）；舊版在 archive/（spec-v5、handoff-v1/v2、city-rules-v1、visitor-v1、translate、kahoot 討論等） |
-| research/ | demo-tech-verification.md、live-camera-collage-and-cost.md、net-diagrams/、feasibility-checklist-8-tests.md、**network-quota.md（連線服務與額度，評圖前必看）**、stress-test-plan.md（1/13 壓力測試計畫）、test-guide-for-teammates.md（組員一頁測試手冊） |
-| flowcharts/ | v9-1（現行；index.html 網頁版、CHANGES.md 與 v9 的差異、png/ 21 頁、simple/ 簡易 3 張、source/）；archive/ 放 v3–v8 舊版；method/ 畫法 |
-| data-sources/ | 資料來源與真實／假設標註 |
-| art-direction/ | 拼貼美術方向、參考圖、素材比較、各版示意圖 |
+| 玩法規格、怎麼做、怎麼驗收 | `proposal/`：`spec-v6/`（spec.md＋spec-v6.1.md＋牌骨架）→ `handoff-v3.md`＋`handoff-v3-addendum.md` |
+| 一天四段怎麼演 | `proposal/script-v1/script.md`；牌守則 `card-bank-guidelines.md` |
+| 為什麼是這個玩法、保留／不採什麼 | `proposal/concept-v1/concept-anchor.md`；翻牌後方案比較 `proposal/after-flip-v1/`；示意圖 `proposal/meaning-v1/` |
+| 流程圖 | `flowcharts/v9-1/index.html`（現行）；畫法 `flowcharts/method/` |
+| 連線、額度、手機能力、測試 | `research/`（有自己的 README 索引） |
+| 美術風格怎麼選的 | `art-direction/style-eval-v7/`；造型庫與規則 `../03_collage-render/avatar-kit/STYLE.md` |
+| 資料來源與真假標註 | `data-sources/` |
+| 新檔要放哪、怎麼命名、更新哪個索引 | `FILING-RULES.md`（放檔規則） |
+| 舊東西去哪了 | 已刪除，可從 git 歷史還原（commit `2e6d7cc`）；整理紀錄 `proposal/archive-candidates.md` |

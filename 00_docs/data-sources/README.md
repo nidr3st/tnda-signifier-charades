@@ -9,7 +9,7 @@
 | 造型庫與風格參考 | 03_collage-render/avatar-kit/（STYLE.md、style-refs/） | 美術串 v1，未經組員確認 |
 | 美術參考圖（拼貼） | 00_docs/art-direction/refs/，來源與授權見該資料夾 README | 皆 Wikimedia，使用前需確認各檔授權 |
 | 美術素材來源比較 | 00_docs/art-direction/materials/ | 建議 |
-| 題庫 v1 | 02_gesture-bank/（說明見 gesture-bank-v1.md） | 動作為依骨架算出的假資料 |
+| 題庫 v1（比手畫腳，舊玩法） | 已刪除（12/21 整理，git 歷史 2e6d7cc） | 動作為依骨架算出的假資料 |
 | 現行內容資料 | 01_proto-web/data/content.json | 動作卡與阿姆斯特丹分布皆為範例，待兩邊組員改寫確認 |
 | 骨架片段 | 01_proto-web/clips/ | 由程式產生的範例動作，非真人錄製 |
 | 提案、交接單、玩法分析 | 00_docs/proposal/ | spec-v5/spec.md 為現行規格 |
