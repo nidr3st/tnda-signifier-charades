@@ -1,0 +1,20 @@
+findfont: Failed to find font weight normal for Noto Serif TC, now using 200.
+findfont: Failed to find font weight normal for Noto Serif TC, now using 200.
+findfont: Failed to find font weight normal for Noto Serif TC, now using 200.
+findfont: Failed to find font weight normal for Noto Serif TC, now using 200.
+變因                                 距離    手機模擬音量dB      重心Hz 乾濕比DRR dB      起音斜率
+A_volume_only                      近          0.0      2692         乾      0.73
+A_volume_only                      中         -7.0      2692         乾      0.32
+A_volume_only                      遠        -14.0      2692         乾      0.15
+B_brightness_only                  近          0.0      2752         乾      0.80
+B_brightness_only                  中         -0.0      2461         乾      0.66
+B_brightness_only                  遠         -0.0      1678         乾      2.34
+C_reverb_only                      近          0.0      2692         乾      0.73
+C_reverb_only                      中         -0.0      2731      -1.2      1.12
+C_reverb_only                      遠          0.0      2422      -0.8      0.41
+D_combined                         近          0.0      2735         乾      0.78
+D_combined                         中         -6.0      2443       4.2      0.37
+D_combined                         遠        -12.0      2028      -4.3      0.17
+E_combined_plus_softer_attack      近          0.0      2735         乾      0.78
+E_combined_plus_softer_attack      中         -6.0      2468       4.6      0.27
+E_combined_plus_softer_attack      遠        -12.0      2447      -4.1      0.08
