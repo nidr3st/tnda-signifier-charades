@@ -25,3 +25,9 @@
 ## 7. 素材與授權（有新增圖、字型、影片、程式庫才填）
 - [ ] 已登記在 `ASSETS.md`（來源、作者、授權）
 - [ ] 沒有授權不明的圖、他人作品、個資、金鑰
+
+## 8. 放檔檢查（規則見 `00_docs/FILING-RULES.md`）
+- [ ] 新檔放在對的資料夾，沒有新增頂層資料夾、沒有往 `05_prototypes-archive` 放新檔
+- [ ] 該更新的索引已更新（README／VERSIONS／research README）
+- [ ] 舊版已在同一個 PR 刪除（不留 archive、不留重複檔）
+- [ ] 本機跑過 `python3 04_tools/check_layout.py origin/main`
