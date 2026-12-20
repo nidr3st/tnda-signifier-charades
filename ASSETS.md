@@ -43,10 +43,12 @@
 |---|---|---|---|---|
 | 01_proto-web/vendor/peerjs/peerjs.min.js（v1.5.5） | 程式庫 | https://github.com/peers/peerjs（npm `peerjs`） | MIT（授權檔在同資料夾） | 只用免費公用總機與免費 STUN；TURN 帳密由各人貼在瀏覽器，不進 repo |
 | 00_docs/overview-images/overview-1page.png（由 04_tools/overview/make_overview_png.py 產生） | 圖 | 本專案以 Pillow 程式自繪，無外部素材；圖中文字以文泉驛正黑（WenQuanYi Zen Hei，GPL＋字型例外，可用於產出文件）渲染成點陣圖，未內嵌字型檔 | 本專案自有 | 是 | 否（導讀圖） | 總覽導讀用 |
+| 00_docs/proposal/card-draft-v1/images/（3 張草稿圖與空白範本） | 圖 | 本專案以 Pillow 自繪，無外部素材；文字以文泉驛正黑渲染成點陣圖，未內嵌字型檔 | 本專案自有 | 是 | 否（草稿） | 牌內容初版 |
 
-## 6. 聲音小樣（sound-v1，v3）
+## 6. 聲音小樣（sound-v1，v16）
 | 檔案 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
 |---|---|---|---|---|---|---|
-| 01_proto-web/tech/sound-v1/mp3/（27 個 mp3，分 cards／cues／moments／ambient） | 音效 | 本專案以 Python（numpy、scipy）程式合成，無任何外部錄音或素材；程式在 04_tools/sound-v1/src/，可重現 | 本專案自有 | 是 | 待定（試作小樣） | wav 原檔（27 MB）不放 repo |
+| 01_proto-web/tech/sound-v1/mp3/（mp3，分 cards／cues／moments／ambient／demo／binaural） | 音效 | 本專案以 Python（numpy、scipy）程式合成，無任何外部錄音或素材；程式在 04_tools/sound-v1/src/，可重現 | 本專案自有 | 是 | 待定（試作小樣） | wav 原檔（27 MB）不放 repo |
 | 04_tools/sound-v1/review/ | 圖 | 自審頻譜圖（matplotlib 產生） | 本專案自有 | 是 | 否 | |
 | 聲音來源評估（Freesound、Kenney、Sonniss、ElevenLabs 等） | 文件 | 見 sound-design.md 第 4 節 | — | — | — | 只評估，**沒有**下載或放入任何外部音檔 |
+| 耳機空間音訊測試檔（mp3/binaural/） | 音效 | 聲源為本專案合成（腳步、衣物、類人聲低語、碎粒）；經瀏覽器內建 PannerNode（HRTF）與 Google Resonance Audio（Apache-2.0，npm `resonance-audio`）離線渲染；早期版本用 MIT KEMAR HRIR（Python 套件 slab 內附，使用須註明 MIT Media Lab） | 合成聲源為本專案自有；Resonance Audio＝Apache-2.0 | 是（保留 Apache-2.0 授權聲明與 KEMAR 來源） | 否（試作） | 沒有使用任何外部錄音 |
