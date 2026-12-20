@@ -12,7 +12,7 @@
   來源：https://bugs.webkit.org/show_bug.cgi?id=321693
   → 對策：鏡頭 video 不要 display:none（用 opacity:0 或縮小），避免擷取中切換影片。
 - 【查到】MediaPipe GPU 與 CPU 速度差異在不同版本回報不一，無 iOS Safari 的公開跑分。來源：https://github.com/google-ai-edge/mediapipe/issues/6041（macOS Python，僅參考）
-- 【查不到】iPhone Safari 上 Pose 的實際 FPS 數字，我沒找到可信公開數據。【推測】用 lite 模型、降低解析度（如 480×360）、隔幀推論，多數近年 iPhone 應可到可用速度，但必須在使用者與組員的真機實測。
+- 【查不到】iPhone Safari 上 Pose 的實際 FPS 數字，我沒找到可信公開數據。【推測】用 lite 模型、降低解析度（如 480×360）、隔幀推論，多數近年 iPhone 應可到可用速度，但必須在組員的真機實測。
 - 展演風險：若只有一端（高雄）需要鏡頭，阿姆斯特丹端只收骨架資料，可大幅降低風險。
 
 ## 2. WebSocket 經 Tailscale Funnel；WebRTC 跨國
@@ -50,7 +50,7 @@ API ＝ 一個程式留給另一個程式的「點菜窗口」。你不用知道
 - 付費 API 的意思是「每點一次菜就收錢」，例如叫 AI 模型生成圖或文字。
 - 「呼叫 API」不等於「買網址」；兩者是不同的事。
 這個專案：
-- 用得到但免費、在使用者手機上跑：瀏覽器的鏡頭 API（getUserMedia）、MediaPipe 的 JS 函式庫（程式庫，不是付費線上服務）、WebRTC／WebSocket（傳資料的通道）。
+- 用得到但免費、在手機上跑：瀏覽器的鏡頭 API（getUserMedia）、MediaPipe 的 JS 函式庫（程式庫，不是付費線上服務）、WebRTC／WebSocket（傳資料的通道）。
 - 可能用到的外部服務：PeerJS 訊號伺服器（免費）、STUN/TURN（免費額度）。
 - 不需要：任何付費 AI API（現行玩法為預先寫好的題庫＋骨架傳輸，符合你們「不每次遊玩呼叫付費 API」的決定）。
 
