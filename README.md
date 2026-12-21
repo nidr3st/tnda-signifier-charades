@@ -13,9 +13,9 @@
 |---|---|---|
 | 1 | `00_docs/HANDOFF.md` | 做了什麼、玩法、必須保留的條件、誰管什麼、專案期望 |
 | 2 | `00_docs/STATUS.md` | 已定、未定、進行中的事項與負責方；已知問題與自我檢查 |
-| 3 | `00_docs/proposal/spec-v6/spec.md`、`spec-v6.1.md` | 規格；兩者有出入以 spec-v6.1 為準 |
+| 3 | `00_docs/proposal/spec-v6/spec.md`、`00_docs/proposal/spec-v6/spec-v6.1.md` | 規格；兩者有出入以 spec-v6.1 為準 |
 | 4 | `00_docs/proposal/script-v1/script.md` | 一天四段怎麼演、備援路徑 |
-| 5 | `00_docs/flowcharts/v9-2/index.html`、`script-v1/flow-script-map.md` | 流程圖，以及它與劇本的逐頁對照 |
+| 5 | `00_docs/flowcharts/v9-2/index.html`、`00_docs/proposal/script-v1/flow-script-map.md` | 流程圖，以及它與劇本的逐頁對照 |
 | 6 | `AGENTS.md` | 協作規則、授權規則、保護範圍 |
 | 7 | 依角色（見第 4 步）的文件 | 自己的範圍 |
 需要時再查：`00_docs/OVERVIEW-tech-and-flow.md`（技術總覽）、`00_docs/research/`（連線、手機、AR/3D 評估）、`VERSIONS.md`（哪個版本是現行）、`00_docs/README.md`（00_docs 主題索引）。
@@ -27,6 +27,7 @@
 - 手機開鏡頭需要 https 或 localhost。
 
 ### 3. 自我檢查（改完、開 PR 前）
+檢查腳本以 `origin/main` 為比較基準；若只 clone 了單一分支，先執行 `git fetch origin main`。
 | 目的 | 指令 |
 |---|---|
 | 放檔位置 | `python3 04_tools/check_layout.py origin/main` |
@@ -37,8 +38,8 @@
 ### 4. 依角色的起手任務與可改範圍
 | 角色 | 先讀 | 起手任務 | 可改範圍 |
 |---|---|---|---|
-| 美術 | `00_docs/HANDOFF-ART.md`、`00_docs/art-direction/ART-FILE-MAP.md` | 跑原型截改前圖；用一個場景試做「2.5D 切層與 3D 接合」 | `01_proto-web/assets/`、`css/ui.css`、四支 `render/`（skin_collage、collage_kit、scene、doll）、`images/`、`03_collage-render/`、`00_docs/art-direction/`、`ASSETS.md` |
-| 程式 | `01_proto-web/README.md`、`01_proto-web/NETWORK.md` | 跑 `nettest.html`；對照 STATUS 的連線與測試待辦 | `01_proto-web/`、`04_tools/`、`00_docs/research/` |
+| 美術 | `00_docs/HANDOFF-ART.md`（含改完怎麼測）、`00_docs/art-direction/ART-FILE-MAP.md`、`00_docs/research/photo-to-model/`（照片重建流程，腳本在 `04_tools/photo-to-model/`） | 跑原型，截 `stage.html` 與兩支 `play.html` 的改前圖（存自己的分支外，PR 時附）；選一個場景（建議阿姆斯特丹運河橋，已有第一版成果）試做「2.5D 切層與 3D 接合」，成果放 `00_docs/art-direction/`，並登記 `ASSETS.md` | `01_proto-web/assets/`、`css/ui.css`、四支 `render/`（skin_collage、collage_kit、scene、doll）、`images/`、`03_collage-render/`、`00_docs/art-direction/`、`ASSETS.md` |
+| 程式 | `01_proto-web/README.md`（以「v11 變更」一節為準）、`01_proto-web/NETWORK.md` | 跑 `nettest.html`（沒有備援帳號時，直連診斷仍可做；中繼測試需維護者提供帳號）；對照 STATUS 的連線與跨國測試待辦 | `01_proto-web/`、`04_tools/`、`00_docs/research/` |
 | 聲音 | `01_proto-web/tech/sound-v1/`、`04_tools/sound-v1/` | 聽測待聽項；處理後方定位 | `01_proto-web/tech/sound-v1/`、`04_tools/sound-v1/` |
 | 文件、流程圖 | `00_docs/FILING-RULES.md`、`00_docs/flowcharts/method/` | 流程圖 v9.3 重出、補「判斷不到帶著」頁 | `00_docs/flowcharts/`（新增版本）、`00_docs/research/` |
 | 牌內容（組員） | `00_docs/proposal/card-draft-v1/`、`script-v1/card-bank-guidelines.md` | 改寫牌草稿 | 只改 `01_proto-web/data/content.json` 的內容 |

@@ -7,7 +7,7 @@
 **沒有分數、排名、對錯**，只顯示「共同進度 n/8 格」。舊版原型（v1–v8）沒動。
 
 ## 怎麼跑（clone 後）
-需要 Python 3（只用標準庫）與一個 Chrome／Safari。在本資料夾（v9/）：
+需要 Python 3（只用標準庫）與一個 Chrome／Safari。在 repo 根目錄（路徑以 `01_proto-web/` 開頭）：
 ```
 python3 01_proto-web/tools/server.py 8790
 ```
