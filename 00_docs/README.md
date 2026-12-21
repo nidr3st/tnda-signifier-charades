@@ -5,6 +5,7 @@
 |---|---|
 | 玩法規格、怎麼做、怎麼驗收 | `proposal/`：`spec-v6/`（spec.md＋spec-v6.1.md＋牌骨架）→ `handoff-v3.md`＋`handoff-v3-addendum.md` |
 | 一天四段怎麼演 | `proposal/script-v1/script.md`；牌守則 `card-bank-guidelines.md` |
+| 聲音設計完整交接（做法、試錯、參考、授權、後續路線） | `proposal/sound-handoff-v1/sound-design-handoff.md`（PDF 同資料夾）；試聽頁 `01_proto-web/tech/sound-v1/` |
 | 牌內容初版草稿與給組員的填寫範本 | `proposal/card-draft-v1/`（草稿待組員改寫確認） |
 | 為什麼是這個玩法、保留／不採什麼 | `proposal/concept-v1/concept-anchor.md`；翻牌後方案比較 `proposal/after-flip-v1/`；示意圖 `proposal/meaning-v1/` |
 | 流程圖 | `flowcharts/v9-2/index.html`（現行）；畫法 `flowcharts/method/` |
