@@ -10,12 +10,12 @@
 | 劇本 | **script-v1** | 一天四段怎麼演、牌守則 | repo `00_docs/proposal/script-v1/` |
 | 流程圖 | **v9.2**（手指拖曳＋伸手遞接；v9.1 已被取代並刪除） | 劇本式 22 頁＋簡易 3 張，含備援路徑 | repo `00_docs/flowcharts/v9-2/` |
 | 原型 | **v11**（PR #16 已進 repo；v9＝spec-v6 雙城一天、v10＝加 PeerJS 兩地連線，v11＝依 UX 審查改介面與段落順序） | 真手機、真鏡頭、跨國連線都沒測 | repo `01_proto-web/` |
-| 造型庫 | **avatar-kit v1**（repo）；v8／v9 紙雕光影在工作區 `art-v8/` | v1＝程式畫的初稿 | repo `03_collage-render/avatar-kit/` |
+| 造型庫 | **avatar-kit v1**（原型現用）；v8、v9 紙雕光影候選已在 repo | v1＝程式畫的初稿 | repo `03_collage-render/avatar-kit/`、`avatar-kit-v8/`、`avatar-kit-v9/` |
 | 美術方向 | **紙片拼貼**（art-style-v7 選定；v8 把質感做精） | 風格結論現行 | repo `00_docs/art-direction/style-eval-v7/` |
 | 牌 | **card-bank-skeleton＋tree** | 只有骨架，內容待組員寫 | repo `00_docs/proposal/spec-v6/` |
 | 連線 | **PeerJS＋nettest**（直連→TURN→預錄） | 真機與跨國未測 | repo `01_proto-web/NETWORK.md`、`00_docs/research/` |
 | 示意圖 | **meaning-v1 的 1–6 號** | 6 號＝抵達的一刻 | repo `00_docs/proposal/meaning-v1/` |
-| UX 審查／identity-v1／聲音 | ux-review-v1、identity-v1、sound-v1 | 審查清單、身分辨識規則（待選）、聲音小樣 | 工作區，**尚未進 repo** |
+| UX 審查／identity-v1／聲音 | ux-review-v1、identity-v1、sound-v1 | 審查清單、身分辨識規則（待選）、聲音小樣 | ux-review-v1、sound-v1 已進 repo（`00_docs/research/ux-review-v1/`、`01_proto-web/tech/sound-v1/`）；identity-v1 仍在工作區 |
 
 ## 二、玩法方向時間線（舊版都屬這條線；對應檔案已刪）
 | # | 玩法 | 為什麼被取代 |
@@ -30,6 +30,6 @@
 | **⑧** | **現行：缺一不可的牌＋抵達的一刻**，v6.1 翻牌後同框演 10 秒 | — |
 
 ## 三、已知落差
-- 流程圖 v9.2 之後玩法串仍在調整（人偶靠近操作、時差主視覺）；原型 v11、美術 v8、ux-review-v1、identity-v1、sound-v1 都還沒進 GitHub，進 repo 後更新本表。
+- 流程圖 v9.2 之後玩法串仍在調整（人偶靠近操作、時差主視覺）；identity-v1 還沒進 GitHub（其餘已進），進 repo 後更新本表。
 - 本表隨每次打包更新：新增版本時改「現行版」表，舊版只在第二節留一行理由，檔案不留。
 - **聲音小樣 sound-v1（v4，2026-12-20）**：`01_proto-web/tech/sound-v1/`（試聽頁＋mp3）、`04_tools/sound-v1/`（合成與自審）。試作，待使用者聽過再決定是否採用。

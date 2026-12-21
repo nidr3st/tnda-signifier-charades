@@ -1,4 +1,5 @@
-# v10（= v9 ＋真正的雙城連線）：雙城一天
+# 網頁原型（現行 v11）：雙城一天
+> 本檔由舊版段落累加而成：v9 是玩法基底、v10 加連線、**v11 是現行，以「v11 變更」一節為準**；與前面段落不同處，以 v11 為準。
 > **v10 新增：PeerJS 兩地連線、`nettest.html` 連線測試與五層診斷、控台 host.html 修正。先讀 [NETWORK.md](NETWORK.md)。** 遊戲內容與 v9 相同。以下是 v9 說明。
 
 # v9：雙城一天（依 `proposal-v2/spec-v6/spec.md` 與 `flowcharts-v8/flow-script.md`）

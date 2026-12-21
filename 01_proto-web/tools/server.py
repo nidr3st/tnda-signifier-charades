@@ -42,5 +42,5 @@ def lan_ip():
     finally: t.close()
 if __name__ == '__main__':
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8790; ip = lan_ip()
-    print(f'首頁   ：http://localhost:{port}/index.html\n大螢幕 ：http://localhost:{port}/stage.html\n控台   ：http://localhost:{port}/host.html\n在地人 ：http://{ip}:{port}/local.html\n訪客   ：http://{ip}:{port}/visitor.html')
+    print(f'首頁   ：http://localhost:{port}/index.html\n大螢幕 ：http://localhost:{port}/stage.html\n控台   ：http://localhost:{port}/host.html\n在地人（手機）：http://{ip}:{port}/play.html?me=ams\n訪客（手機）  ：http://{ip}:{port}/play.html?me=khh')
     ThreadingHTTPServer(('0.0.0.0', port), H).serve_forever()
