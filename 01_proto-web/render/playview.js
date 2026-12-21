@@ -5,6 +5,7 @@
     const x = isV ? v.x : v.lx, other = isV ? v.lx : v.x, walking = isV ? v.wv : v.wl, ph = isV ? v.phv : v.phl, reach = isV ? v.rv : v.rl, d = Math.abs(other - x), SC = v.sc || 300;
     let face = isV ? 1 : -1; if (d < 650) face = other >= x ? 1 : -1; // 靠近時人偶轉向對方
     let pose = walking ? Doll.walkPose(ph, 1) : Skel.at(v.clips.wait, v.t);
+    if (!walking && !reach && (isV ? v.sv : v.sl)) pose = Doll.sitPose(); // F5：久沒動作，人偶坐下，一動就站起來
     if (reach) pose = Object.assign({}, pose, { elR: [.2, -.3], wrR: [.4, -.33] });
     let r; const cfg = v.cos[isV ? v.visitor : v.city], draw = () => { r = Doll.draw(ctx, { cx: x, cy: Scene.feetCy(SC), s: SC }, pose, cfg, null, { prop: isV ? (v.prop || 0) : 0 }); };
     if (face < 0) { ctx.save(); ctx.translate(x, 0); ctx.scale(-1, 1); ctx.translate(-x, 0); draw(); ctx.restore(); r = Object.assign({}, r, { wrR: [2 * x - r.wrR[0], r.wrR[1]] }); } else draw();

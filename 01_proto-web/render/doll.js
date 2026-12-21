@@ -12,6 +12,8 @@
     const lL = leg(-.07, a), lR = leg(.07, b), aL = arm(-.12, b * .9), aR = arm(.12, a * .9), lean = o.lean || 0, bob = -Math.abs(Math.sin(ph)) * .012 * amp;
     return { head: [lean, -.42 + bob], neck: [lean * .6, -.3 + bob], shL: [-.12 + lean * .6, -.3 + bob], elL: aL[0], wrL: aL[1], shR: [.12 + lean * .6, -.3 + bob], elR: aR[0], wrR: aR[1], hipL: [-.07, 0], knL: lL[0], anL: lL[1], hipR: [.07, 0], knR: lR[0], anR: lR[1] };
   }
+  // F5：坐姿（側面，朝右；髖降低、大腿向前、小腿垂下、雙手放膝上）
+  function sitPose() { const h = .13, hx = .04; return { head: [0, -.42 + h], neck: [0, -.3 + h], shL: [-.12, -.3 + h], elL: [-.1, -.15 + h], wrL: [.04, -.04 + h], shR: [.12, -.3 + h], elR: [.14, -.15 + h], wrR: [.2, -.05 + h], hipL: [-.07 + hx, h], knL: [.1 + hx, h - .01], anL: [.1 + hx, .32], hipR: [.07 + hx, h], knR: [.2 + hx, h], anR: [.2 + hx, .32] }; }
   const KIT = { A: null, IM: {}, root: '' };
   const SL = ['head', 'hat', 'torso', 'upperarm', 'forearm', 'hand', 'thigh', 'shin', 'foot'], img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('載入失敗 ' + src)); i.src = src; });
   const cnt = { head: 5, hat: 4, torso: 5, arm: 4, leg: 4, hand: 4, foot: 4 };
@@ -39,5 +41,5 @@
     const ha = Math.atan2(J.head[1] - J.neck[1], J.head[0] - J.neck[0]) + Math.PI / 2; pin(ctx, part('head'), a('head', 'center'), J.head, ha, U); pin(ctx, part('hat'), a('hat', 'headCenter'), J.head, ha, U);
     ctx.restore(); return { head: J.head, wrR: J.wrR, wrL: J.wrL, top: J.head[1] - c.s * .12 };
   }
-  g.Doll = { walkPose, draw, P, load, cnt, get kit() { return KIT; } };
+  g.Doll = { walkPose, sitPose, draw, P, load, cnt, get kit() { return KIT; } };
 })(window);

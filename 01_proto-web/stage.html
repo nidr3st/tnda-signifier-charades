@@ -70,6 +70,7 @@ function updateCell(dt) {
     c.pt += dt; const sp = T.walkSpeed;
     if (Math.abs(vi.dx) > .05) { c.x = clampX(c.x + vi.dx * sp * dt); c.ph += dt * 7 * sp * Math.abs(vi.dx) / 78; c.walking = true; }
     if (Math.abs(li.dx) > .05) { c.lx = clampX(c.lx + li.dx * sp * dt); c.lph += dt * 7 * sp * Math.abs(li.dx) / 78; c.lwalking = true; }
+    if (c.walking || c.rV) c.mvV = c.pt; if (c.lwalking || c.rL) c.mvL = c.pt; // F5：記下最後動作時間，久沒動人偶坐下
     c.near = nearNow(); c.nearT = c.near ? (c.nearT || 0) + dt : 0;
     const auto = vi.src === 'prerec' && li.src === 'prerec'; // 兩邊都由預錄時，系統代做「伸手、遞、接」
     if (auto && c.near && c.nearT > 1) { c.rV = c.rL = true; if (c.nearT > 2 && !c.handed) { c.handed = true; c.handT = c.t; } }
@@ -130,9 +131,10 @@ function slotCard(x, y, who, k, sc = 1) {
   const cap = !id ? (who === 'v' ? '訪客' : '在地人') : !rev ? CITY[city] + '組員已放' : CITY[city] + '放了';
   pill(cap, x, y + h / 2 + 34, 26, !id ? '#fff' : INK, !id ? CCOL[city] : '#fff'); if (id && src === 'prerec') pill('預錄', x, y - h / 2 - 8, 24, '#fff', RED);
 }
+const sitOf = r => { const c = G.c; if (!c || c.stage !== 'play' || c.done || c.handed) return false; return c.pt - (r === 'v' ? (c.mvV || 0) : (c.mvL || 0)) >= (T.sitAfter || 5) && !(r === 'v' ? c.walking || c.rV : c.lwalking || c.rL); }; // F5：在線但沒動作
 function viewOf() { // 給 PlayView 的資料（手機端用同一份格式）
   const c = G.c, s = S(), m = c.lcard ? MAT(s.city, c.lcard) : null;
-  return { city: s.city, visitor: s.visitor, tint: CELL().tint, x: c.x, lx: c.lx, wv: c.walking, wl: c.lwalking, phv: c.ph, phl: c.lph, rv: c.rV, rl: c.rL, item: c.item, itemImg: m ? matImg(m) : null, handed: c.handed, prox: c.stage === 'play' || c.done ? walkP() : 0, t: G.t, clips, cos: { khh: costume('khh'), ams: costume('ams') }, prop: G.carry || 0, sc: 300 };
+  return { city: s.city, visitor: s.visitor, tint: CELL().tint, x: c.x, lx: c.lx, wv: c.walking, wl: c.lwalking, phv: c.ph, phl: c.lph, rv: c.rV, rl: c.rL, sv: sitOf('v'), sl: sitOf('l'), item: c.item, itemImg: m ? matImg(m) : null, handed: c.handed, prox: c.stage === 'play' || c.done ? walkP() : 0, t: G.t, clips, cos: { khh: costume('khh'), ams: costume('ams') }, prop: G.carry || 0, sc: 300 };
 }
 function statusLine() {
   const c = G.c, s = S(); let t; const idle = c.t - (c.lastEv || 0), ci = c.carryInfo;
@@ -232,7 +234,7 @@ function publish() {
   // 牌背朝上期間只公布「放了沒」，不公布放了哪張（修 v10：lpick/vpick 以前直接公開）。翻開後才給牌面。
   const st = { phase: G.phase, side: G.side, cell: G.cell, nCells: nCells(), city: s && s.city, visitor: s && s.visitor, tod: inCell ? CELL().tod : null, task: inCell ? TASK().text.replace(/【佔位[^】]*】/, '') : null, goal: inCell ? TASK().goal : null,
     lhand: s ? lab(s.city, G.lhand) : [], vhand: s ? lab(s.visitor, G.vhand) : [], lplaced: inCell ? !!c.lcard : false, vplaced: inCell ? !!c.vcard : false, lface: inCell ? face(s.city, c.lcard) : null, vface: inCell ? face(s.visitor, c.vcard) : null, lsrc: inCell ? c.lsrc : null, vsrc: inCell ? c.vsrc2 : null,
-    stage: inCell ? c.stage : null, tint: inCell ? CELL().tint : null, count: inCell ? Math.max(0, Math.ceil(T.playSec - c.pt)) : 0, briefLeft: inCell ? Math.max(0, Math.ceil(T.briefSec - c.bt)) : 0, px: inCell ? Math.round(c.x / 12) * 12 : 0, plx: inCell ? Math.round(c.lx / 12) * 12 : 0, wv: inCell ? c.walking : false, wl: inCell ? c.lwalking : false, rv: inCell ? c.rV : false, rl: inCell ? c.rL : false, item: inCell && c.item ? { x: Math.round(c.item.x / 10) * 10, y: Math.round(c.item.y / 10) * 10 } : null, handed: inCell ? !!c.handed : false, prox: inCell ? +walkP().toFixed(1) : 0, cos: { khh: costume('khh'), ams: costume('ams') }, itemImg: inCell && c.lcard && c.reveal >= 0 ? MAT(s.city, c.lcard).img : null, near: inCell ? c.near : false, meet: inCell ? c.meet : false, carryNext: inCell && c.carryInfo ? c.carryInfo.label : '', bonusTag: G.bonus || null, reached: false, revealed: inCell ? c.reveal >= 0 : false, done: inCell ? c.done : false, walkP: inCell ? +walkP().toFixed(2) : 0, clock: s ? clockNow() : '', idle: inCell ? Math.round(c.t - (c.lastEv || 0)) : 0, idleHint: T.idleHint, online: { khh: !!online('khh'), ams: !!online('ams') },
+    stage: inCell ? c.stage : null, tint: inCell ? CELL().tint : null, count: inCell ? Math.max(0, Math.ceil(T.playSec - c.pt)) : 0, briefLeft: inCell ? Math.max(0, Math.ceil(T.briefSec - c.bt)) : 0, px: inCell ? Math.round(c.x / 12) * 12 : 0, plx: inCell ? Math.round(c.lx / 12) * 12 : 0, wv: inCell ? c.walking : false, wl: inCell ? c.lwalking : false, rv: inCell ? c.rV : false, rl: inCell ? c.rL : false, sv: inCell ? sitOf('v') : false, sl: inCell ? sitOf('l') : false, item: inCell && c.item ? { x: Math.round(c.item.x / 10) * 10, y: Math.round(c.item.y / 10) * 10 } : null, handed: inCell ? !!c.handed : false, prox: inCell ? +walkP().toFixed(1) : 0, cos: { khh: costume('khh'), ams: costume('ams') }, itemImg: inCell && c.lcard && c.reveal >= 0 ? MAT(s.city, c.lcard).img : null, near: inCell ? c.near : false, meet: inCell ? c.meet : false, carryNext: inCell && c.carryInfo ? c.carryInfo.label : '', bonusTag: G.bonus || null, reached: false, revealed: inCell ? c.reveal >= 0 : false, done: inCell ? c.done : false, walkP: inCell ? +walkP().toFixed(2) : 0, clock: s ? clockNow() : '', idle: inCell ? Math.round(c.t - (c.lastEv || 0)) : 0, idleHint: T.idleHint, online: { khh: !!online('khh'), ams: !!online('ams') },
     carry: G.carryLabel && G.carry ? G.carryLabel : '', pool: s && G.lpool ? [G.lpool.length, G.vpool.length] : null, next: nextInfo(), progress: progress(), total: total(), forcePre: G.forcePre, tore: G.tearAt != null, ready: G.ready };
   const j = JSON.stringify(st); if (j !== _last) { _last = j; Net.publish(st); }
 }
