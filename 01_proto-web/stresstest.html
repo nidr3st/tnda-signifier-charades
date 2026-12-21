@@ -22,7 +22,7 @@ function host() {
   Net.onHb(a => { for (const r in a) { const c = C[r] = C[r] || { n: 0, last: null, maxGap: 0, hic: 0, born: performance.now() }; c.age = a[r]; } });
   // 角色名稱：hb 是 role 名；pose 也帶 role（客戶端會送）
   setInterval(() => { n++; Net.publish({ n, t: Date.now() }); }, 250);
-  const lines = () => { const up = el(); let s = `房 ${room}｜跑了 ${fmt(up)}｜連線次數 ${opens}｜目前 ${Object.values(Net.clients).filter(c => c.open).length} 台在線｜影格 ${F.frames} 張 ${(F.bytes / 1024).toFixed(0)} KB\n`; s += Object.entries(Net.clients).map(([id, c]) => `  ${c.role}: ${c.open ? '在線' : '離線'} ${c.route || '…'}`).join('\n'); s += '\n名稱  訊息數  最大間隔ms  卡頓(>1.5s)次數  心跳age'; for (const r in C) { const c = C[r]; s += `\n  ${r}  ${c.n}  ${Math.round(c.maxGap)}  ${c.hic}  ${c.age != null ? c.age.toFixed(1) : '-'}`; } return s; };
+  const lines = () => { const up = el(); let s = `房 ${room}｜跑了 ${fmt(up)}｜連線次數 ${opens}｜目前 ${Object.values(Net.clients).filter(c => c.open).length} 台在線｜影格 ${F.frames} 張 ${(F.bytes / 1024).toFixed(0)} KB\n`; s += Object.entries(Net.clients).map(([id, c]) => `  ${c.role}: ${c.open ? '在線' : '離線'} ${c.route || '…'}`).join('\n'); s += '\n名稱  訊息數  最大間隔ms  卡頓(>1.5s)次數  最近回報距今'; for (const r in C) { const c = C[r]; s += `\n  ${r}  ${c.n}  ${Math.round(c.maxGap)}  ${c.hic}  ${c.age != null ? c.age.toFixed(1) : '-'}`; } return s; };
   setInterval(() => { $('rep').textContent = `壓力測試（大螢幕端） ${R.t0}\n${R.ua}\n` + lines() + '\n中繼估計：' + (() => { const i = Net.usage(); return i.mb.toFixed(1) + '/' + i.quotaMb + ' MB'; })(); }, 1000);
   $('body').innerHTML = '<div class="note">這頁自己會每秒更新下方回報。</div>';
 }
@@ -31,7 +31,7 @@ function client() {
   const me = qs.get('me') || ('m' + Math.floor(Math.random() * 100)); $('h').textContent = '壓力測試｜手機端（' + me + '）'; $('sub').textContent = '房 ' + room + '。先按「開始模擬遊戲流量」，再依序按下面的測試。整個測試請讓畫面保持亮著。';
   const S = { states: 0, lastState: null, maxGap: 0, hic: 0, recon: [], sent: 0 }; let sim = null;
   Net.hb(me); Net.onState(() => { const now = performance.now(); if (S.lastState) { const g = now - S.lastState; if (g > S.maxGap) S.maxGap = g; if (g > 1500) S.hic++; } S.lastState = now; S.states++; });
-  $('body').innerHTML = `<div id="st" class="tag y">…</div><button class="btn khh" id="b1">1. 開始模擬遊戲流量（骨架 8 次/秒＋心跳）</button><button class="btn ams" id="b2">2. 自動斷線重連 ×10（約 2 分鐘）</button><button class="btn small" id="b3">3. 傳 60 秒影格（每秒 5 張，約抵達的一刻）</button><div id="log" class="note"></div>`;
+  $('body').innerHTML = `<div id="st" class="tag y">…</div><button class="btn khh" id="b1">1. 開始模擬遊戲流量（骨架 8 次/秒＋每秒在線回報）</button><button class="btn ams" id="b2">2. 自動斷線重連 ×10（約 2 分鐘）</button><button class="btn small" id="b3">3. 傳 60 秒影格（每秒 5 張，約抵達的一刻）</button><div id="log" class="note"></div>`;
   const log = t => { $('log').innerHTML += t + '<br>'; };
   setInterval(() => { $('st').textContent = '連線：' + Net.statusText() + '｜收到狀態 ' + S.states + ' 次｜已跑 ' + fmt(el()); }, 1000);
   $('b1').onclick = () => { if (sim) return; $('b1').disabled = true; sim = setInterval(() => { Net.send({ t: 'pose', role: me, p: Array.from({ length: 28 }, () => +(Math.random()).toFixed(2)), w: 1, g: 0 }); S.sent++; }, 125); log('模擬流量開始'); };

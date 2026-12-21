@@ -5,7 +5,7 @@
 | 項目 | 內容 | 依據／位置 |
 |---|---|---|
 | 玩法 | 高雄與阿姆斯特丹 1v1；一天四段；缺一不可的牌；翻牌後兩人同框演 10 秒；抵達的一刻；不評比、不計分 | `00_docs/proposal/spec-v6/` |
-| 連線 | PeerJS 兩地連線，連不上時用預錄備案 | `01_proto-web/NETWORK.md`、`00_docs/research/net-backup/` |
+| 連線 | PeerJS（免費的牽線服務）兩地連線，連不上時用預錄備案 | `01_proto-web/NETWORK.md`、`00_docs/research/net-backup/` |
 | 人物形象 | 造型版（不用拍照）；具體造型待定 | 見下方未定 |
 | 美術主線 | 以 Blender 重建（近期決議，細節進行中） | `00_docs/art-direction/` |
 | 美術基本條件（措辭待確認） | 2.5D（切層、視差）；3D 與 2.5D 能接合；拼貼感（紙層次、邊緣、材質） | `00_docs/HANDOFF-ART.md` 第 6 節 |

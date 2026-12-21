@@ -47,8 +47,8 @@ python3 01_proto-web/tools/server.py 8790
 ## 技術（對照 `research/`）
 - 只傳小東西：骨架＝28 個數字（`{t:'pose',p:[…]}`，約 8 次／秒）、牌＝id、狀態＝小 JSON。**不傳人像影像**；唯一的影像是抵達的一刻，且是已拼貼化的 320×180 JPEG（約 5 張／秒，`core/collagecam.js`：縮圖→色塊化→邊緣描黑→紙張顆粒；到大螢幕再加白邊貼紙框與撕邊）。
 - 不用付費 API、不買網域、不租主機：靜態網頁＋小 Python 伺服器（或 GitHub Pages＋單機分頁）。MediaPipe 在 `vendor/mp/`（本機跑，約 20 MB）。
-- 檔案：`stage.html`（狀態唯一權威、畫面）、`play.html`（兩位組員手機，依 `?me` 與當下角色自動切換在地人／訪客）、`host.html`、`core/net.js`（同步層：http／BroadcastChannel、心跳、影格）、`core/collagecam.js`、`render/`（紙娃娃、場景、拼貼元件）、`assets/avatar-kit/`（美術串造型庫）、`tools/server.py`、`tools/e2e_playwright.js`（我用的多頁測試腳本，路徑要自己改）。
-- 訊息：`pick/unpick{role,id}`、`vin{walk,put}`、`pose{p,w,g}`、`ready`、`now`、`host{next|prerec|reset}`、`hb{role}`；狀態由大螢幕發布。
+- 檔案：`stage.html`（狀態唯一權威、畫面）、`play.html`（兩位組員手機，依 `?me` 與當下角色自動切換在地人／訪客）、`host.html`、`core/net.js`（同步層：http／BroadcastChannel、每秒一次的在線回報（程式內部叫 hb）、影格）、`core/collagecam.js`、`render/`（紙娃娃、場景、拼貼元件）、`assets/avatar-kit/`（美術串造型庫）、`tools/server.py`、`tools/e2e_playwright.js`（我用的多頁測試腳本，路徑要自己改）。
+- 訊息：`pick/unpick{role,id}`、`vin{walk,put}`、`pose{p,w,g}`、`ready`、`now`、`host{next|prerec|reset}`、`hb{role}`（在線回報：這支手機還在）；狀態由大螢幕發布。
 
 ## 實測了什麼／沒測什麼（誠實版）
 > 下列「測了」多數是 v9 流程（按住走、放下）時做的桌機測試；v11 的手指拖曳與遞接尚未在真手機上測。
@@ -67,4 +67,4 @@ python3 01_proto-web/tools/server.py 8790
 | `tech/haptic-lab/index.html` | 觸覺實驗室：每項一個按鈕、一句預期效果、按「有震／沒震」記錄；含真開關、透明開關蓋按鈕、cobalt 式程式觸發、Android 圖樣、聲音替代 |
 | `tech/sound-v1/index.html` | 聲音小樣試聽（試作，非定案）：牌、提示、環境聲、遠近測試；合成與自審程式在 `04_tools/sound-v1/` |
 ## 版本沿革
-v9 為玩法基底，v10 加入 PeerJS 兩地連線與連線測試頁（已併入本資料夾），v11 依 UX 審查改為「翻牌後同框 10 秒、手指拖曳與遞接」。舊版資料夾已刪，可從 git 歷史還原（commit `2e6d7cc`）。測試與錄影腳本在 `04_tools/proto-tests/`（Playwright）；`tools/demo-frame.html` 為三視窗錄影框。
+v9 為玩法基底，v10 加入 PeerJS（免費的牽線服務，只幫兩支手機找到彼此）兩地連線與連線測試頁（已併入本資料夾），v11 依 UX 審查改為「翻牌後同框 10 秒、手指拖曳與遞接」。舊版資料夾已刪，可從 git 歷史還原（commit `2e6d7cc`）。測試與錄影腳本在 `04_tools/proto-tests/`（Playwright）；`tools/demo-frame.html` 為三視窗錄影框。

@@ -101,7 +101,7 @@
           conn.on('close', gone); conn.on('error', gone);
         });
       };
-      open(); setInterval(() => { // 把各角色心跳年齡廣播給控台／手機
+      open(); setInterval(() => { // 把各角色「距離上次在線回報多久」廣播給控台／手機
         const n = performance.now(), ages = {}; for (const r in this._hb) ages[r] = (n - this._hb[r]) / 1000;
         this._ages = ages; this._bcast({ k: 'hbs', ages });
       }, 1000);
@@ -206,7 +206,7 @@
       if (this.mode === 'http') { let since = 0; fetch('/api/msgs?since=999999999').then(r => r.json()).then(r => { since = r.seq; }); setInterval(async () => { try { const r = await (await fetch('/api/msgs?since=' + since, { cache: 'no-store' })).json(); since = r.seq; r.msgs.forEach(cb); } catch (e) {} }, 250); }
       else this.bc.addEventListener('message', e => { if (e.data.k === 'msg' && e.data.msg.t !== 'hb') cb(e.data.msg); });
     },
-    // 心跳：每個角色每秒報到一次；大螢幕據此判斷「斷線」並改播預錄
+    // 在線回報（hb）：每個角色每秒報到一次；大螢幕據此判斷「斷線」並改播預錄
     hb(role) { const go = () => this.send({ t: 'hb', role }); go(); setInterval(go, 1000); },
     onHb(cb) { // cb({role: 距上次報到秒數})，每秒呼叫一次
       if (this.mode === 'p2p') { if (isStage) setInterval(() => { const a = Object.assign({}, this._srvAges || {}); for (const r in (this._ages || {})) a[r] = a[r] == null ? this._ages[r] : Math.min(a[r], this._ages[r]); cb(a); }, 1000); else this._cbHb.push(cb); return; }

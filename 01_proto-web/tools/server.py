@@ -2,7 +2,7 @@
 """最簡同步伺服器（只用標準庫，免費、不租主機、不買網域）。
 在 repo 根目錄執行：python3 01_proto-web/tools/server.py 8790
 伺服器不懂遊戲，只轉傳：大螢幕寫 state、其他頁讀；其他頁寫 msg 佇列、大螢幕讀；
-心跳 hb（誰最近還在線）；拼貼化後的小圖 frame（只留最新一張）。"""
+在線回報 hb（每秒一次的「我還在」，用來判斷誰最近還在線）；拼貼化後的小圖 frame（只留最新一張）。"""
 import json, os, socket, sys, time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
