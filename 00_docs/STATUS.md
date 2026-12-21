@@ -39,6 +39,23 @@
 ## 美術檔案對照表
 檔案、用途、腳本與產出對應、怎麼重跑，以及刻意沒放的內容：見 `00_docs/art-direction/ART-FILE-MAP.md`。
 
+## 進行中與未完成事項（交接用）
+| 項目 | 現況 | 下一步 | 負責方 | 相關檔案 |
+|---|---|---|---|---|
+| 美術參考照片候選（高雄、阿姆斯特丹） | 尚未提出；規則是只用授權明確、知名可信的地點照片 | 提出候選、查證授權、維護者確認後登記 | 美術、維護者 | `ASSETS.md`、`00_docs/research/photo-to-model/photo-sources.md` |
+| 時差視覺調色版與 2.5D 照片 | 甲案方向、固定中景、疊印；motion1–5 已放；調色版（motion6）與換成 2.5D 照片的版本尚在製作 | 完成後放入 timediff 資料夾與 ASSETS.md | 美術、技術 | `00_docs/art-direction/timediff/` |
+| 造型庫與美術 v8 | 造型庫 v8／v9、授權清楚的示意板與過程圖、腳本已放（見 PR）；含測試照與參考圖的部分刻意不放 | 具體造型選定；v9 接入原型前先對錨點 | 美術 | `00_docs/art-direction/ART-FILE-MAP.md`、`art-v8/README.md` |
+| 聲音 | 後方定位未解；T1–T5 待聽測 | 聽測後決定方向 | 聲音負責人 | `01_proto-web/tech/sound-v1/` |
+| 聲音技術交接文件 | 尚未撰寫 | 聲音成果穩定後由聲音負責人出交接包 | 聲音負責人 | `04_tools/sound-v1/` |
+| 備援連線帳號 | 尚未交接；帳號資訊不放 repo | 決定誰建立、誰保管 | 維護者 | `00_docs/research/net-backup/accounts-and-setup.md` |
+| 跨國實測與 30 分鐘掛機 | 未做 | 排定日期（1/13 前） | 維護者、阿姆斯特丹組員 | `00_docs/research/testing.md` |
+| 牌內容與四段任務文字 | 初版草稿；內容待組員提供 | 兩位組員改寫並回報 | 組員 | `00_docs/proposal/card-draft-v1/` |
+| 「晚到」名稱、F4、spec-v6.1「不扣分」 | 維持原詞 | 時差視覺定案後一併同步 | 玩法負責人 | `00_docs/proposal/script-v1/flow-script-map.md` |
+| 流程圖 v9.3 | 圖片內嵌舊字樣、虛線草圖頁待重出 | 時差與用語定案後重出 | 流程圖 | `00_docs/flowcharts/v9-2/CHANGES.md` |
+| 冷啟動測試 | 已做一次：全新 agent 只讀 repo 回答 10 題；找出的矛盾已修（本 PR），剩餘待辦見 `KNOWN-ISSUES.md` | 每次大改後重做 | 維護者 | `00_docs/KNOWN-ISSUES.md` |
+
+自我檢查指令與已知問題見 `00_docs/KNOWN-ISSUES.md`。
+
 ## 專案期望（待評估）
 | 項目 | 內容 | 位置 |
 |---|---|---|
