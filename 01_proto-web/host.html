@@ -27,7 +27,7 @@ function h(){const s=window.S||{phase:'lobby'};
   else if(s.stage==='brief'){t=pre+' · 看會合點';l=['兩張都翻開了',`${s.briefLeft} 秒後開始同框演`];}
   else if(s.revealed){t=pre+` · 同框演 剩 ${s.count} 秒`;l=[`在圈裡：訪客${s.inV?'是':'還沒'}、在地人${s.inL?'是':'還沒'}`];}
   else{t=pre+' · 放牌中';l=[`${cn}（在地人）：${s.lplaced?'已放':'還沒放'}`,`${vn}（訪客）：${s.vplaced?'已放':'還沒放'}`];}
-  const off=['khh','ams'].filter(r=>!ONL(r));if(off.length&&!s.forcePre){bad=true;t=off.map(r=>NM[r]).join('、')+'斷線了';l=['系統會先用預錄補上（畫面標「預錄」）','對方回來會自動接上'];}
+  const off=['khh','ams'].filter(r=>!ONL(r));if(off.length&&!s.forcePre){bad=true;t=off.map(r=>NM[r]).join('、')+'手機已超過數秒沒有回應';l=['系統會先用預錄補上（畫面標「預錄」）','對方回來會自動接上'];}
   else if(!s.done&&!s.revealed&&s.idle>=s.idleHint){const w=[!s.lplaced&&cn+'組員放牌',!s.vplaced&&vn+'組員放牌'].filter(Boolean).join('、');t=`${pre} · 已等 ${s.idle} 秒`;l=['等：'+w];}}
  else if(ph==='arrival'){t=s.tore?'抵達的一刻':'一天拼好了';l=[s.tore?'鏡頭畫面播放中':`等${cn}組員按「現在」`];}
  else if(ph==='swap'){t='第一張海報已存好';l=['下一邊：'+NM[s.visitor]+'的一天'];}
