@@ -17,6 +17,9 @@
 | 00_docs/research/ux-review-v1/images/（9 張問題板與介面設計示意） | 圖 | 本專案自製，場景與化身用自畫造型庫，無第三方截圖 | 本專案自有 | 是 | 否（審查示意） | UX 審查 |
 | 01_proto-web/assets/avatar-kit/ | 圖 | 同造型庫 | 本專案自有 | 是 | 是 | |
 | 03_collage-render/avatar-kit-v9/parts/（@2x 部件 PNG） | 圖 | 本專案自繪（程式剪紙＋紙雕光影），無外部素材 | 本專案自有 | 是 | 尚未接入（候選） | 見 00_docs/art-direction/art-v8/art-v8-spec.md |
+| 03_collage-render/avatar-kit-v8/ | 圖／設定／腳本 | 本專案自繪（人物部件、圖示、場景、貼紙、建置腳本） | 本專案自有 | 是 | 是（現行造型庫的來源版本） | 與 01_proto-web/assets/avatar-kit/ 對應 |
+| 00_docs/art-direction/art-v8/boards/、versions/（WebP） | 圖 | 本專案自繪的示意板與製作過程圖，由 PNG 轉 WebP；不含測試照與參考圖 | 本專案自有 | 是 | 否（示意） | 授權不明的板已排除，清單見 art-v8/README.md |
+| 00_docs/art-direction/art-v8/src/、timediff/src/、04_tools/photo-to-model/earlier-runs/ | 腳本 | 本專案自寫；部分腳本檔內提到授權未確認的測試照檔名，檔案本身不在 repo | 本專案自有 | 是 | 否 | 路徑需自行修改 |
 | 00_docs/proposal/script-v1/images/ | 圖 | 本專案自製（Python PIL 示意圖，無外部素材） | 本專案自有 | 是 | 否 | 劇本示意 |
 | 00_docs/research/net-backup/images/（5 張連線說明圖） | 圖 | 本專案自製（Python PIL 繪製，無外部素材，字型文泉驛正黑僅用於繪製） | 本專案自有 | 是 | 否 | 連線備案說明用 |
 | 字型 | 字型 | 網頁只指定 `Noto Sans TC` 名稱，**未內嵌字型檔** | Noto Sans TC 為 SIL OFL 1.1 | 是 | 是 | 若日後內嵌要附授權 |

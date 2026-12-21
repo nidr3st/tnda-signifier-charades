@@ -36,6 +36,9 @@
 | UX 審查與三份清單、觸覺實驗、聲音小樣 | `00_docs/research/ux-review-v1/`、`01_proto-web/tech/` |
 | 美術交接、回報單、範圍與素材檢查 | `00_docs/HANDOFF-ART.md`、`04_tools/check_art_*.py` |
 
+## 美術檔案對照表
+檔案、用途、腳本與產出對應、怎麼重跑，以及刻意沒放的內容：見 `00_docs/art-direction/ART-FILE-MAP.md`。
+
 ## 專案期望（待評估）
 | 項目 | 內容 | 位置 |
 |---|---|---|
