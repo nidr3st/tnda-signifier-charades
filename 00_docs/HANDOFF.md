@@ -58,6 +58,12 @@
 **聲音**
 - 要求非常高，**建議用耳機驗收**。目前基準：繞頭 P2（PannerNode）、近到遠 R1（Resonance Audio）、外放距離 S5。「後方」定位仍是難題。聲音由聲音負責人專責，美術不需修改。
 
+## 5.5 專案期望與設計目標（待評估的開放問題）
+這一節是方向與期望，不是已定規格。接手者請評估後回報，不要預設已可行。
+1. **AR 或相關技術**：希望兩位使用者的介面能採用 AR 或相關技術（例如相機畫面疊上場景、3D 或 2.5D 空間感）。目前不確定能否執行。開放問題：兩支手機的 AR／3D 可行性（iPhone Safari 沒有 WebXR，Android Chrome 有）、建模方式與效能、介面設計。既有評估見 `00_docs/research/ar3d-feasibility.md`，最小可行版是「相機畫面當背景，2.5D 紙雕疊上去」。
+2. **操作直觀**：設計目標是兩支手機的操作更直觀、更好上手，玩家不看說明也看得懂，操作模式像 Kahoot 那樣一看就懂。只參考「直觀易懂」這一點，不沿用或參照它的對戰與評比玩法；本專案不評比、不計分。
+3. **回報方式**：評估結果請寫成短文件，放 `00_docs/research/`，並在 `00_docs/STATUS.md` 更新狀態。
+
 ## 6. 督導範圍：誰管什麼
 【推測——範圍待確認後定稿】
 | 項目 | 誰負責 |
@@ -73,7 +79,7 @@
 完整清單（含現況、建議下一步、負責位置、優先度）見 [STATUS.md](STATUS.md)。重點：「沒會合」那一格的名稱（維持原詞）、「帶著」的判斷方式、第四段是半夜或清晨、牌的實際內容、兩地時差視覺的做法、美術最終風格。全部玩法**尚未試玩**；跨國連線、真手機、真鏡頭、傾斜、抵達的一刻即時鏡頭皆【未測】。
 
 ## 8. 附檔清單與位置（repo 路徑）
-「見專案資料夾」＝目前只在專案共用資料夾，尚未放進 repo；「PR #n」＝已開 PR，合併後才在 repo。
+「見專案資料夾」＝目前只在專案共用資料夾，尚未放進 repo；其餘路徑都已在 repo。
 | 要看什麼 | 位置 |
 |---|---|
 | 檔案導覽與目前進度 | `00_docs/FILE-GUIDE.md`、`00_docs/STATUS.md`（PNG 在 `00_docs/overview-images/`） |
@@ -81,13 +87,13 @@
 | 四段劇本與牌守則 | `00_docs/proposal/script-v1/script.md`、`card-bank-guidelines.md` |
 | 牌的草稿與填寫表 | `00_docs/proposal/card-draft-v1/`（已合併） |
 | 網站交接單 | `00_docs/proposal/handoff-v3.md`、`handoff-v3-addendum.md` |
-| 流程圖 | `00_docs/flowcharts/v9-2/`（現行） |
-| UX 審查與三份清單 | `00_docs/research/ux-review-v1/`（PR #46） |
+| 流程圖與對照 | `00_docs/flowcharts/v9-2/`（現行，22 頁）；與劇本的對照見 `00_docs/proposal/script-v1/flow-script-map.md` |
+| UX 審查與三份清單 | `00_docs/research/ux-review-v1/` |
 | 連線說明 | `01_proto-web/NETWORK.md`、`00_docs/research/net-backup/`；白話版見專案資料夾 |
-| 聲音設計與試聽 | `01_proto-web/tech/sound-v1/`（PR #23，試聽後決定是否合併） |
-| 照片到模型流程 | `00_docs/research/photo-to-model/`（PR #45） |
-| 兩地時差視覺 | `00_docs/art-direction/timediff/`（PR #44） |
-| 美術風格與授權 | `00_docs/art-direction/style-eval-v7/`、`ASSETS.md`；造型庫 v8 見專案資料夾 |
+| 聲音設計與試聽 | `01_proto-web/tech/sound-v1/`（已合併；音質仍在調整，後方定位未解） |
+| 照片到模型流程 | `00_docs/research/photo-to-model/` |
+| 兩地時差視覺與鏡頭規則 | `00_docs/art-direction/timediff/`（含 `camera-rules.md`、motion5） |
+| 美術風格與授權 | `00_docs/art-direction/style-eval-v7/`、`ASSETS.md`；美術 v8 規格見 `00_docs/art-direction/art-v8/`；造型庫 v9 在 `03_collage-render/avatar-kit-v9/`（尚未接入原型）；110 MB 大型庫與風格板見專案資料夾 |
 | 美術接手說明與回報單 | `00_docs/HANDOFF-ART.md`、`00_docs/ART-REPORT.md` |
 | 放檔規則 | `00_docs/FILING-RULES.md`、`ASSETS.md` |
 
