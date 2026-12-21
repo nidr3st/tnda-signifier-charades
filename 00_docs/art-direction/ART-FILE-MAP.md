@@ -17,3 +17,10 @@
 - 參考圖（`refs/`、參考對應板 10–14）、含測試照的示意板與過程圖（展示板、診斷板、片段卡、抵達的一刻、新舊對照、2.5D 切層）。
 - 外部 AI 生成嘗試（`hf-v1/`、`generated/`），條款未確認。
 - 字型 NotoSerifTC：開源字型，請自行從 Google Fonts 或 Noto 官方下載。
+
+## 選點與照片到模型流程（背景照片之後要替換成實際地點）
+1. 在 `art-v8/location-candidates.md` 挑地點（高雄、阿姆斯特丹各幾個），確認授權（CC0／公有領域／CC BY）與可用性。
+2. 取得原照片（維基共享資源檔案頁），記下作者、授權、網址。
+3. 依 `04_tools/photo-to-model/` 的流程做深度重建、切層、再打光，輸出網頁背景。
+4. 放進 `01_proto-web/assets/backgrounds/`，登記 `ASSETS.md` 與 `CREDIT.json`；畫面標「示意」並顯示署名。
+
