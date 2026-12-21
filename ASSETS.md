@@ -5,6 +5,8 @@
 ## 1. 登記表（新增請照格式往下加）
 | 檔案／資料夾 | 類型 | 來源網址或作者 | 授權 | 可公開？ | 進成品？ | 備註 |
 |---|---|---|---|---|---|---|
+| 01_proto-web/assets/backgrounds/ams.webp | 圖（照片改作） | Wikimedia Commons：Amsterdam free canal photo with brick old bridge, location Reguliersgracht 01-2022；作者 Fons Heijnsbroek；https://commons.wikimedia.org/wiki/File:Amsterdam_free_canal_photo_with_brick_old_bridge,_location_Reguliersgracht_01-2022,_Fons_Heijnbroek.jpg | CC0（原照片），改作為本專案 | 是 | 是（網頁背景，示意） | 經深度重建與 Blender 重新打光；畫面標「示意」並附署名文字 |
+| 01_proto-web/assets/backgrounds/khh.webp | 圖（照片改作） | Wikimedia Commons：Kaohsiung Love River 20180101；作者 xiquinhosilva；https://commons.wikimedia.org/wiki/File:Kaohsiung_Love_River_20180101.jpg | CC BY 2.0（必須顯示作者與授權） | 是 | 是（網頁背景，示意） | 經深度重建與重新打光；畫面顯示「示意｜照片：xiquinhosilva｜CC BY 2.0｜經重建與打光改作」；署名資料 `assets/backgrounds/CREDIT.json`；深度模型 Depth Anything V2 Small（Apache-2.0） |
 | 03_collage-render/avatar-kit/parts、icons、stickers、scenes、previews（參考圖總圖除外） | 圖 | 美術以程式與手繪邏輯自製（本專案） | 本專案自有 | 是 | 是 | 頭是地標替身，非照片；逐檔來源待美術補 |
 | 00_docs/proposal/meaning-v1/、archive/*（示意圖、截圖、影片） | 圖／影片 | 本專案自製 | 本專案自有 | 是 | 否 | 示意用 |
 | 01_proto-web/demo（mp4） | 影片 | 本專案錄製 | 本專案自有 | 是 | 否 | |
