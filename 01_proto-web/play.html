@@ -187,13 +187,13 @@ if (!window.PointerEvent) tapMode = true;
 // 場景上的手勢
 let gs = null; const world = e => { const r = sc.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1600, (e.clientY - r.top) / r.height * 900]; };
 sc.addEventListener('pointerdown', e => { if (!S || S.stage !== 'play' || !V) return; try { sc.setPointerCapture(e.pointerId); } catch (_) {} const [wx, wy] = world(e), mx = role === 'local' ? V.lx : V.x; e.preventDefault();
-  if (Math.abs(wx - mx) < 140 && wy > 400) { gs = { mode: 'press', px: e.clientX, py: e.clientY, wx, wy }; gs.timer = setTimeout(() => { if (gs && gs.mode === 'press') { gs.mode = 'reach'; Net.send({ t: 'reach', role, on: true }); } }, 350); } else gs = { mode: 'tap', px: e.clientX, py: e.clientY, wx, wy }; });
+  if (PlayView.layered(S.city) ? PlayView.hit(S.city, mx, wx, wy, role === 'local' ? 1 : -1) : (Math.abs(wx - mx) < 140 && wy > 400)) { gs = { mode: 'press', px: e.clientX, py: e.clientY, wx, wy }; gs.timer = setTimeout(() => { if (gs && gs.mode === 'press') { gs.mode = 'reach'; Net.send({ t: 'reach', role, on: true }); } }, 350); } else gs = { mode: 'tap', px: e.clientX, py: e.clientY, wx, wy }; });
 sc.addEventListener('pointermove', e => { if (!gs) return; const [wx, wy] = world(e), far = Math.hypot(e.clientX - gs.px, e.clientY - gs.py) > 10;
   if (gs.mode === 'press' && far) { clearTimeout(gs.timer); gs.mode = 'cancel'; } else if (gs.mode === 'tap' && far) gs.mode = 'cancel';
   else if (gs.mode === 'reach' && role === 'local' && far && performance.now() - (gs.lastD || 0) > 80) { gs.lastD = performance.now(); gs.dragging = true; Net.send({ t: 'drag', role, x: Math.round(wx), y: Math.round(wy) }); } });
-const scEnd = e => { if (!gs) return; clearTimeout(gs.timer); const [wx] = world(e);
-  if (gs.mode === 'tap') Net.send({ t: 'goto', role, x: Math.round(wx) }); // 點目的地（備案）
-  if (gs.mode === 'reach') { if (gs.dragging && role === 'local') Net.send({ t: 'give', role, x: Math.round(wx) }); Net.send({ t: 'reach', role, on: false }); }
+const scEnd = e => { if (!gs) return; clearTimeout(gs.timer); const [wx, wy] = world(e);
+  if (gs.mode === 'tap') Net.send({ t: 'goto', role, x: Math.round(PlayView.gx(S.city, wx, wy, true, role === 'local' ? 1 : -1)) }); // 點目的地（備案）
+  if (gs.mode === 'reach') { if (gs.dragging && role === 'local') Net.send({ t: 'give', role, x: Math.round(PlayView.gx(S.city, wx, wy, false, role === 'local' ? 1 : -1)) }); Net.send({ t: 'reach', role, on: false }); }
   gs = null; };
 ['pointerup', 'pointercancel'].forEach(t => sc.addEventListener(t, scEnd));
 window.__test = { get tilt() { return tilt; }, get V() { return V; }, get tapMode() { return tapMode; }, setTap: v => { tapMode = v; if (S) render(S); } };

@@ -9,13 +9,20 @@
     ['umbrella', 'wind', 'crowd', 'dragon', 'tulip', 'coffee'].forEach(k => jobs.push(img(`${root}/stickers/${k}.png`).then(i => IMG.stk[k] = i)));
     ['rain', 'tram', 'bikerush', 'market', 'bridgeup', 'scooter', 'queue', 'sun', 'redlight'].forEach(k => jobs.push(img(`${root}/icons/events/${k}.png`).then(i => IMG.ic[k] = i)));
     if (!/[?&]bg=paper\b/.test(location.search)) ['ams', 'khh'].forEach(c => jobs.push(img(`${root}/../backgrounds/${c}.webp`).then(i => PHOTO[c] = i).catch(() => {}))); // 照片背景（失敗就用原本的紙雕場景）
+    if (!/[?&]bg=paper\b/.test(location.search)) jobs.push(loadLayers('ams', `${root}/../backgrounds/layers`).catch(() => {}));
     await Promise.all(jobs);
+  }
+  // 分層站位（阿姆斯特丹）：背景→腳底陰影→人偶→遮擋層；任何一張載入失敗就退回原本的照片背景
+  const LAY = {};
+  async function loadLayers(c, dir) {
+    const [back, near, far, gj] = await Promise.all([img(`${dir}/${c}2_back.webp`), img(`${dir}/${c}2_occ_near.webp`), img(`${dir}/${c}2_occ_far.webp`), fetch(`${dir}/${c}2_ground.json`).then(r => r.json())]);
+    LAY[c] = { back, occ: { near, far }, g: gj };
   }
   // 照片背景：授權清楚的照片（經重建與打光改作），一律標「示意」；高雄為 CC BY 2.0，必須顯示作者與授權
   const PHOTO = {}, CREDIT = { ams: '示意｜照片：Fons Heijnsbroek（CC0），經重建與打光改作', khh: '示意｜照片：xiquinhosilva｜CC BY 2.0｜經重建與打光改作' };
   function photoBg(city) {
-    const im = PHOTO[city], cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
-    const k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k; ctx.drawImage(im, (W - w) / 2, -(h - H) * .8, w, h); // 填滿並偏下取景（人物站在下方）
+    const im = (LAY[city] && LAY[city].back) || PHOTO[city], cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+    const k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k; ctx.drawImage(im, (W - w) / 2, -(h - H) * (LAY[city] ? 1 : .8), w, h); // 填滿並偏下取景（人物站在下方）
     ctx.textAlign = 'left'; ctx.font = '18px "Noto Sans TC","WenQuanYi Zen Hei",sans-serif'; ctx.textBaseline = 'middle'; const t = CREDIT[city], tw = ctx.measureText(t).width;
     ctx.fillStyle = 'rgba(14,12,22,.62)'; ctx.fillRect(16, 100, tw + 20, 30); ctx.fillStyle = '#fff'; ctx.fillText(t, 26, 115);
     return cv;
@@ -23,10 +30,10 @@
   const TINT = { '早上': null, '中午': 'rgba(255,255,200,.10)', '晚上': 'rgba(60,30,110,.30)' };
   function bg(city, tod) { // 遠＋中景合成（人物在其後）；近景另畫在人物前
     const k = city; if (BGC[k]) return BGC[k];
-    if (PHOTO[city]) return BGC[k] = photoBg(city);
+    if (PHOTO[city] || LAY[city]) return BGC[k] = photoBg(city);
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d'); ctx.drawImage(IMG.sc[city + 'far'], 0, 0, W, H); ctx.drawImage(IMG.sc[city + 'mid'], 0, 0, W, H); return BGC[k] = cv;
   }
-  function near(ctx, city) { if (PHOTO[city]) return; ctx.drawImage(IMG.sc[city + 'near'], 0, 0, W, H); }
+  function near(ctx, city) { if (PHOTO[city] || LAY[city]) return; ctx.drawImage(IMG.sc[city + 'near'], 0, 0, W, H); }
   function tint(ctx, tod) { if (TINT[tod]) { ctx.fillStyle = TINT[tod]; ctx.fillRect(0, 0, W, H); } }
   const feetCy = s => FEET - .32 * s; // 骨架髖位置：腳著地
   function R(ctx, x, y, w, h, fill, seed = 1, bd = 4) { sticker(ctx, torn([[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]], rng(seed), 1.5, 10), fill, { border: bd }); }
@@ -71,5 +78,5 @@
   function rain(ctx, t, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,60,100,.28)'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = 'rgba(210,230,255,.85)'; ctx.lineWidth = 3; const r = rng(5); for (let i = 0; i < 150; i++) { const x = r() * W, sp = 900 + r() * 500, y = (r() * H + t * sp) % H; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 10, y + 36); ctx.stroke(); } ctx.fillStyle = 'rgba(150,190,230,.55)'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(250 + i * 260, 805 + (i % 2) * 10, 70, 10, 0, 0, 7); ctx.fill(); } CL.cloud && CL.cloud(ctx, 400, 110, 60, rng(3)); CL.cloud && CL.cloud(ctx, 900, 90, 70, rng(4)); ctx.restore(); }
   function redlight(ctx, a) { ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#333'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(840, 800); ctx.lineTo(840, 520); ctx.stroke(); R(ctx, 840, 480, 70, 130, '#222', 6, 4); circle(ctx, 840, 450, 24, '#ff2a2a', 3); circle(ctx, 840, 510, 24, '#444', 3); ctx.restore(); }
   function bubble(ctx, x, y, s, col = '#ffe14d', col2 = '#1b1b1b') { ctx.save(); circle(ctx, x, y, 34, col, 4); ctx.fillStyle = col2; ctx.font = '900 44px "Noto Sans TC","WenQuanYi Zen Hei",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y + 3); ctx.restore(); }
-  g.Scene = { W, H, FEET, GOALX, IMG, load, near, tint, bg, feetCy, tram, rider, walker, stall, bridgeUp, dragon, tulip, cup, tea, steam, wind, sunS, rain, redlight, bubble, R, circle };
+  g.Scene = { LAY, W, H, FEET, GOALX, IMG, load, near, tint, bg, feetCy, tram, rider, walker, stall, bridgeUp, dragon, tulip, cup, tea, steam, wind, sunS, rain, redlight, bubble, R, circle };
 })(window);

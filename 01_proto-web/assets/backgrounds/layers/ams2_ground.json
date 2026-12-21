@@ -1,0 +1,80 @@
+{
+ "scene": "ams2",
+ "layer_size": [
+  1920,
+  1440
+ ],
+ "depth_thresholds": {
+  "mid": 0.22156508266925812,
+  "fg": 0.4524427056312561
+ },
+ "horizon_y_norm": 0.4655330477790372,
+ "person_height_formula": "person_h = c*(foot_y_norm - horizon_y_norm)  (單位：畫面高度；c=0.800)",
+ "c": 0.8,
+ "stack_order": [
+  "back (opaque)",
+  "mid (alpha)",
+  "PERSON",
+  "fg (alpha)"
+ ],
+ "contact_shadow": "腳底畫橢圓 width=0.55*人高, height=0.10*人高, 黑色 opacity 0.35, blur 6px；再疊一層更小更深(0.5*寬, opacity 0.5, blur 2px)",
+ "note": "平面公式只決定遠近縮放；可站範圍以 walkable_polygons 為準（自動偵測會把水面當地面，已改手標）。",
+ "walkable_polygons": {
+  "右岸人行道": [
+   [
+    0.88,
+    0.57
+   ],
+   [
+    0.96,
+    0.53
+   ],
+   [
+    1.0,
+    0.52
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.88,
+    1.0
+   ],
+   [
+    0.84,
+    0.85
+   ],
+   [
+    0.865,
+    0.7
+   ]
+  ]
+ },
+ "foot_y_range_norm": {
+  "右岸人行道": [
+   0.52,
+   1.0
+  ]
+ },
+ "spots": {
+  "右岸人行道": {
+   "foot_norm": [
+    0.93,
+    0.88
+   ],
+   "foot_depth": 0.8342369794845581,
+   "person_h_norm": 0.3315735617767703,
+   "occluder": "ams2_occluder_右岸人行道.webp"
+  },
+  "右岸人行道(遠)": {
+   "foot_norm": [
+    0.9,
+    0.66
+   ],
+   "foot_depth": 0.42886704206466675,
+   "person_h_norm": 0.15557356177677029,
+   "occluder": "ams2_occluder_右岸人行道_遠.webp"
+  }
+ }
+}
