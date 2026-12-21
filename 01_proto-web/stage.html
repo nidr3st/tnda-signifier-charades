@@ -151,6 +151,7 @@ function drawCell() {
   slotCard(800 - ldx, yy, 'l', k, sc); slotCard(800 + ldx, yy, 'v', k, sc);
   topBar(); taskPill(task.text.replace(/【佔位[^】]*】/, ''));
   if (st === 'brief') { const g = CITY[s.visitor] + '組員：' + task.goal + '前有人在等你'; ctx.save(); ctx.font = `700 30px ${FONT}`; const w = ctx.measureText(g).width + 60; rr(800 - w / 2, 182 + o, w, 50, 25); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill(); ctx.restore(); txt(g, 800, 208 + o, 30, INK); }
+  if (st === 'brief' || st === 'play') { const h = '找到彼此，一起完成這件事'; ctx.save(); ctx.font = `700 30px ${FONT}`; const w = ctx.measureText(h).width + 56; rr(800 - w / 2, 750, w, 50, 25); ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fill(); ctx.restore(); txt(h, 800, 776, 30, INK); }
   if (st === 'play') { ctx.save(); ctx.beginPath(); ctx.arc(1500, 150 + o, 46, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); txt(String(Math.max(0, Math.ceil(T.playSec - c.pt))), 1500, 152 + o, 54, INK); }
   if (c.done) { ctx.save(); ctx.globalAlpha = big; const m = c.meet; pill(m ? '靠近了' : '晚到的版本', 800, 205 + o, 40, '#fff', m ? GREEN : '#6a6a80', -.02); if (c.carryInfo) pill('帶著：' + c.carryInfo.label + '　下一段牌堆多一張', 800, 262 + o, 28, INK, GOLD); ctx.restore(); }
   statusLine(); pill('內容為佔位', 1490, 800, 20, '#fff', '#6a6a80');
