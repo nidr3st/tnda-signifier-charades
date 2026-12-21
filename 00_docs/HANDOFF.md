@@ -3,7 +3,7 @@
 > 用途：交給接手者（美術為主）與後續 agent，說明已完成的工作、流程、互動體驗、必須保留的條件與督導範圍。
 > 標記：【已定】＝專案文件寫明；【推測】＝依資料推論，待確認；【未測】＝尚未實測；【未確認】＝無法核對。
 > 一頁圖：`00_docs/overview-images/file-guide.png`（檔案導覽）、`status.png`（目前進度）。整理日期：2026-12-21。
-> 這是總入口；美術範圍細節見 [HANDOFF-ART.md](HANDOFF-ART.md)，已定／未定與待優化清單見 [STATUS.md](STATUS.md)，每個檔案在哪見 [FILE-GUIDE.md](FILE-GUIDE.md)。
+> 專案入口與實行流程在根目錄 `README.md`；本檔是交接說明。美術範圍細節見 [HANDOFF-ART.md](HANDOFF-ART.md)，已定／未定與待優化清單見 [STATUS.md](STATUS.md)，每個資料夾與檔案在哪見根目錄 README.md 與 `00_docs/README.md`。
 
 ## 1. 這個專案是什麼（一句話）
 高雄與阿姆斯特丹各一位組員，1v1 遠端連線。一人當「訪客」，去對方城市「完成那座城市的一天」；另一人是「在地人」。核心提問：**沒有抵達一座城市，能不能完成那座城市的一天？**【已定】
@@ -82,7 +82,7 @@
 「見專案資料夾」＝目前只在專案共用資料夾，尚未放進 repo；其餘路徑都已在 repo。
 | 要看什麼 | 位置 |
 |---|---|
-| 檔案導覽與目前進度 | `00_docs/FILE-GUIDE.md`、`00_docs/STATUS.md`（PNG 在 `00_docs/overview-images/`） |
+| 檔案導覽與目前進度 | `README.md`、`00_docs/STATUS.md`（PNG 在 `00_docs/overview-images/`） |
 | 規格（唯一依據） | `00_docs/proposal/spec-v6/spec.md`、`spec-v6.1.md` |
 | 四段劇本與牌守則 | `00_docs/proposal/script-v1/script.md`、`card-bank-guidelines.md` |
 | 牌的草稿與填寫表 | `00_docs/proposal/card-draft-v1/`（已合併） |
@@ -98,7 +98,4 @@
 | 放檔規則 | `00_docs/FILING-RULES.md`、`ASSETS.md` |
 
 ## 9. 建議的接手順序
-1. 看 FILE-GUIDE.md 與 STATUS.md → 讀 spec.md、spec-v6.1.md → 看流程圖 v9.2。
-2. 打開原型與聲音試聽，實際感受一遍。
-3. 讀 HANDOFF-ART.md 與授權規則，再開始美術。
-4. 有任何「待定」項要動手前，先向督導者（廖禹涵）確認。
+見根目錄 `README.md` 的「實行流程」（讀順序、啟動、自我檢查、依角色起手任務、分支與 PR、不確定時）。有任何「待定」項要動手前，先向督導者（廖禹涵）確認。

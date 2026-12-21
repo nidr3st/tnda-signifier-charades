@@ -1,44 +1,71 @@
-# README｜SIGNIFIER City to City（高雄 × 阿姆斯特丹）
+# SIGNIFIER City to City（高雄 × 阿姆斯特丹）
+> repo 唯一入口。給組員與接手的 AI 工具。最後更新：2026-12-21。
 
-> 用途：雙城互動作品的 repo 簡介與資料夾說明
-> 最後更新：2026-12-21
-
-## 1. 簡介
+## 專案是什麼
+雙城互動網站，1v1 遠端：高雄與阿姆斯特丹各一位組員，訪客用虛擬化身完成對方城市的一天（一天四段；每段放一張牌、同框演 10 秒、定格貼海報；一天結束後解鎖「抵達的一刻」；換邊；輸出兩張海報）。不評比、不計分。視覺走紙片拼貼。
 團隊 TERMINAL 5：PM 范佐羽、企劃 趙承恩、程式 廖禹涵、美術 蘇宥綺；合作企業：超維度。
+展演：2027-01-13 壓力測試、2027-01-14 評圖；當天有組員在阿姆斯特丹遠端連線。形式為示意網站加預錄備案。
 
-現行玩法（規格 v6，未試玩）：1v1，訪客用虛擬化身完成對方城市的一天；每段時段補一格，一天完成後解鎖「抵達的一刻」（對岸即時鏡頭拼貼化）；換邊；輸出兩張城市一天海報；不評比。視覺走拼貼。
-展演日期：2027-01-13 壓力測試、2027-01-14 評圖；當天有組員在阿姆斯特丹遠端連線。展演形式：示意網站加預錄備案（連線不穩時改用預錄）。
+## 實行流程（照順序做）
 
-**給 AI 工具與接手組員：先讀 AGENTS.md，再讀 [技術與流程總覽](00_docs/OVERVIEW-tech-and-flow.md)（用了哪些技術、為什麼、現行流程、檔案地圖、待辦；附一頁圖）。** 版本號太多時看 [VERSIONS.md](VERSIONS.md)（每個 v 幾是做什麼、哪個是現行）。**新增檔案前先看 [放檔規則](00_docs/FILING-RULES.md)；接手先讀 [交接總說明](00_docs/HANDOFF.md)，美術再看 [美術接手說明](00_docs/HANDOFF-ART.md)**。
-
-## 現行版一覽（只看這張；完整版本史見 VERSIONS.md）
-| 項目 | 現行版 | 位置 |
+### 1. 讀（依序，約 30 分鐘）
+| 順序 | 檔案 | 讀完要知道 |
 |---|---|---|
-| 規格 | spec-v6＋v6.1 | `00_docs/proposal/spec-v6/` |
-| 交接單 | handoff-v3＋addendum | `00_docs/proposal/handoff-v3.md` |
-| 劇本 | script-v1（一天四段） | `00_docs/proposal/script-v1/` |
-| 流程圖 | v9.2 | `00_docs/flowcharts/v9-2/index.html` |
-| 網頁原型 | v11（含連線測試頁） | `01_proto-web/` |
-| 美術 | 紙片拼貼；造型庫 avatar-kit | `03_collage-render/avatar-kit/STYLE.md` |
-| 連線與額度 | PeerJS＋TURN 備援 | `00_docs/research/network-quota.md` |
-| 舊東西 | 已刪或只留摘要，可從 git 歷史（commit 2e6d7cc）還原 | `05_prototypes-archive/README.md` |
+| 1 | `00_docs/HANDOFF.md` | 做了什麼、玩法、必須保留的條件、誰管什麼、專案期望 |
+| 2 | `00_docs/STATUS.md` | 已定、未定、進行中的事項與負責方；已知問題與自我檢查 |
+| 3 | `00_docs/proposal/spec-v6/spec.md`、`spec-v6.1.md` | 規格；兩者有出入以 spec-v6.1 為準 |
+| 4 | `00_docs/proposal/script-v1/script.md` | 一天四段怎麼演、備援路徑 |
+| 5 | `00_docs/flowcharts/v9-2/index.html`、`script-v1/flow-script-map.md` | 流程圖，以及它與劇本的逐頁對照 |
+| 6 | `AGENTS.md` | 協作規則、授權規則、保護範圍 |
+| 7 | 依角色（見第 4 步）的文件 | 自己的範圍 |
+需要時再查：`00_docs/OVERVIEW-tech-and-flow.md`（技術總覽）、`00_docs/research/`（連線、手機、AR/3D 評估）、`VERSIONS.md`（哪個版本是現行）、`00_docs/README.md`（00_docs 主題索引）。
 
-## 2. 資料夾
+### 2. 啟動
+在 repo 根目錄：`python3 01_proto-web/tools/server.py 8790`（只需 Python 3 標準庫）。
+- 大螢幕 `http://localhost:8790/stage.html`；手機 `play.html?me=khh`（高雄）、`play.html?me=ams`（阿姆斯特丹）；主持控台 `host.html`；造型 `costume.html`；連線測試 `nettest.html`。
+- 沒有伺服器時：在 `01_proto-web/` 執行 `python3 -m http.server 8791`，同一瀏覽器開多個分頁。
+- 手機開鏡頭需要 https 或 localhost。
+
+### 3. 自我檢查（改完、開 PR 前）
+| 目的 | 指令 |
+|---|---|
+| 放檔位置 | `python3 04_tools/check_layout.py origin/main` |
+| 受保護檔案 | `python3 04_tools/check_protected.py origin/main` |
+| 美術範圍與造型庫（`art/` 分支） | `python3 04_tools/check_art_scope.py origin/main --force`、`python3 04_tools/check_art_assets.py` |
+| 授權 | 新增圖、音、影、字型一律登記 `ASSETS.md` |
+
+### 4. 依角色的起手任務與可改範圍
+| 角色 | 先讀 | 起手任務 | 可改範圍 |
+|---|---|---|---|
+| 美術 | `00_docs/HANDOFF-ART.md`、`00_docs/art-direction/ART-FILE-MAP.md` | 跑原型截改前圖；用一個場景試做「2.5D 切層與 3D 接合」 | `01_proto-web/assets/`、`css/ui.css`、四支 `render/`（skin_collage、collage_kit、scene、doll）、`images/`、`03_collage-render/`、`00_docs/art-direction/`、`ASSETS.md` |
+| 程式 | `01_proto-web/README.md`、`01_proto-web/NETWORK.md` | 跑 `nettest.html`；對照 STATUS 的連線與測試待辦 | `01_proto-web/`、`04_tools/`、`00_docs/research/` |
+| 聲音 | `01_proto-web/tech/sound-v1/`、`04_tools/sound-v1/` | 聽測待聽項；處理後方定位 | `01_proto-web/tech/sound-v1/`、`04_tools/sound-v1/` |
+| 文件、流程圖 | `00_docs/FILING-RULES.md`、`00_docs/flowcharts/method/` | 流程圖 v9.3 重出、補「判斷不到帶著」頁 | `00_docs/flowcharts/`（新增版本）、`00_docs/research/` |
+| 牌內容（組員） | `00_docs/proposal/card-draft-v1/`、`script-v1/card-bank-guidelines.md` | 改寫牌草稿 | 只改 `01_proto-web/data/content.json` 的內容 |
+
+### 5. 分支與 PR
+- 不直接推 `main`，不強制推送。從 `main` 開分支：美術用 `art/主題`，其他用 `名字/主題`。
+- 一個 PR 做一件事；說明寫「改了什麼、為什麼、有沒有動到待定項」，用 PR 範本（美術在網址後加 `?template=art.md`）。
+- 受保護檔案只能新增，不能修改或刪除；要改請在 PR 留言說明，由維護者 `@nidr3st` 處理。刪舊檔只走 PR，說明理由。
+- 文字一律用中性協作措辭；用「備援路徑」，不用「失敗路徑」。
+
+### 6. 不確定時
+- 已定或未定：看 `00_docs/STATUS.md`；待定項動手前先問維護者（廖禹涵）。
+- 哪個版本是現行：`VERSIONS.md`。新檔放哪：`00_docs/FILING-RULES.md`。
+- 規格與文件有出入：以 spec-v6.1 為準，並在 PR 說明回報出入處。
+
+## 資料夾
 | 資料夾 | 內容 |
 |---|---|
-| 00_docs/OVERVIEW-tech-and-flow.md | **技術與流程總覽**（接手第一份讀；一頁圖在 overview-images/） |
-| 00_docs/proposal/ | 現行：spec-v6、handoff-v3、concept-v1、meaning-v1（示意圖）、archive-candidates.md（整理結果）；舊版只留 archive/ 內少數文字紀錄，其餘在 git 歷史 |
-| 00_docs/research/ | 技術查證（網路、鏡頭、費用）、真機測項 |
-| 00_docs/flowcharts/ | v9-2 流程圖（現行）；method/ 畫法（v3–v8 舊版已刪，見 git 歷史） |
-| 00_docs/data-sources/、art-direction/ | 資料來源；美術方向與參考圖 |
-| 01_proto-web/ | 網頁原型 v11（依 spec-v6／v6.1；埠 8790；另有連線測試頁） |
-| 03_collage-render/ | 拼貼渲染程式與造型庫 avatar-kit/ |
-| 04_tools/ | 輔助腳本：檢查（`check_*.py`）、照片重建（`photo-to-model/`）、聲音（`sound-v1/`）、概覽圖產生等 |
-| 05_prototypes-archive/ | 只剩一頁摘要 README（舊原型已刪，可從 git 歷史還原） |
+| `00_docs/proposal/` | 規格 spec-v6／v6.1、劇本 script-v1、交接單 handoff-v3、牌草稿 |
+| `00_docs/flowcharts/` | v9-2 現行流程圖（22 頁，WebP）；method/ 畫法 |
+| `00_docs/art-direction/` | 風格評估、美術 v8、時差視覺、字型、美術檔案對照表 |
+| `00_docs/research/` | 連線與額度、手機能力、AR/3D、照片重建、UX 審查 |
+| `00_docs/data-sources/`、`overview-images/` | 資料來源；一頁圖總覽 |
+| `01_proto-web/` | 網頁原型 v11（埠 8790），含連線測試頁與聲音小樣 |
+| `03_collage-render/` | 造型庫 avatar-kit（現用）、v8、v9 |
+| `04_tools/` | 檢查腳本、照片重建、聲音、概覽圖產生 |
+| `05_prototypes-archive/` | 舊原型摘要（原檔已刪，可從 git 歷史還原，commit `2e6d7cc`） |
 
-## 3. 執行方式
-在 repo 根目錄 `python3 01_proto-web/tools/server.py 8790`，細節見 AGENTS.md 第 5 節。
-
-## 4. 圖片與素材授權
-repo 是公開的。所有圖片、字型、影片、程式庫都登記在 `ASSETS.md`；來源或授權不明的不得放入，參考圖只記網址不放圖檔。規則細節見 AGENTS.md 第 9 節。
-
+## 圖片與素材授權
+repo 是公開的。所有圖片、字型、影片、程式庫都登記在 `ASSETS.md`；來源或授權不明的不得放入，參考圖只記網址不放圖檔。細節見 `AGENTS.md` 第 9 節。
