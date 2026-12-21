@@ -51,6 +51,8 @@
 | 跨國實測與 30 分鐘掛機 | 未做 | 排定日期（1/13 前） | 維護者、阿姆斯特丹組員 | `00_docs/research/testing.md` |
 | 牌內容與四段任務文字 | 初版草稿；內容待組員提供 | 兩位組員改寫並回報 | 組員 | `00_docs/proposal/card-draft-v1/` |
 | 「晚到」名稱、F4、spec-v6.1「不扣分」 | 維持原詞 | 時差視覺定案後一併同步 | 玩法負責人 | `00_docs/proposal/script-v1/flow-script-map.md` |
+| 高雄站位與背景分層 | 阿姆斯特丹已用分層站位；高雄站位是粗估，原圖有浮水印 | 裁掉浮水印後接高雄；之後換深度視差版 | 美術／照片串 | `01_proto-web/assets/backgrounds/layers/`、`00_docs/art-direction/ART-FILE-MAP.md` |
+| 網站兩個版本 | 預設照片背景；`?bg=paper` 是紙雕初版 | 美術定案後決定保留哪一版 | 維護者 | `01_proto-web/README.md` |
 | 流程圖 v9.3 | 圖片內嵌舊字樣、虛線草圖頁待重出 | 時差與用語定案後重出 | 流程圖 | `00_docs/flowcharts/v9-2/CHANGES.md` |
 | 冷啟動測試 | 已做一次：全新 agent 只讀 repo 回答 10 題；找出的矛盾已修（本 PR），剩餘待辦見本檔最後一節 | 每次大改後重做 | 維護者 | 根目錄 `README.md`、本檔最後一節 |
 

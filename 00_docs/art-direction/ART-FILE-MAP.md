@@ -24,3 +24,8 @@
 3. 依 `04_tools/photo-to-model/` 的流程做深度重建、切層、再打光，輸出網頁背景。
 4. 放進 `01_proto-web/assets/backgrounds/`，登記 `ASSETS.md` 與 `CREDIT.json`；畫面標「示意」並顯示署名。
 
+## 站位分層（人偶站進照片場景）
+- 分層資料：`01_proto-web/assets/backgrounds/layers/`（阿姆斯特丹：背景、近遠兩張遮擋層、`ams2_ground.json` 的可站範圍與人高公式）；程式在 `01_proto-web/render/playview.js`。
+- 高雄還沒接：站位粗估，原圖左下角有攝影師小字浮水印，要先裁掉。
+- 之後換成深度視差版時，沿用同樣的疊放順序：背景、腳底陰影、人偶、遮擋層。
+

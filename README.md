@@ -84,6 +84,11 @@
 ## 圖片與素材授權
 repo 是公開的。所有圖片、字型、影片、程式庫都登記在 `ASSETS.md`；來源或授權不明的不得放入，參考圖只記網址不放圖檔。細節見 `AGENTS.md` 第 9 節。
 
+## 網站網址
+- 現在這一版（照片背景）：https://nidr3st.github.io/tnda-signifier-charades/01_proto-web/stage.html
+- 初版（紙雕背景）：同一個網址後面加 `?bg=paper`
+- 手機：`play.html?me=khh`（高雄）、`play.html?me=ams`（阿姆斯特丹）；連線方式與限制見 `00_docs/HANDOFF.md` 的 5.7 節。
+
 ## 名詞白話對照
 | 名詞 | 白話 |
 |---|---|
