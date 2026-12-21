@@ -73,7 +73,7 @@
 完整清單（含現況、建議下一步、負責位置、優先度）見 [STATUS.md](STATUS.md)。重點：「沒會合」那一格的名稱（維持原詞）、「帶著」的判斷方式、第四段是半夜或清晨、牌的實際內容、兩地時差視覺的做法、美術最終風格。全部玩法**尚未試玩**；跨國連線、真手機、真鏡頭、傾斜、抵達的一刻即時鏡頭皆【未測】。
 
 ## 8. 附檔清單與位置（repo 路徑）
-「見專案資料夾」＝目前只在專案共用資料夾，尚未放進 repo；「PR #n」＝已開 PR，合併後才在 repo。
+「見專案資料夾」＝目前只在專案共用資料夾，尚未放進 repo；其餘路徑都已在 repo。
 | 要看什麼 | 位置 |
 |---|---|
 | 檔案導覽與目前進度 | `00_docs/FILE-GUIDE.md`、`00_docs/STATUS.md`（PNG 在 `00_docs/overview-images/`） |
@@ -81,13 +81,13 @@
 | 四段劇本與牌守則 | `00_docs/proposal/script-v1/script.md`、`card-bank-guidelines.md` |
 | 牌的草稿與填寫表 | `00_docs/proposal/card-draft-v1/`（已合併） |
 | 網站交接單 | `00_docs/proposal/handoff-v3.md`、`handoff-v3-addendum.md` |
-| 流程圖 | `00_docs/flowcharts/v9-2/`（現行） |
-| UX 審查與三份清單 | `00_docs/research/ux-review-v1/`（PR #46） |
+| 流程圖與對照 | `00_docs/flowcharts/v9-2/`（現行，22 頁）；與劇本的對照見 `00_docs/proposal/script-v1/flow-script-map.md` |
+| UX 審查與三份清單 | `00_docs/research/ux-review-v1/` |
 | 連線說明 | `01_proto-web/NETWORK.md`、`00_docs/research/net-backup/`；白話版見專案資料夾 |
-| 聲音設計與試聽 | `01_proto-web/tech/sound-v1/`（PR #23，試聽後決定是否合併） |
-| 照片到模型流程 | `00_docs/research/photo-to-model/`（PR #45） |
-| 兩地時差視覺 | `00_docs/art-direction/timediff/`（PR #44） |
-| 美術風格與授權 | `00_docs/art-direction/style-eval-v7/`、`ASSETS.md`；造型庫 v8 見專案資料夾 |
+| 聲音設計與試聽 | `01_proto-web/tech/sound-v1/`（已合併；音質仍在調整，後方定位未解） |
+| 照片到模型流程 | `00_docs/research/photo-to-model/` |
+| 兩地時差視覺與鏡頭規則 | `00_docs/art-direction/timediff/`（含 `camera-rules.md`、motion5） |
+| 美術風格與授權 | `00_docs/art-direction/style-eval-v7/`、`ASSETS.md`；美術 v8 規格見 `00_docs/art-direction/art-v8/`；造型庫 v9 在 `03_collage-render/avatar-kit-v9/`（尚未接入原型）；110 MB 大型庫與風格板見專案資料夾 |
 | 美術接手說明與回報單 | `00_docs/HANDOFF-ART.md`、`00_docs/ART-REPORT.md` |
 | 放檔規則 | `00_docs/FILING-RULES.md`、`ASSETS.md` |
 
