@@ -1,4 +1,5 @@
 # 第二輪管線：照片 → 深度 → 空間感加強（大氣透視＋接觸陰影）→ 切層補洞
+# 執行目錄：04_tools/photo-to-model/；需要 models/da2s.onnx（取得方式見 00_docs/research/photo-to-model/美術組員照做流程_重建版v1.md 第 7 節）
 # 用法：python pipeline.py <照片> <輸出資料夾>
 import sys, os, json, time
 import numpy as np, cv2, onnxruntime as ort
@@ -21,7 +22,7 @@ sc = long / max(H, W); nh, nw = int(H * sc) // 14 * 14, int(W * sc) // 14 * 14
 x = cv2.resize(a, (nw, nh), interpolation=cv2.INTER_CUBIC)
 x = ((x - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]).transpose(2, 0, 1)[None].astype(np.float32)
 t = time.time()
-o = ort.InferenceSession('/tmp/models/da2s.onnx').run(None, {'pixel_values': x})[0][0]
+o = ort.InferenceSession('models/da2s.onnx').run(None, {'pixel_values': x})[0][0]
 print('depth sec', round(time.time() - t, 2))
 d = cv2.resize(o, (W, H), interpolation=cv2.INTER_CUBIC)
 lo, hi = np.percentile(d, 1), np.percentile(d, 99)
