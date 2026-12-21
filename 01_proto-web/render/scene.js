@@ -8,7 +8,7 @@
     ['ams', 'khh'].forEach(c => ['far', 'mid', 'near'].forEach(l => jobs.push(img(`${root}/scenes/${c}_morning_${l}.png`).then(i => IMG.sc[c + l] = i))));
     ['umbrella', 'wind', 'crowd', 'dragon', 'tulip', 'coffee'].forEach(k => jobs.push(img(`${root}/stickers/${k}.png`).then(i => IMG.stk[k] = i)));
     ['rain', 'tram', 'bikerush', 'market', 'bridgeup', 'scooter', 'queue', 'sun', 'redlight'].forEach(k => jobs.push(img(`${root}/icons/events/${k}.png`).then(i => IMG.ic[k] = i)));
-    ['ams', 'khh'].forEach(c => jobs.push(img(`${root}/../backgrounds/${c}.webp`).then(i => PHOTO[c] = i).catch(() => {}))); // 照片背景（失敗就用原本的紙雕場景）
+    if (!/[?&]bg=paper\b/.test(location.search)) ['ams', 'khh'].forEach(c => jobs.push(img(`${root}/../backgrounds/${c}.webp`).then(i => PHOTO[c] = i).catch(() => {}))); // 照片背景（失敗就用原本的紙雕場景）
     await Promise.all(jobs);
   }
   // 照片背景：授權清楚的照片（經重建與打光改作），一律標「示意」；高雄為 CC BY 2.0，必須顯示作者與授權
