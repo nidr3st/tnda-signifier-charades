@@ -29,7 +29,7 @@
 | 項目 | 位置 |
 |---|---|
 | 規格 v6／v6.1、一天四段劇本、牌守則與草稿 | `00_docs/proposal/` |
-| 流程圖 v9.2（22 頁，含 F7）與流程圖／劇本對照表 | `00_docs/flowcharts/v9-2/`、`00_docs/proposal/script-v1/flow-script-map.md` |
+| 流程圖 v9.2（24 頁，含 F7、F4 與 F8 草案）與流程圖／劇本對照表 | `00_docs/flowcharts/v9-2/`、`00_docs/proposal/script-v1/flow-script-map.md` |
 | 美術 v8 規格、造型庫 v9（尚未接入原型） | `00_docs/art-direction/art-v8/`、`03_collage-render/avatar-kit-v9/` |
 | 照片重建第一版與 run3 腳本 | `00_docs/research/photo-to-model/`、`04_tools/photo-to-model/` |
 | 時差視覺 motion1–5 與鏡頭規則 | `00_docs/art-direction/timediff/` |
@@ -82,7 +82,7 @@
 | 聲音 | 試聽版已合併，持續調整；後方定位仍未解 | 品質要求高；耳機或其他播放效果能否做到仍在研究 | 試聽後決定方向，音檔由聲音負責人處理 | 聲音負責人 | 高 |
 | 手機震動 | 觸覺實驗室已有 iPhone 實測（已合併） | iPhone 與 Android 行為不同，部分情況無法觸發 | 以畫面與聲音為主，震動當加分；依實測結果更新規格 | 技術／`00_docs/research/` | 低 |
 | 連線穩定度 | 兩地連線與中繼基本測試已通過 | 跨國實測、長時間掛機、備援帳號尚待安排 | 依測試計畫安排時間（`00_docs/research/testing.md`） | 維護者 | 高 |
-| 流程圖補頁 | F7（傾斜沒授權）已補為第 22 頁；其餘頁維持 | 無 | 無 | 流程圖 | 已完成 |
+| 流程圖補頁 | F7 第 22 頁；F4 草案第 23 頁、F8 第 24 頁；原型補 F5 坐下、F7 傾斜選配 | 無 | 無 | 流程圖 | 已完成 |
 | 流程圖 v9.2 圖片文字 | 部分圖片內嵌舊字樣（含頁名「失敗路徑」，已改稱「備援路徑」）；手機任務文字仍寫「會合」，S5、S5b、F6 手機畫面為虛線草圖 | 需重新出圖才能改 | 與下一版流程圖（v9.3）一併處理 | 流程圖 | 低 |
 | 素材授權登記 | `ASSETS.md` 已登記現有素材 | 新素材需持續登記；照片須標示作者 | 每個 PR 勾選素材授權；CC BY 在版權頁標示 | 所有人 | 中 |
 
@@ -120,7 +120,7 @@
 | 聲音後方定位 | 前、左右可行，後方仍未解；音質持續調整 | `01_proto-web/tech/sound-v1/`、`04_tools/sound-v1/` |
 | 跨國與長時間測試 | 未做：跨國實測、30 分鐘掛機 | `00_docs/research/testing.md`、`net-backup/cross-country-test-plan.md` |
 | 備援連線帳號 | 未建立或未交接；帳號資訊不放 repo | `00_docs/research/net-backup/accounts-and-setup.md` |
-| 備援路徑 | 流程圖 F1–F7 與劇本第 7 節；「判斷不到帶著」尚無流程圖頁 | `00_docs/proposal/script-v1/flow-script-map.md` |
+| 備援路徑 | 流程圖 F1–F8 與劇本第 7 節（逐頁對照 `fallback-table.md`） | `00_docs/proposal/script-v1/flow-script-map.md` |
 | 流程圖圖片內嵌舊字樣 | 待 v9.3 重出 | `00_docs/STATUS.md` |
 | 造型庫 v9 | 2 倍尺寸，錨點需同步放大，尚未接入原型 | `03_collage-render/avatar-kit-v9/` |
 | 原型小問題 | 牌內容在公開訊息裡可讀、放牌不能撤回、中午與傍晚只換色調 | `01_proto-web/README.md` 已知缺口 |
