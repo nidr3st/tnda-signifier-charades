@@ -21,15 +21,19 @@
 | 阿姆斯特丹端能拍什麼、人數、網路、展演時長 | 向組員確認 |
 
 ## 3. 先讀順序
-1. `00_docs/proposal/spec-v6/spec.md`（規格）
-2. `00_docs/proposal/handoff-v3.md`（交接單：能先做什麼、驗收、失敗路徑、第一句指令）
-3. `00_docs/proposal/concept-v1/concept-anchor.md`（保留／不採／偏離原企劃書之處）
-4. `00_docs/proposal/meaning-v1/`（1–6 號示意圖，6 號＝抵達的一刻）
-5. `00_docs/research/`（技術查證：網路、鏡頭、費用、金鑰；`feasibility-checklist-8-tests.md`＝真機要測的 8 項，舊版寫的但仍有用）
-6. 美術：`03_collage-render/avatar-kit/STYLE.md`、`README.md`
-7. 流程圖 v9.2：`00_docs/flowcharts/v9-2/index.html`（簡易版 `simple/`、與前版差異 `CHANGES.md`；舊版已刪）；畫法：`00_docs/flowcharts/method/`（劇本式：誰→動作→系統→畫面變化；一頁一觸發；切換前後兩格；補失敗路徑）
-8. 舊版整理結果：`00_docs/proposal/archive-candidates.md`；新檔放哪看 `00_docs/FILING-RULES.md`
-
+以根目錄 `README.md` 的「實行流程」為準，順序如下：
+1. `00_docs/HANDOFF.md`（交接說明：做了什麼、玩法、必須保留的條件、誰管什麼）
+2. `00_docs/STATUS.md`（已定、未定、進行中事項、已知問題與自我檢查）
+3. `00_docs/proposal/spec-v6/spec.md` 與 `spec-v6.1.md`（規格；有出入以 spec-v6.1 為準）
+4. `00_docs/proposal/script-v1/script.md`（一天四段劇本與備援路徑）
+5. 流程圖 v9.2：`00_docs/flowcharts/v9-2/index.html`（簡易版 `simple/`、與前版差異 `CHANGES.md`）與對照表 `00_docs/proposal/script-v1/flow-script-map.md`；畫法：`00_docs/flowcharts/method/`
+6. 本檔（協作規則、授權規則）
+之後依需要再讀：
+- `00_docs/proposal/handoff-v3.md`（舊工作區路徑的交接單；能先做什麼、驗收、第一句指令）
+- `00_docs/proposal/concept-v1/concept-anchor.md`（保留／不採／偏離原企劃書之處）、`00_docs/proposal/meaning-v1/`（示意圖，6 號＝抵達的一刻）
+- `00_docs/research/`（技術查證：網路、鏡頭、費用、金鑰；`feasibility-checklist-8-tests.md`＝真機要測的 8 項）
+- 美術：`00_docs/HANDOFF-ART.md`、`03_collage-render/avatar-kit/STYLE.md`
+- 舊版整理結果：`00_docs/proposal/archive-candidates.md`；新檔放哪看 `00_docs/FILING-RULES.md`
 ## 4. 現況：哪些已是新版、哪些還是舊版
 | 項目 | 狀態 |
 |---|---|

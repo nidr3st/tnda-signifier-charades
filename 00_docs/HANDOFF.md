@@ -1,5 +1,18 @@
 # 交接說明書：SIGNIFIER 雙城一天（程式與玩法側）
 
+## 給接手 agent 的開工提示詞（整段複製貼上給你的 Claude）
+```
+你是這個 repo（SIGNIFIER City to City）的接手 agent。請依序做：
+1. 讀 README.md 的「實行流程」第 1 步所列檔案（HANDOFF、STATUS、spec-v6 與 v6.1、script-v1、流程圖 v9-2、AGENTS），讀完用五句話回報：專案是什麼、現行玩法、已定與未定、我的角色該先做什麼、有哪些不能動。
+2. 執行 README 第 2 步啟動原型，第 3 步跑自我檢查，回報結果。
+3. 我的角色是【美術／程式／聲音／文件，擇一】。起手：
+   - 美術：讀 00_docs/HANDOFF-ART.md 與 00_docs/art-direction/ART-FILE-MAP.md，從 art/主題 分支開始，只改可改範圍，先截改前圖。
+   - 程式：讀 01_proto-web/README.md 與 NETWORK.md，開 nettest.html，對照 STATUS 的連線與跨國測試待辦。
+   - 聲音：讀 01_proto-web/tech/sound-v1/ 與 04_tools/sound-v1/，聽待聽項，處理後方定位。
+   - 文件：讀 00_docs/FILING-RULES.md 與 00_docs/flowcharts/method/，從流程圖 v9.3 與補頁待辦開始。
+4. 動手前先列出你打算改的檔案與理由；待定項與受保護檔案先問我。每個 PR 只做一件事，登記 ASSETS.md，文字用中性措辭與「備援路徑」。不要把任何金鑰、帳號、密碼、個資寫進 repo。
+```
+
 > 用途：交給接手者（美術為主）與後續 agent，說明已完成的工作、流程、互動體驗、必須保留的條件與督導範圍。
 > 標記：【已定】＝專案文件寫明；【推測】＝依資料推論，待確認；【未測】＝尚未實測；【未確認】＝無法核對。
 > 一頁圖：`00_docs/overview-images/file-guide.png`（檔案導覽）、`status.png`（目前進度）。整理日期：2026-12-21。
