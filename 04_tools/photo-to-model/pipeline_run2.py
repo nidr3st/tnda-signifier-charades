@@ -1,5 +1,5 @@
 # 第二輪管線：照片 → 深度 → 空間感加強（大氣透視＋接觸陰影）→ 切層補洞
-# 需要 models/da2s.onnx（Depth Anything V2 Small，Apache-2.0，另行下載，不放 repo）
+# 執行目錄：04_tools/photo-to-model/；模型檔 models/da2s.onnx 取得方式見 00_docs/research/photo-to-model/美術組員照做流程_重建版v1.md 第 7 節
 # 用法：python pipeline_run2.py <照片> <輸出資料夾>
 import sys, os, json, time
 import numpy as np, cv2, onnxruntime as ort
