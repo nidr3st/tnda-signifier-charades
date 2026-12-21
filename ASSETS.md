@@ -23,6 +23,7 @@
 | 00_docs/proposal/script-v1/images/ | 圖 | 本專案自製（Python PIL 示意圖，無外部素材） | 本專案自有 | 是 | 否 | 劇本示意 |
 | 00_docs/research/net-backup/images/（5 張連線說明圖） | 圖 | 本專案自製（Python PIL 繪製，無外部素材，字型文泉驛正黑僅用於繪製） | 本專案自有 | 是 | 否 | 連線備案說明用 |
 | 字型 | 字型 | 網頁只指定 `Noto Sans TC` 名稱，**未內嵌字型檔** | Noto Sans TC 為 SIL OFL 1.1 | 是 | 是 | 若日後內嵌要附授權 |
+| 00_docs/art-direction/fonts/NotoSerifTC.ttf、OFL.txt | 字型 | Google Fonts 的 Noto Serif TC（來源見 fonts/README.md） | SIL OFL 1.1（附 OFL.txt） | 是 | 是（可嵌入成品） | 不可單獨販售字型檔 |
 
 ## 2. 已移出 repo（授權不明或屬他人作品；2026-12-21）
 | 原路徑 | 內容 | 移出原因 |
