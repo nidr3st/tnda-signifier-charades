@@ -8,7 +8,7 @@
 |---|---|
 | `01_proto-web/assets/`（造型庫圖檔） | `00_docs/proposal/`（規格 spec-v6.1、劇本、交接單、概念） |
 | `01_proto-web/css/ui.css`（配色、字體） | `00_docs/flowcharts/`（流程圖） |
-| `01_proto-web/render/` 四支畫圖檔：`skin_collage.js`、`collage_kit.js`、`scene.js`、`doll.js` | `01_proto-web/render/` 其餘：`avatar.js`、`playview.js`、`rope.js`（人偶接口、同框畫面、紙線提示） |
+| `01_proto-web/render/` 四支畫圖檔：`skin_collage.js`、`collage_kit.js`、`scene.js`、`doll.js` | `01_proto-web/render/` 其餘：`avatar.js`、`playview.js`、`edgeglow.js`（人偶接口、同框畫面、紙線提示） |
 | `01_proto-web/images/`（示意截圖） | `01_proto-web/core/`（連線、鏡頭、骨架） |
 | `03_collage-render/`、`00_docs/art-direction/` | `01_proto-web/data/content.json`（牌、任務、時段文字：內容由組員寫） |
 | `ASSETS.md`（新素材一定要登記） | `01_proto-web/*.html`、`clips/`、`vendor/`、`tools/`；`04_tools/`、`.github/`、`AGENTS.md`、`VERSIONS.md` |
@@ -26,7 +26,7 @@
 | 拼貼畫法、紙張材質 | `render/skin_collage.js`、`collage_kit.js`（程式畫的部分） | 不改函式名稱與參數（`Board.draw(ctx, st)`、`kit()` 等接口） | 只改畫法 |
 | 新一版造型庫（紙雕光影 v8／v9） | v8 在 `03_collage-render/avatar-kit-v8/`，v9（2 倍）在 `avatar-kit-v9/`，說明見 `00_docs/art-direction/art-v8/README.md`；尚未接入原型 | @2x 大圖，錨點不同 | 先和 @nidr3st 說，由他放進 `assets/` 後你再微調 |
 
-**語意色請維持原本的意思**：藍＝高雄、橘＝阿姆斯特丹、綠＝可輸入／已完成、紅＝錯誤或「預錄」、灰＝停用。色相可以微調，但請不要拿來代表別的意思。畫面不出現分數、成功／失敗、排名。
+**語意色請維持原本的意思**：藍＝高雄、橘＝阿姆斯特丹、綠＝可輸入／已完成、紅＝錯誤或「預錄」、灰＝停用。色相可以微調，但請不要拿來代表別的意思。畫面不出現分數、成功／失敗、排名。**兩人之間不畫任何連接線**（紙線、拉線、打結、虛線都不要），靠近靠距離、轉頭與同框表現；完整「不要」清單見 `03_collage-render/avatar-kit/STYLE.md`。
 
 ## 3. 改了怎麼測（約 5 分鐘）
 1. **檢查檔名與透明度**：`python3 04_tools/check_art_assets.py`（缺檔、改錯檔名、不是透明底會報 ✗；尺寸不同會提醒 ⚠）。

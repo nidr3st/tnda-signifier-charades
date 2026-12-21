@@ -18,7 +18,7 @@
 
 ## 3 元件規格
 **用途範圍（只放在手指「點」下去的確認）**：放牌、確認、遞出、接住、開始、下一步。
-**不用於**：拖曳中、系統／遠端事件（對方放牌、紙線打結、抵達）、倒數結束、任何延遲後或計時器觸發。這些改用聲音＋畫面（見 `phone-capabilities-check.md` 1b 對照表）。
+**不用於**：拖曳中、系統／遠端事件（對方放牌、會合、抵達）、倒數結束、任何延遲後或計時器觸發。這些改用聲音＋畫面（見 `phone-capabilities-check.md` 1b 對照表）。
 **偵測**：`navigator.vibrate` 存在 → Android 路徑；否則 UA 為 iPhone → iOS 路徑；其餘（桌機、iPad）→ 無觸覺，只留聲音與畫面。iPad 沒有 Taptic Engine（ios-haptics 說明）。
 **iOS 路徑**
 1. 頁面載入時在 `<body>` 放一顆共用開關：`<input type="checkbox" switch id="haptic-switch">`，`position:fixed; left:0; top:0; opacity:0; pointer-events:none; z-index:-1`，**保持原本大小、不要用 1px 加 overflow:hidden**（tracknstick 記錄此做法會讓原生開關不觸發）。

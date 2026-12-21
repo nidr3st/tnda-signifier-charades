@@ -73,7 +73,7 @@
 | 01_proto-web/clips/（18 個 json） | 動作資料 | 專案內產生的姿勢關鍵格（無外部動作捕捉資料）；**製作者待確認** | 待確認 | 待確認 | 否（原型示範用） | 由 stage.html、play.html 讀取 |
 | 00_docs/proposal/after-flip-v1/（5 張 png） | 圖 | 專案說明示意圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 翻牌後方案示意 |
 | 00_docs/research/net-diagrams/（5 張 png） | 圖 | 專案連線說明圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 與 net-backup/images 同類 |
-| 00_docs/flowcharts/v9-2/png、simple（WebP，由 PNG 壓縮；含第 22 頁 F7、第 23 頁 F4 草案、第 24 頁 F8 補頁，自繪簡圖；產生腳本 04_tools/flowchart-pages/fb_page.py） | 圖 | 專案流程圖；內含示意畫面 | 本專案自有 | 是 | 否 | 若內嵌測試照需另行確認，見第 2 節 |
+| 00_docs/flowcharts/v9-2/png、simple（WebP，由 PNG 壓縮；含第 22 頁 F7、第 23 頁 F4 草案、第 24 頁 F8 補頁，自繪簡圖；合成多頁 PDF 操作流程圖.pdf；產生腳本 04_tools/flowchart-pages/fb_page.py） | 圖 | 專案流程圖；內含示意畫面 | 本專案自有 | 是 | 否 | 若內嵌測試照需另行確認，見第 2 節 |
 
 ## 6. 聲音小樣（sound-v1，v16）
 | 檔案 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
