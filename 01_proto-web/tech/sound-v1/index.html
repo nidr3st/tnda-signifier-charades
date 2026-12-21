@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聲音小樣 sound-v1</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:760px;margin:0 auto;padding:16px;background:#f3ecdf;color:#2b2620;line-height:1.5}
+h1{font-size:20px}h2{font-size:17px;margin-top:30px;border-bottom:2px solid #b9ad97;padding-bottom:4px}
+.item{margin:12px 0;padding:10px;background:#fffaf0;border-radius:8px;border:1px solid #d8cdb6}.item b{font-size:15px}
+.item p{margin:4px 0;font-size:13px;color:#4a4036}.item .when{color:#6b6052}
+audio{width:100%;height:34px;margin-top:4px}button{font-size:15px;padding:8px 14px;border-radius:6px;border:1px solid #6b6052;background:#fffaf0}
+#start{font-size:20px;padding:16px 22px;background:#b84f16;color:#fff;border:0;border-radius:10px;width:100%}
+#demo{background:#fffaf0;padding:12px;border-radius:10px;border:1px solid #b9ad97}input[type=range]{width:100%}
+select{font-size:15px;padding:6px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.tag{font-size:12px;background:#d8cdb6;border-radius:4px;padding:1px 6px}</style></head><body>
+<h1>雙城比手畫腳 · 聲音小樣（試作，非定案）</h1>
+<p><b>先看這裡：</b><a href="TRIALS.md">聲音試驗總表（v1–v16 做了什麼、聽感結論、採用或不採用）</a>、<a href="trials.png">總表圖版</a>。下面「耳機空間音訊」是目前效果最好的基準檔，請戴雙耳耳機聽；其餘為牌、提示、環境聲。<b>「後方」仍是未解題</b>（T1、T4 為嘗試中的版本）。</p>
+<p>手機直接開、戴耳機聽。iPhone 要先按下面的大按鈕才會出聲，並請關掉靜音鍵。全部是專案程式自製合成音，沒有外部素材。每個音下面寫了「白話用途」和「什麼時候播」。</p>
+<h2>A. 距離體驗：兩城聲音由遠到近疊合</h2>
+<div id="demo">
+<button id="start">▶ 點這裡開始（先點才會出聲）</button>
+<div class="row"><label>我的城市：</label><select id="selOwn"><option value="khh">高雄</option><option value="ams">阿姆斯特丹</option></select>
+<label>時段：</label><select id="selSlot"><option value="morning">早</option><option value="noon">午</option><option value="evening">傍晚</option><option value="night">夜</option></select></div>
+<p style="font-size:13px;margin:4px 0">對方城市會用<b>同一個時段</b>的環境聲（也可以換時段試試）。距離越近：對方聲音越大、越亮、越乾（混響減少），我的城市聲退後；聲像由側邊移到中間只是有耳機時的加分。勾「模擬單喇叭」可檢查手機擴音下是否仍聽得出遠近。</p>
+<div class="row"><label>對方時段：</label><select id="selOther"><option value="same">同時段</option><option value="morning">早</option><option value="noon">午</option><option value="evening">傍晚</option><option value="night">夜</option></select>
+<label><input type="checkbox" id="side"> 對方在右邊（預設左）</label>
+<label><input type="checkbox" id="mono"> 模擬單喇叭（左右合成一個聲道）</label></div>
+<label>距離：<b id="dv">遠</b></label><input id="dist" type="range" min="0" max="100" value="100" disabled>
+<div class="row"><button id="bf">遠</button><button id="bm">中</button><button id="bn">很近（會合）</button><span id="st">未開始</span></div>
+</div>
+<div id="list"></div>
+<script>
+const SECTIONS=[
+["B. 牌的聲音（每次播放隨機挑一個變體＋音量輕重不同）",[
+["cards/01a_place_soft_1","放牌・輕","手指輕輕把牌放下","每次放牌，力道小時（例如猶豫、慢慢放）。程式在 soft／medium／firm 三組裡隨機挑，再加音高 ±3%、音量隨機"],
+["cards/01a_place_soft_2","放牌・輕（變體）","同上，另一個版本","同上，避免連放兩次聽起來一樣"],
+["cards/01b_place_medium_1","放牌・中","一般力道放下","大多數放牌"],
+["cards/01b_place_medium_2","放牌・中（變體）","同上","同上"],
+["cards/01c_place_firm_1","放牌・重","較用力放下","決定放牌、手快時"],
+["cards/02a_flip_gentle_1","翻牌・輕柔","手指捻起一角、慢慢翻過去、輕落","一般翻牌（兩張牌一起翻開時兩張各播一個，時間差 80–200 ms）"],
+["cards/02a_flip_gentle_2","翻牌・輕柔（變體）","同上","同上"],
+["cards/02b_flip_quick_1","翻牌・俐落","翻得比較快、落桌稍明顯","揭曉的那一刻（想要有一點戲劇感時）"],
+["cards/02b_flip_quick_2","翻牌・俐落（變體）","同上","同上"],
+["cards/03_paper_rustle","拿起／拖動紙","手指把紙拿起來、拖一下的沙沙聲","手指按住牌拖動的期間"]]],
+["C. 提示音（沒看畫面也知道發生什麼；每個都有視覺備援）",[
+["cues/15_cue_can_place","可以放牌了","輕敲兩下紙板，像在說「換你」","一段開始、輪到你放牌時"],
+["cues/16_cue_partner_placed","對方放牌了","一張紙從遠處滑來壓在桌上","對方放下牌的那一刻；用左右聲道表示對方在哪一側"],
+["cues/17_cue_countdown_3s","剩 3 秒","三下木質滴答，音高微微上升","同框演 10 秒時，剩最後 3 秒"],
+["cues/18_cue_disconnect","斷線","聲音像被蓋上一層紗、悶掉","對方連線中斷時（讓你知道是對方不見了，不是你壞了）"],
+["cues/19_cue_reconnect","恢復連線","被蓋住的聲音慢慢打開，加一個輕木質音","連線恢復時；比「會合」小聲，不搶戲"]]],
+["D. 重要時刻",[
+["moments/09_meet_chime","會合","兩個溫暖的木質音","兩人的化身會合的那一刻（不是連線成功）。使用者聽過覺得不錯，先保留，美術風格定案後可能微調"],
+["moments/10_freeze_frame","定格","兩聲快門、一口屏息、環境聲被抽走","10 秒結束、畫面定格那一刻"],
+["moments/13_paper_step_a","紙偶走一步 A","紙片輕點桌面","化身每走一步（A、B 輪流播）。身體走路做不到時，用按鈕走也會有腳步實感"],
+["moments/14_paper_step_b","紙偶走一步 B","同上，音高略不同","同上"]]],
+["E. 環境聲（各城四個時段，18 秒無縫循環，含左右移動與遠近變化）",[
+["ambient/11a_khh_morning_loop","高雄・早","早餐店人聲底、機車左右經過（有遠有近）、麻雀、遠處餐具聲","高雄的「早」段落背景"],
+["ambient/11b_khh_noon_loop","高雄・午","蟬、悶熱的低頻、遠處車流、冷氣室外機","高雄的「午」段落背景"],
+["ambient/11c_khh_evening_loop","高雄・傍晚","港邊風浪、遠處汽笛、船駛過、下班機車","高雄的「傍晚」段落背景"],
+["ambient/11d_khh_night_loop","高雄・夜","蟲鳴、很安靜、偶爾一台遠遠的機車","高雄的「夜／清晨」段落背景"],
+["ambient/12a_ams_morning_loop","阿姆斯特丹・早","運河水聲、腳踏車通勤經過、教堂鐘、海鷗","阿姆斯特丹的「早」段落背景"],
+["ambient/12b_ams_noon_loop","阿姆斯特丹・午","市集人聲、電車鈴與駛過、腳踏車鈴","阿姆斯特丹的「午」段落背景"],
+["ambient/12c_ams_evening_loop","阿姆斯特丹・傍晚","河岸露天座人聲、鐘聲旋律、海鷗、船","阿姆斯特丹的「傍晚」段落背景"],
+["ambient/12d_ams_night_loop","阿姆斯特丹・夜","很安靜的水聲、石板路腳步聲、遠處鐘聲","阿姆斯特丹的「夜」段落背景"],
+]],
+["F. 耳機空間音訊（目前效果最好的基準檔；請戴雙耳耳機；外放與單耳只剩距離）",[
+["binaural/P2_繞頭_右耳加3dB_PannerNode","P2 繞頭（採用基準）","聲源順時針繞頭一圈（1.5 m），瀏覽器內建 HRTF；右耳 +3 dB","耳機版「對方的化身繞著你」這類左右方位提示。使用者聽後：很好"],
+["binaural/Q5_繞頭_寬頻碎粒聲源_PannerNode","Q5 繞頭（新聲源）","同路徑，聲源改為「質感＋寬頻碎粒」","使用者：Q 系列目前效果最好"],
+["binaural/X_誘餌音_繞頭_PannerNode","X 繞頭（單一測試音，對照）","同路徑，聲源為單一測試音（短噪音脈衝）","使用者：非常好，有從左耳繞頭頂到右耳的感覺；用來和 Q5 比聲源差異"],
+["binaural/Q3_近到遠_正前方_Resonance","Q3 近到遠（正前方）","Resonance Audio，0.5→14 m 直線遠離，左右耳完全平衡","使用者：遠近有出來了"],
+["binaural/R1_近到遠_正前方_保留高頻細節","R1 近到遠（採用基準）","Resonance，0.25→30 m，遠處聲音寬度變窄、7 kHz 以上輕削 4 dB，保留高頻細節與動態","使用者：效果很好。遠近提示（例如對方靠近到會合）"],
+["binaural/R2b_近到遠_偏右40度","R2b 近到遠（偏右 40°，待聽）","同 R1，偏右 40°；R2（偏右 20°）使用者覺得偏右稍弱，所以加大","待使用者聽"],
+["binaural/Q4_近到遠_偏右20度_Resonance","Q4 近到遠（偏右 20°）","同 Q3，偏右 20°","左右角度有出來"],
+["binaural/Q1_前到後_走左側_寬頻碎粒聲源","Q1 前到後（走左側）","從正前方經左側到正後方；新聲源","前方感明顯；後方仍不足（未解）"],
+["binaural/Q2_前到後_頭頂越過_寬頻碎粒聲源","Q2 前到後（頭頂越過）","經頭頂到正後方，左右耳對稱","同上"],
+["binaural/T1_前後交替_基準","T1 前↔後交替（基準，後方嘗試）","同一聲源在正前與正後每 1.6 秒交替","後方是未解題；T1 為基準"],
+["binaural/T4_前後交替_再加轉頭模擬","T4 前↔後交替（加強後方嘗試）","T1 加早期反射、窄音色缺口、兩耳去相關、轉頭模擬","待使用者聽"],
+["binaural/S3_單耳_兩邊混成單聲道_繞頭","S3 單耳（混成單聲道）","把雙耳訊號混成單聲道，只戴一邊耳機也聽得完整","使用者：略比只戴單邊多一點空間感。偵測不到雙耳耳機時的做法"],
+["binaural/S5_手機外放_近到遠_房間版","S5 手機外放：近到遠（採用基準）","房間版：直達聲與殘響比＋變悶，單聲道，手機頻段","使用者：方向正確，真的像在房間。外放只做距離"],
+["binaural/U_繞頭_Unheard式只有左右聲像","U 繞頭（對照：只有左右聲像）","疑案追聲評論描述的做法：只有左右聲像","對照：到最左／最右時一耳幾乎沒聲"]]]];
+const L=document.getElementById('list');
+for(const [h,items] of SECTIONS){const e=document.createElement('h2');e.textContent=h;L.appendChild(e);
+for(const [f,n,what,when] of items){const d=document.createElement('div');d.className='item';
+d.innerHTML=`<b>${n}</b><p>${what}</p><p class="when">什麼時候播：${when}</p><audio controls preload="none" src="mp3/${f}.mp3"></audio>`;L.appendChild(d);}}
+// ---- 距離體驗 ----
+let ctx,own,oth,bufs={},nodes={},met=false,ir;
+const sel=id=>document.getElementById(id);
+const key=(city,slot)=>`ambient/${city==='khh'?'11':'12'}${{morning:'a',noon:'b',evening:'c',night:'d'}[slot]}_${city}_${slot}_loop`;
+async function load(k){if(bufs[k])return bufs[k];const r=await fetch('mp3/'+k+'.mp3');bufs[k]=await ctx.decodeAudioData(await r.arrayBuffer());return bufs[k];}
+function makeIR(sec=2.2){const n=ctx.sampleRate*sec,b=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);}return b;}
+async function startStreams(){
+ const ownCity=sel('selOwn').value,othCity=ownCity==='khh'?'ams':'khh',slot=sel('selSlot').value,oslot=sel('selOther').value==='same'?slot:sel('selOther').value;
+ const k1=key(ownCity,slot),k2=key(othCity,oslot);
+ sel('st').textContent='載入中…';await load(k1);await load(k2);
+ for(const s of ['own','oth'])if(nodes[s])try{nodes[s].stop()}catch(e){}
+ nodes.own=ctx.createBufferSource();nodes.own.buffer=bufs[k1];nodes.own.loop=true;nodes.own.connect(own.in);nodes.own.start();
+ nodes.oth=ctx.createBufferSource();nodes.oth.buffer=bufs[k2];nodes.oth.loop=true;nodes.oth.connect(oth.in);nodes.oth.start();
+ sel('st').textContent='播放中';update();}
+sel('start').onclick=async()=>{
+ if(ctx)return;
+ try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+ ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+ ir=makeIR();
+ own={in:ctx.createGain(),g:ctx.createGain()};own.in.connect(own.g);own.g.connect(ctx.destination);
+ const lp=ctx.createBiquadFilter();lp.type='lowpass';
+ const dry=ctx.createGain(),wet=ctx.createGain(),conv=ctx.createConvolver();conv.buffer=ir;
+ const pan=ctx.createStereoPanner(),g=ctx.createGain();
+ oth={in:lp,lp,dry,wet,pan,g};
+ lp.connect(dry);lp.connect(conv);conv.connect(wet);dry.connect(pan);wet.connect(pan);pan.connect(g);g.connect(ctx.destination);
+ sel('dist').disabled=false;
+ await load('moments/09_meet_chime');
+ await startStreams();};
+for(const id of ['selOwn','selSlot','selOther'])sel(id).onchange=()=>ctx&&startStreams();
+function update(){if(!ctx)return;const v=+sel('dist').value/100,near=1-v,c=ctx.currentTime;
+ sel('dv').textContent=v>0.66?'遠':v>0.2?'中':'很近';
+ const duck=v<0.06?0.5:1,sgn=sel('side').checked?1:-1;
+ // 手機單喇叭也要聽得出遠近：音量（約 28 dB 差）、明亮度（700 Hz→12.7 kHz 低通）、乾濕比三者一起拉開；左右只當加分
+ own.g.gain.setTargetAtTime((0.5+0.5*v)*duck,c,0.2);
+ oth.g.gain.setTargetAtTime((0.04+1.0*Math.pow(near,1.6))*duck,c,0.2);
+ oth.lp.frequency.setTargetAtTime(700+Math.pow(near,2)*12000,c,0.2);
+ oth.dry.gain.setTargetAtTime(0.15+0.85*near,c,0.2);
+ oth.wet.gain.setTargetAtTime(1.6*Math.pow(v,1.2),c,0.2);
+ oth.pan.pan.setTargetAtTime(sgn*(0.1+0.6*v),c,0.2);
+ if(v<0.04&&!met){met=true;const s=ctx.createBufferSource();s.buffer=bufs['moments/09_meet_chime'];const gg=ctx.createGain();gg.gain.value=0.9;s.connect(gg).connect(ctx.destination);s.start(ctx.currentTime+0.3);}
+ if(v>0.25)met=false;}
+sel('mono').onchange=()=>{if(!ctx)return;const d=ctx.destination;if(sel('mono').checked){d.channelCount=1;d.channelCountMode='explicit';d.channelInterpretation='speakers';}else{d.channelCount=Math.min(2,d.maxChannelCount);d.channelCountMode='explicit';}};
+sel('dist').oninput=update;sel('side').onchange=update;
+for(const [id,v] of [['bf',100],['bm',45],['bn',0]])sel(id).onclick=()=>{if(!ctx)return;sel('dist').value=v;update();};
+</script></body></html>

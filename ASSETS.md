@@ -9,8 +9,11 @@
 | 00_docs/proposal/meaning-v1/、archive/*（示意圖、截圖、影片） | 圖／影片 | 本專案自製 | 本專案自有 | 是 | 否 | 示意用 |
 | 01_proto-web/demo（mp4） | 影片 | 本專案錄製 | 本專案自有 | 是 | 否 | |
 | 00_docs/research/photo-to-model/images/（3 張比較圖） | 圖 | 本專案以腳本產生；內含的示範照片為 Wikimedia Commons 的 CC0 與 CC BY 2.0（作者與頁面見 00_docs/research/photo-to-model/photo-sources.md；CC BY 2.0 的 khh3 作者 xiquinhosilva，需標示）及其深度、重建衍生圖；經 Blender 重建改作 | CC0／CC BY 2.0（標示於 photo-sources.md） | 是 | 否（研究示範） | 照片到模型流程示範 |
+| 00_docs/research/photo-to-model/delivery/input_2400.jpg | 圖（照片） | Wikimedia Commons：Amsterdam free canal photo with brick old bridge, location Reguliersgracht 01-2022（作者 Fons Heijnsbroek；頁面見 delivery/CREDIT.json） | CC0 | 是 | 否（研究示範） | 輸入照片，可自願標示作者 |
+| 00_docs/research/photo-to-model/delivery/out/（重建影片、靜幀、並排比較圖） | 影片／圖 | 由上列 CC0 照片經 Depth Anything V2 Small（Apache-2.0）深度估計與 Blender 重建、打光改作 | CC0 衍生（可自願標示 Fons Heijnsbroek） | 是 | 否（研究示範） | 未帶入 CC BY 2.0 的愛河照片 |
 | 00_docs/art-direction/timediff/（motion1–4 的 mp4 與 png／jpg） | 圖／影片 | 本專案自製概念示意：人偶與背景沿用自畫造型庫，無外部像素；參考圖未放入 repo | 本專案自有 | 是 | 否（示意） | 兩地時差視覺的方向評估 |
 | 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | |
+| 00_docs/research/ux-review-v1/images/（9 張問題板與介面設計示意） | 圖 | 本專案自製，場景與化身用自畫造型庫，無第三方截圖 | 本專案自有 | 是 | 否（審查示意） | UX 審查 |
 | 01_proto-web/assets/avatar-kit/ | 圖 | 同造型庫 | 本專案自有 | 是 | 是 | |
 | 03_collage-render/avatar-kit-v9/parts/（@2x 部件 PNG） | 圖 | 本專案自繪（程式剪紙＋紙雕光影），無外部素材 | 本專案自有 | 是 | 尚未接入（候選） | 見 00_docs/art-direction/art-v8/art-v8-spec.md |
 | 00_docs/proposal/script-v1/images/ | 圖 | 本專案自製（Python PIL 示意圖，無外部素材） | 本專案自有 | 是 | 否 | 劇本示意 |
@@ -50,6 +53,13 @@
 | 00_docs/art-direction/timediff/blend-vs-overprint.png | 圖 | 本專案自製的概念示意（混色與疊印前後對照），無外部素材 | 本專案自有 | 是 | 否（示意） | 兩地時差融合畫面的選項說明 |
 | 00_docs/proposal/card-draft-v1/images/（3 張草稿圖與空白範本） | 圖 | 本專案以 Pillow 自繪，無外部素材；文字以文泉驛正黑渲染成點陣圖，未內嵌字型檔 | 本專案自有 | 是 | 否（草稿） | 牌內容初版 |
 
+## 6. 聲音小樣（sound-v1，v16）
+| 檔案 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
+|---|---|---|---|---|---|---|
+| 01_proto-web/tech/sound-v1/mp3/（mp3，分 cards／cues／moments／ambient／demo／binaural） | 音效 | 本專案以 Python（numpy、scipy）程式合成，無任何外部錄音或素材；程式在 04_tools/sound-v1/src/，可重現 | 本專案自有 | 是 | 待定（試作小樣） | wav 原檔（27 MB）不放 repo |
+| 04_tools/sound-v1/review/ | 圖 | 自審頻譜圖（matplotlib 產生） | 本專案自有 | 是 | 否 | |
+| 聲音來源評估（Freesound、Kenney、Sonniss、ElevenLabs 等） | 文件 | 見 sound-design.md 第 4 節 | — | — | — | 只評估，**沒有**下載或放入任何外部音檔 |
+| 耳機空間音訊測試檔（mp3/binaural/） | 音效 | 聲源為本專案合成（腳步、衣物、類人聲低語、碎粒）；經瀏覽器內建 PannerNode（HRTF）與 Google Resonance Audio（Apache-2.0，npm `resonance-audio`）離線渲染；早期版本用 MIT KEMAR HRIR（Python 套件 slab 內附，使用須註明 MIT Media Lab） | 合成聲源為本專案自有；Resonance Audio＝Apache-2.0 | 是（保留 Apache-2.0 授權聲明與 KEMAR 來源） | 否（試作） | 沒有使用任何外部錄音 |
 ## 5. 補登（2026-12-21 盤點發現尚未登記的資料夾）
 | 檔案／資料夾 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
 |---|---|---|---|---|---|---|
@@ -57,3 +67,12 @@
 | 00_docs/proposal/after-flip-v1/（5 張 png） | 圖 | 專案說明示意圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 翻牌後方案示意 |
 | 00_docs/research/net-diagrams/（5 張 png） | 圖 | 專案連線說明圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 與 net-backup/images 同類 |
 | 00_docs/flowcharts/v9-2/png、simple（WebP，由 PNG 壓縮） | 圖 | 專案流程圖；內含示意畫面 | 本專案自有 | 是 | 否 | 若內嵌測試照需另行確認，見第 2 節 |
+| 00_docs/flowcharts/v9-1/png、simple、source | 圖 | 專案流程圖；內含示意畫面 | 本專案自有 | 是 | 否 | 若內嵌測試照需另行確認，見第 2 節 |
+
+## 6. 聲音小樣（sound-v1，v16）
+| 檔案 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |
+|---|---|---|---|---|---|---|
+| 01_proto-web/tech/sound-v1/mp3/（mp3，分 cards／cues／moments／ambient／demo／binaural） | 音效 | 本專案以 Python（numpy、scipy）程式合成，無任何外部錄音或素材；程式在 04_tools/sound-v1/src/，可重現 | 本專案自有 | 是 | 待定（試作小樣） | wav 原檔（27 MB）不放 repo |
+| 04_tools/sound-v1/review/ | 圖 | 自審頻譜圖（matplotlib 產生） | 本專案自有 | 是 | 否 | |
+| 聲音來源評估（Freesound、Kenney、Sonniss、ElevenLabs 等） | 文件 | 見 sound-design.md 第 4 節 | — | — | — | 只評估，**沒有**下載或放入任何外部音檔 |
+| 耳機空間音訊測試檔（mp3/binaural/） | 音效 | 聲源為本專案合成（腳步、衣物、類人聲低語、碎粒）；經瀏覽器內建 PannerNode（HRTF）與 Google Resonance Audio（Apache-2.0，npm `resonance-audio`）離線渲染；早期版本用 MIT KEMAR HRIR（Python 套件 slab 內附，使用須註明 MIT Media Lab） | 合成聲源為本專案自有；Resonance Audio＝Apache-2.0 | 是（保留 Apache-2.0 授權聲明與 KEMAR 來源） | 否（試作） | 沒有使用任何外部錄音 |
