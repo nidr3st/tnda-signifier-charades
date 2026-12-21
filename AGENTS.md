@@ -3,7 +3,7 @@
 > 最後更新：2026-12-21（台北時間）｜現行規格：spec-v6
 
 ## 0. 一定要先知道的三件事
-1. **唯一規格依據：`00_docs/proposal/spec-v6/spec.md`。** 有出入以它為準。
+1. **唯一規格依據：`00_docs/proposal/spec-v6/spec.md`。** 有出入以它為準；`spec-v6.1.md`（同資料夾）有補充或修訂處，文件之間有出入時，以 spec-v6.1 為準。
 2. **spec-v5（事件卡＋全場貼紙）以及更早的玩法（比手畫腳、眾人蓋一天、同格對撞、邀請卡、城市規則／吊橋、符號落差、翻譯、極簡猜答等）都已不採用，請勿照做。** 它們的檔案已在 12/21 整理時刪除，只剩 git 歷史（整理前 commit `2e6d7cc`）與 `VERSIONS.md` 的玩法時間線，當思考紀錄。
 3. 規格裡標「待定」的地方不要自己補成定案：先做可抽換的「暫代版」，並在畫面上標「暫代」。
 
@@ -35,11 +35,11 @@
 |---|---|
 | 規格 spec-v6、交接單 handoff-v3、概念錨點、示意圖、技術查證 | 新版（12/21） |
 | 流程圖 | **v9.2（現行）：`00_docs/flowcharts/v9-2/index.html`**，依 spec-v6.1；玩法串仍在調整，之後會更新；v3–v8 舊版已刪（畫法見 `method/`） |
-| 網頁原型 `01_proto-web/`（v9） | 新版，依 spec-v6；Chrome 桌機測過，真手機、真鏡頭、跨國連線都沒測 |
+| 網頁原型 `01_proto-web/`（v11） | 新版，依 spec-v6；Chrome 桌機測過，真手機、真鏡頭、跨國連線都沒測 |
 | 造型庫 `03_collage-render/avatar-kit/` | 大致可用；頭是地標替身，不是人臉，待美術決定 |
 | 題庫 | 比手畫腳題庫與事件卡題庫都是舊玩法，已刪除，不要用 |
 
-## 5. 跑原型 v9（依 spec-v6 與流程圖 v8，現行）
+## 5. 跑原型 v11（依 spec-v6／v6.1 與流程圖 v9.2，現行）
 - 在 repo 根目錄執行 `python3 01_proto-web/tools/server.py 8790`（只用標準庫，**埠 8790**）。
 - 首頁 `http://localhost:8790/index.html`；大螢幕 `/stage.html`；組員手機 `/play.html?me=khh`（高雄）、`/play.html?me=ams`（阿姆斯特丹）；主持控台 `/host.html`；造型 `/costume.html`。手機用同一個 Wi-Fi，連終端機印出的 `http://<電腦IP>:8790/...`。
 - **不開伺服器的單機模式**：`python3 -m http.server 8791` 在 `01_proto-web/` 底下執行，同一個瀏覽器開多個分頁（大螢幕＋兩個 play＋控台），用 BroadcastChannel 同步。也能放 GitHub Pages（只能單一瀏覽器示範）。
@@ -71,7 +71,8 @@
 - **不得直接推 `main`，不得強制推送、不得刪分支或改寫歷史。** `main` 有保護規則，直接推會被擋。
 - 流程：從 `main` 開自己的分支（`名字/主題`，例如 `ming/day-config`）→ 在分支上改 → 開 Pull Request → 等 `@nidr3st` 審核合併。CI 會自動檢查。
 - **唯讀（只能新增檔案，不能修改或刪除）**：`00_docs/proposal/spec-v6/`、`handoff-v3.md`、`concept-v1/`、`meaning-v1/`、`AGENTS.md`、`.github/`。規格要改，請在 PR 或 issue 寫建議，由 `@nidr3st` 改。
-- **可以改**：`01_proto-web/`（新版原型）、`03_collage-render/`、`04_tools/`、`00_docs/flowcharts/`（新增版本，舊版不覆蓋）、`00_docs/data-sources/`、`00_docs/research/`。
+- **可以改（一般組員與維護者）**：`01_proto-web/`（新版原型）、`03_collage-render/`、`04_tools/`、`00_docs/flowcharts/`（新增版本，舊版不覆蓋）、`00_docs/data-sources/`、`00_docs/research/`。
+- **美術接手者（`art/` 分支）的範圍較窄**：只改 `00_docs/HANDOFF-ART.md` 第 1 至 2 節列出的路徑（素材、`css/ui.css`、四支 `render/` 檔、`images/`、`03_collage-render/`、`00_docs/art-direction/`、`ASSETS.md`），其餘先在 PR 討論；`04_tools/check_art_scope.py` 會檢查。
 - 想淘汰舊檔：在新版的 PR 裡直接刪除（git 歷史可還原）；受保護路徑下的既有檔不能動，請在 PR 提出，由擁有者處理。新檔位置與命名見 `00_docs/FILING-RULES.md`，PR 前跑 `python3 04_tools/check_layout.py origin/main`。
 - 本機自檢：`python3 04_tools/check_protected.py origin/main`。
 - 不要提交 `.env`、金鑰、組員個人資料（學號、電話、信箱）、他人作品的未授權圖片。
