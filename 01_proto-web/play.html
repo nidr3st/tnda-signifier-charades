@@ -106,7 +106,7 @@ function render(s) {
   if (ph === 'arrival') return arrival(s);
   $('task').style.display = 'block'; $('cells').style.display = 'grid';
   $('task').innerHTML = `<small>${s.tod} ${s.cell + 1}/${s.nCells} · ${s.clock}</small><b>${role === 'local' ? '訪客的任務：' + s.task : s.task}</b>${s.done ? '<span class=stamp>' + (s.meet ? '靠近了' : '晚到的版本') + '</span>' : ''}`;
-  $('cells').innerHTML = slot('local', s) + slot('visitor', s); $('cells').className = s.revealed && !s.done ? 'lit' : ''; const inPlay = s.stage === 'brief' || s.stage === 'play'; $('cells').style.display = s.revealed ? 'none' : 'grid'; $('sceneBox').style.display = s.revealed ? 'block' : 'none'; $('joy').style.display = s.stage === 'play' && !tapMode ? 'flex' : 'none'; $('sit').textContent = s.stage === 'brief' || s.stage === 'play' ? (role === 'visitor' ? s.goal + '前有人在等你' : '有人要來找你') : ''; if (s.revealed) startView();
+  $('cells').innerHTML = slot('local', s) + slot('visitor', s); $('cells').className = s.revealed && !s.done ? 'lit' : ''; const inPlay = s.stage === 'brief' || s.stage === 'play'; $('cells').style.display = s.revealed ? 'none' : 'grid'; $('sceneBox').style.display = s.revealed ? 'block' : 'none'; $('joy').style.display = s.stage === 'play' && !tapMode ? 'flex' : 'none'; $('sit').innerHTML = s.stage === 'brief' || s.stage === 'play' ? (role === 'visitor' ? s.goal + '前有人在等你' : '有人要來找你') + '<br>找到彼此，一起完成這件事' : ''; if (s.revealed) startView();
   const mineP = role === 'local' ? s.lplaced : s.vplaced, otherP = role === 'local' ? s.vplaced : s.lplaced, otherCity = role === 'local' ? s.visitor : s.city;
   const hand = (role === 'local' ? s.lhand : s.vhand).filter(c => !(mineP && c.id === placedId));
   let h = '';
