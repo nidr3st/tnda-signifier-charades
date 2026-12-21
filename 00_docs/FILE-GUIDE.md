@@ -12,7 +12,7 @@
 |---|---|---|
 | `README.md`、`AGENTS.md` | 入口與接手規則（給人與 AI 工具） | 所有人 |
 | `00_docs/proposal/` | 規格、劇本、交接單（已定稿） | 想知道玩法時看，美術不需修改 |
-| `00_docs/flowcharts/v9-1/` | 現行流程圖（網頁版，PNG 在 `png/`） | 想看「一局怎麼進行」時 |
+| `00_docs/flowcharts/v9-2/` | 現行流程圖（網頁版，圖片為 WebP，在 `png/`） | 想看「一局怎麼進行」時 |
 | `00_docs/art-direction/` | 美術風格評估與素材來源建議 | 美術 |
 | `00_docs/research/` | 技術查證與測試說明（連線、手機） | 維護者；一般組員可略過 |
 | `00_docs/overview-images/` | 一頁圖總覽（含本導覽 PNG） | 所有人 |

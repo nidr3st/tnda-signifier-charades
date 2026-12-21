@@ -1,5 +1,5 @@
 # 版本對照表｜每個 v 幾是做什麼的
-> 最後更新：2026-12-21（12/21 整理後精簡版）。**不同東西的 v 幾是各算各的**（流程圖 v9.1、原型 v9／v10、規格 v6.1 對應同一個玩法，但編號不相等）。
+> 最後更新：2026-12-21（12/21 整理後精簡版）。**不同東西的 v 幾是各算各的**（流程圖 v9.2、原型 v9／v10、規格 v6.1 對應同一個玩法，但編號不相等）。
 > 位置：**repo**＝GitHub 路徑；**工作區**＝專案共用資料夾 `/mnt/project-files/`（尚未進 repo 的會註明）。舊版檔案已在 12/21 整理時刪除，只留 git 歷史（整理前 commit `2e6d7cc`），還原方式見 `05_prototypes-archive/README.md`。
 
 ## 一、現行版
@@ -8,7 +8,7 @@
 | 規格 | **spec-v6＋v6.1** | 1v1 訪客完成對方城市的一天，缺一不可的牌，不評比；v6.1＝翻牌後兩人同框演 10 秒、會合＋帶著（有出入以 v6.1 為準） | repo `00_docs/proposal/spec-v6/` |
 | 交接單 | **handoff-v3＋addendum** | 先做什麼、怎麼驗收、失敗怎麼辦；addendum 補 v6.1 與連線 | repo `00_docs/proposal/handoff-v3.md`、`handoff-v3-addendum.md` |
 | 劇本 | **script-v1** | 一天四段怎麼演、牌守則 | repo `00_docs/proposal/script-v1/` |
-| 流程圖 | **v9.1**（v9.2 在工作區 `flowcharts-v9-2/`，未進 repo） | 劇本式 21 頁＋簡易 3 張，含失敗路徑 | repo `00_docs/flowcharts/v9-1/` |
+| 流程圖 | **v9.2**（手指拖曳＋伸手遞接；v9.1 已被取代並刪除） | 劇本式 21 頁＋簡易 3 張，含失敗路徑 | repo `00_docs/flowcharts/v9-2/` |
 | 原型 | **v11**（PR #16 已進 repo；v9＝spec-v6 雙城一天、v10＝加 PeerJS 兩地連線，v11＝依 UX 審查改介面與段落順序） | 真手機、真鏡頭、跨國連線都沒測 | repo `01_proto-web/` |
 | 造型庫 | **avatar-kit v1**（repo）；v8／v9 紙雕光影在工作區 `art-v8/` | v1＝程式畫的初稿 | repo `03_collage-render/avatar-kit/` |
 | 美術方向 | **紙片拼貼**（art-style-v7 選定；v8 把質感做精） | 風格結論現行 | repo `00_docs/art-direction/style-eval-v7/` |
@@ -30,6 +30,6 @@
 | **⑧** | **現行：缺一不可的牌＋抵達的一刻**，v6.1 翻牌後同框演 10 秒 | — |
 
 ## 三、已知落差
-- 流程圖 v9.1 之後玩法串仍在調整（人偶靠近操作、時差主視覺）；原型 v11、美術 v8、ux-review-v1、identity-v1、sound-v1 都還沒進 GitHub，進 repo 後更新本表。
+- 流程圖 v9.2 之後玩法串仍在調整（人偶靠近操作、時差主視覺）；原型 v11、美術 v8、ux-review-v1、identity-v1、sound-v1 都還沒進 GitHub，進 repo 後更新本表。
 - 本表隨每次打包更新：新增版本時改「現行版」表，舊版只在第二節留一行理由，檔案不留。
 - **聲音小樣 sound-v1（v4，2026-12-20）**：`01_proto-web/tech/sound-v1/`（試聽頁＋mp3）、`04_tools/sound-v1/`（合成與自審）。試作，待使用者聽過再決定是否採用。

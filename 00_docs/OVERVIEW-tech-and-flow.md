@@ -129,7 +129,7 @@
 | 交接單 | repo `00_docs/proposal/handoff-v3.md`＋`handoff-v3-addendum.md`＋（連線補充已併入 addendum） |
 | 劇本（一天四段怎麼演） | repo `00_docs/proposal/script-v1/script.md`（有圖）；牌守則 `card-bank-guidelines.md` |
 | 概念錨點、示意圖 | repo `00_docs/proposal/concept-v1/`、`meaning-v1/` |
-| 流程圖 | repo `00_docs/flowcharts/v9-1/index.html`（21 頁＋簡易 3 張）；**v9.2**（手指拖曳＋遞接）在工作區 `flowcharts-v9-2/`，**尚未在 repo**；畫法 `00_docs/flowcharts/method/`；舊版 `archive/` |
+| 流程圖 | repo `00_docs/flowcharts/v9-2/index.html`（21 頁＋簡易 3 張，手指拖曳＋遞接）；畫法 `00_docs/flowcharts/method/`；舊版 `archive/` |
 | 網頁原型（現行 v11） | repo `01_proto-web/`（`stage.html` 大螢幕、`play.html?me=khh｜ams` 手機、`host.html` 控台、`nettest.html` 連線測試、`core/net.js` 連線層、`data/content.json` 全部佔位內容）。怎麼跑：`AGENTS.md` 第 5 節與 `01_proto-web/README.md` |
 | 連線說明與額度 | repo `01_proto-web/NETWORK.md`、`00_docs/research/network-quota.md`、`00_docs/research/net-diagrams/`（5 張圖）、`00_docs/research/testing.md`（測試手冊＋壓力測試）；白話版 `連線技術白話說明.md` 在工作區 `tech-explainer/` |
 | 技術查證（tech-checks） | repo `00_docs/research/`（`phone-capabilities-check.md`＝震動、傾斜、音訊、拖曳同步；`demo-tech-verification.md`；`live-camera-collage-and-cost.md`；`feasibility-checklist-8-tests.md`）；2.5D／AR 評估 `ar3d-lab/` 在工作區 `tech-checks/` |

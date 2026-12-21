@@ -15,6 +15,7 @@
 | 01_proto-web/vendor/mp/（vision_bundle.mjs、wasm、pose_lite.task） | 程式庫／模型 | https://github.com/google-ai-edge/mediapipe | Apache-2.0（模型檔授權依官方模型卡，**待逐項核對**） | 是（需保留授權聲明） | 是 | |
 | 00_docs/research/ux-review-v1/images/（9 張問題板與介面設計示意） | 圖 | 本專案自製，場景與化身用自畫造型庫，無第三方截圖 | 本專案自有 | 是 | 否（審查示意） | UX 審查 |
 | 01_proto-web/assets/avatar-kit/ | 圖 | 同造型庫 | 本專案自有 | 是 | 是 | |
+| 03_collage-render/avatar-kit-v9/parts/（@2x 部件 PNG） | 圖 | 本專案自繪（程式剪紙＋紙雕光影），無外部素材 | 本專案自有 | 是 | 尚未接入（候選） | 見 00_docs/art-direction/art-v8/art-v8-spec.md |
 | 00_docs/proposal/script-v1/images/ | 圖 | 本專案自製（Python PIL 示意圖，無外部素材） | 本專案自有 | 是 | 否 | 劇本示意 |
 | 00_docs/research/net-backup/images/（5 張連線說明圖） | 圖 | 本專案自製（Python PIL 繪製，無外部素材，字型文泉驛正黑僅用於繪製） | 本專案自有 | 是 | 否 | 連線備案說明用 |
 | 字型 | 字型 | 網頁只指定 `Noto Sans TC` 名稱，**未內嵌字型檔** | Noto Sans TC 為 SIL OFL 1.1 | 是 | 是 | 若日後內嵌要附授權 |
@@ -65,7 +66,7 @@
 | 01_proto-web/clips/（18 個 json） | 動作資料 | 專案內產生的姿勢關鍵格（無外部動作捕捉資料）；**製作者待確認** | 待確認 | 待確認 | 否（原型示範用） | 由 stage.html、play.html 讀取 |
 | 00_docs/proposal/after-flip-v1/（5 張 png） | 圖 | 專案說明示意圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 翻牌後方案示意 |
 | 00_docs/research/net-diagrams/（5 張 png） | 圖 | 專案連線說明圖；**製作者待確認** | 待確認 | 是（無外部素材，待製作者確認） | 否 | 與 net-backup/images 同類 |
-| 00_docs/flowcharts/v9-1/png、simple、source | 圖 | 專案流程圖；內含示意畫面 | 本專案自有 | 是 | 否 | 若內嵌測試照需另行確認，見第 2 節 |
+| 00_docs/flowcharts/v9-2/png、simple（WebP，由 PNG 壓縮） | 圖 | 專案流程圖；內含示意畫面 | 本專案自有 | 是 | 否 | 若內嵌測試照需另行確認，見第 2 節 |
 
 ## 6. 聲音小樣（sound-v1，v16）
 | 檔案 | 類型 | 來源 | 授權 | 可公開？ | 進成品？ | 備註 |

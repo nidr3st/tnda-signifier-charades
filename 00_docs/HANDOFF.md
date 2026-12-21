@@ -11,7 +11,7 @@
 
 ## 2. 這一段完成了什麼（程式與玩法側）
 - **玩法與規格**：從 Kahoot 式問答，逐步收斂到現行「雙城一天」：四段、缺一不可的放牌、同框 10 秒、帶著物件進下一段、抵達的一刻。多個舊方案已明確列為「不採用」（見 spec.md）。
-- **流程圖與劇本**：流程圖（劇本式，含失敗路徑；現行 v9.1，v9.2 進行中）、四段劇本 script-v1。
+- **流程圖與劇本**：流程圖（劇本式，含失敗路徑；現行 v9.2）、四段劇本 script-v1。
 - **UX 審查**：審了流程圖與原型，列出 19 項問題，分給流程圖、美術、原型三份清單。
 - **原型**：可在手機＋大螢幕跑的網站原型（v11，單機能走完，桌機 e2e 18 項通過）。
 - **連線**：PeerJS 直連＋多道備案（TURN 中繼、備援通道、預錄）；Metered TURN 額度每月 500 MB。同城 5G 手機＋電腦強制中繼實測成功，**跨國與阿姆斯特丹端還沒測**【未測】。
@@ -81,7 +81,7 @@
 | 四段劇本與牌守則 | `00_docs/proposal/script-v1/script.md`、`card-bank-guidelines.md` |
 | 牌的草稿與填寫表 | `00_docs/proposal/card-draft-v1/`（已合併） |
 | 網站交接單 | `00_docs/proposal/handoff-v3.md`、`handoff-v3-addendum.md` |
-| 流程圖 | `00_docs/flowcharts/v9-1/`（現行）；v9.2 見專案資料夾 |
+| 流程圖 | `00_docs/flowcharts/v9-2/`（現行） |
 | UX 審查與三份清單 | `00_docs/research/ux-review-v1/`（PR #46） |
 | 連線說明 | `01_proto-web/NETWORK.md`、`00_docs/research/net-backup/`；白話版見專案資料夾 |
 | 聲音設計與試聽 | `01_proto-web/tech/sound-v1/`（PR #23，試聽後決定是否合併） |
@@ -92,7 +92,7 @@
 | 放檔規則 | `00_docs/FILING-RULES.md`、`ASSETS.md` |
 
 ## 9. 建議的接手順序
-1. 看 FILE-GUIDE.md 與 STATUS.md → 讀 spec.md、spec-v6.1.md → 看流程圖 v9.1。
+1. 看 FILE-GUIDE.md 與 STATUS.md → 讀 spec.md、spec-v6.1.md → 看流程圖 v9.2。
 2. 打開原型與聲音試聽，實際感受一遍。
 3. 讀 HANDOFF-ART.md 與授權規則，再開始美術。
 4. 有任何「待定」項要動手前，先向督導者（廖禹涵）確認。
