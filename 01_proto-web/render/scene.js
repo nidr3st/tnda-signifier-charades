@@ -8,14 +8,25 @@
     ['ams', 'khh'].forEach(c => ['far', 'mid', 'near'].forEach(l => jobs.push(img(`${root}/scenes/${c}_morning_${l}.png`).then(i => IMG.sc[c + l] = i))));
     ['umbrella', 'wind', 'crowd', 'dragon', 'tulip', 'coffee'].forEach(k => jobs.push(img(`${root}/stickers/${k}.png`).then(i => IMG.stk[k] = i)));
     ['rain', 'tram', 'bikerush', 'market', 'bridgeup', 'scooter', 'queue', 'sun', 'redlight'].forEach(k => jobs.push(img(`${root}/icons/events/${k}.png`).then(i => IMG.ic[k] = i)));
+    ['ams', 'khh'].forEach(c => jobs.push(img(`${root}/../backgrounds/${c}.webp`).then(i => PHOTO[c] = i).catch(() => {}))); // 照片背景（失敗就用原本的紙雕場景）
     await Promise.all(jobs);
+  }
+  // 照片背景：授權清楚的照片（經重建與打光改作），一律標「示意」；高雄為 CC BY 2.0，必須顯示作者與授權
+  const PHOTO = {}, CREDIT = { ams: '示意｜照片：Fons Heijnsbroek（CC0），經重建與打光改作', khh: '示意｜照片：xiquinhosilva｜CC BY 2.0｜經重建與打光改作' };
+  function photoBg(city) {
+    const im = PHOTO[city], cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+    const k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k; ctx.drawImage(im, (W - w) / 2, -(h - H) * .8, w, h); // 填滿並偏下取景（人物站在下方）
+    ctx.textAlign = 'left'; ctx.font = '18px "Noto Sans TC","WenQuanYi Zen Hei",sans-serif'; ctx.textBaseline = 'middle'; const t = CREDIT[city], tw = ctx.measureText(t).width;
+    ctx.fillStyle = 'rgba(14,12,22,.62)'; ctx.fillRect(16, 100, tw + 20, 30); ctx.fillStyle = '#fff'; ctx.fillText(t, 26, 115);
+    return cv;
   }
   const TINT = { '早上': null, '中午': 'rgba(255,255,200,.10)', '晚上': 'rgba(60,30,110,.30)' };
   function bg(city, tod) { // 遠＋中景合成（人物在其後）；近景另畫在人物前
     const k = city; if (BGC[k]) return BGC[k];
+    if (PHOTO[city]) return BGC[k] = photoBg(city);
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d'); ctx.drawImage(IMG.sc[city + 'far'], 0, 0, W, H); ctx.drawImage(IMG.sc[city + 'mid'], 0, 0, W, H); return BGC[k] = cv;
   }
-  function near(ctx, city) { ctx.drawImage(IMG.sc[city + 'near'], 0, 0, W, H); }
+  function near(ctx, city) { if (PHOTO[city]) return; ctx.drawImage(IMG.sc[city + 'near'], 0, 0, W, H); }
   function tint(ctx, tod) { if (TINT[tod]) { ctx.fillStyle = TINT[tod]; ctx.fillRect(0, 0, W, H); } }
   const feetCy = s => FEET - .32 * s; // 骨架髖位置：腳著地
   function R(ctx, x, y, w, h, fill, seed = 1, bd = 4) { sticker(ctx, torn([[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]], rng(seed), 1.5, 10), fill, { border: bd }); }

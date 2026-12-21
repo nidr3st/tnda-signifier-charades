@@ -1,0 +1,5 @@
+{"note":"畫面請標「示意」。兩張都是原照片經深度重建與 Blender 重新打光的改作。",
+"items":[
+{"file":"amsterdam_canal_bridge_1920.webp","title":"Amsterdam free canal photo with brick old bridge, location Reguliersgracht 01-2022","author":"Fons Heijnsbroek","license":"CC0","must_credit":false,"source_url":"https://commons.wikimedia.org/wiki/File:Amsterdam_free_canal_photo_with_brick_old_bridge,_location_Reguliersgracht_01-2022,_Fons_Heijnbroek.jpg","credit_text":"示意｜照片：Fons Heijnsbroek（CC0），經重建與打光改作"},
+{"file":"kaohsiung_love_river_1920.webp","title":"Kaohsiung Love River 20180101","author":"xiquinhosilva","license":"CC BY 2.0","must_credit":true,"source_url":"https://commons.wikimedia.org/wiki/File:Kaohsiung_Love_River_20180101.jpg","credit_text":"示意｜照片：xiquinhosilva｜CC BY 2.0｜經重建與打光改作"}],
+"depth_model":"Depth Anything V2 Small (Apache-2.0)"}
