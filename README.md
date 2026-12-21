@@ -28,7 +28,7 @@
 | 2 | `00_docs/STATUS.md` | 已定、未定、進行中的事項與負責方；已知問題與自我檢查 |
 | 3 | `00_docs/proposal/spec-v6/spec.md`、`00_docs/proposal/spec-v6/spec-v6.1.md` | 規格；兩者有出入以 spec-v6.1 為準 |
 | 4 | `00_docs/proposal/script-v1/script.md` | 一天四段怎麼演、備援路徑 |
-| 5 | `00_docs/flowcharts/v9-2/index.html`、`00_docs/proposal/script-v1/flow-script-map.md` | 流程圖，以及它與劇本的逐頁對照 |
+| 5 | `00_docs/flowcharts/v9-2/index.html`、`00_docs/proposal/script-v1/flow-script-map.md`、`fallback-table.md`（備援頁 F1–F8 對照） | 流程圖，以及它與劇本的逐頁對照 |
 | 6 | `AGENTS.md` | 協作規則、授權規則、保護範圍 |
 | 7 | 依角色（見第 4 步）的文件 | 自己的範圍 |
 需要時再查：`00_docs/OVERVIEW-tech-and-flow.md`（技術總覽）、`00_docs/research/`（連線、手機、AR/3D 評估）、`VERSIONS.md`（哪個版本是現行）、`00_docs/README.md`（00_docs 主題索引）。

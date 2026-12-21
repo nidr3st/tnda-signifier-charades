@@ -45,6 +45,7 @@ html,body{height:100%;overflow:hidden}
  <div id=cells style="display:none"></div>
  <div id=mid><div id=sceneBox style="display:none"><canvas id=scene width=702 height=395></canvas><p class=sit id=sit></p><div id=joy><div class=rail></div><div id=thumb></div><span id=joyTxt></span></div></div><div id=body></div>
   <div id=camBox style="display:none"><canvas class=pv id=pv width=320 height=180></canvas><video id=v playsinline muted style="position:absolute;opacity:0;width:2px;height:2px;pointer-events:none"></video><p class=note id=camMsg></p></div>
+  <button class="btn ghost small" id=tiltBtn onclick="tiltToggle()">傾斜操作（選配，預設關）</button>
   <button class="btn ghost small" id=camOpen style="display:none" onclick="startCam()">開鏡頭（選用）</button>
  </div>
  <div id=dock><button class="btn ghost small" id=sec style="display:none"></button><button class=btn id=main></button><p class=sub id=foot></p></div>
@@ -93,7 +94,7 @@ function updateBanner() { // v11：手機不放紅色警示條（斷線警示只
 function chooser() { $('who').textContent = '你是哪一位組員？'; $('body').innerHTML = `<p class=sub>點一次，手機會記住（也可在網址加 ?me=khh 或 ?me=ams）</p><button class="btn khh" onclick="pickMe('khh')">高雄組員</button><button class="btn ams" onclick="pickMe('ams')">阿姆斯特丹組員</button>`; mainBtn.style.display = 'none'; }
 function render(s) {
   S = s; if (!me) return; const ph = s.phase; $('tag').innerHTML = `<span class="tag ${me}">${CITY[me]}組員</span>`; updateBanner();
-  $('task').style.display = $('cells').style.display = 'none'; $('sceneBox').style.display = 'none'; $('camOpen').style.display = 'none'; setSec(null);
+  $('task').style.display = $('cells').style.display = 'none'; $('sceneBox').style.display = 'none'; $('camOpen').style.display = 'none'; $('tiltBtn').style.display = ph === 'cell' ? '' : 'none'; setSec(null);
   const key = s.side + '-' + s.cell; if (key !== cellKey) { cellKey = key; lift = null; placedId = null; }
   if (ph === 'lobby') { role = null; $('who').textContent = '等大螢幕開始'; $('camBox').style.display = 'none';
     $('body').innerHTML = `<p class=sub>1. 換一個造型（可略，預設第 1 款）<br>2. 按「準備好」<br>3. 大螢幕按「下一步」開始。</p><a class='btn ghost small' href='costume.html'>換造型</a>`;
@@ -161,7 +162,7 @@ function frame(now) {
   const dt = Math.min(.1, (now - lastT) / 1000); lastT = now; const s = S;
   if (s && s.revealed && assetsReady && s.px !== undefined) {
     if (!V) V = { x: s.px, lx: s.plx, phv: 0, phl: 0 }; const k = Math.min(1, dt * 12); V.x += (s.px - V.x) * k; V.lx += (s.plx - V.lx) * k; if (s.wv) V.phv += dt * 7 * 3.3; if (s.wl) V.phl += dt * 7 * 3.3;
-    const v = { city: s.city, visitor: s.visitor, tint: s.tint, x: V.x, lx: V.lx, wv: s.wv, wl: s.wl, phv: V.phv, phl: V.phl, rv: s.rv, rl: s.rl, item: s.item, itemImg: itemImg(s.itemImg), handed: s.handed, prox: s.prox, t: now / 1000, clips, cos: s.cos, prop: 0, sc: 300 };
+    const v = { city: s.city, visitor: s.visitor, tint: s.tint, x: V.x, lx: V.lx, wv: s.wv, wl: s.wl, phv: V.phv, phl: V.phl, rv: s.rv, rl: s.rl, sv: s.sv, sl: s.sl, item: s.item, itemImg: itemImg(s.itemImg), handed: s.handed, prox: s.prox, t: now / 1000, clips, cos: s.cos, prop: 0, sc: 300 };
     sctx.save(); PlayView.draw(sctx, v); sctx.restore();
     if (s.stage === 'play' && s.near && !(role === 'local' ? s.rl : s.rv)) { const mx = role === 'local' ? V.lx : V.x; sctx.save(); sctx.strokeStyle = 'rgba(255,210,63,' + (.35 + .3 * Math.sin(now / 250)) + ')'; sctx.lineWidth = 8; sctx.beginPath(); sctx.ellipse(mx, 640, 90, 190, 0, 0, 7); sctx.stroke(); sctx.restore(); } // 靠近後自己的人偶外圈輕輕閃（不寫字）
   }
@@ -175,6 +176,13 @@ joyEl.addEventListener('pointermove', e => { if (!joy) return; const w = joyEl.g
 const joyEnd = () => { if (!joy) return; if (!joy.moved && performance.now() - joy.t0 > 1500) { tapMode = true; if (S) render(S); } joy = null; thumb.style.transform = ''; sendMv(0); }; // 按住 1.5 秒都沒有任何拖動事件＝拖曳失敗，自動改成點場景
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => joyEl.addEventListener(t, joyEnd));
 setInterval(() => { if (joy && S && S.stage === 'play') sendMv(joy.dx); else if (joy && performance.now() - joy.t0 > 1500 && !joy.moved) joyEnd(); }, 100);
+// F7：傾斜是選配，預設用手指拖曳。沒授權、不支援或沒反應都不提示失敗，維持拖曳；設定裡可再開。
+let tilt = { on: false, dx: 0, last: 0 };
+async function tiltToggle() {
+  if (tilt.on) { tilt.on = false; $('tiltBtn').textContent = '傾斜操作（選配，預設關）'; sendMv(0); return; }
+  try { const D = window.DeviceOrientationEvent; if (!D) return; if (typeof D.requestPermission === 'function') { const r = await D.requestPermission(); if (r !== 'granted') return; } tilt.on = true; tilt.dx = 0; $('tiltBtn').textContent = '傾斜操作：開（再按關閉，手指拖曳照常可用）'; } catch (_) { tilt.on = false; }
+}
+addEventListener('deviceorientation', e => { if (!tilt.on || joy || !S || S.stage !== 'play' || e.gamma == null) return; const dx = Math.abs(e.gamma) < 8 ? 0 : Math.max(-1, Math.min(1, e.gamma / 30)), t = performance.now(); if (Math.abs(dx - tilt.dx) > .08 && t - tilt.last > 100) { tilt.dx = dx; tilt.last = t; sendMv(dx); } });
 if (!window.PointerEvent) tapMode = true;
 // 場景上的手勢
 let gs = null; const world = e => { const r = sc.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1600, (e.clientY - r.top) / r.height * 900]; };
@@ -188,7 +196,7 @@ const scEnd = e => { if (!gs) return; clearTimeout(gs.timer); const [wx] = world
   if (gs.mode === 'reach') { if (gs.dragging && role === 'local') Net.send({ t: 'give', role, x: Math.round(wx) }); Net.send({ t: 'reach', role, on: false }); }
   gs = null; };
 ['pointerup', 'pointercancel'].forEach(t => sc.addEventListener(t, scEnd));
-window.__test = { get V() { return V; }, get tapMode() { return tapMode; }, setTap: v => { tapMode = v; if (S) render(S); } };
+window.__test = { get tilt() { return tilt; }, get V() { return V; }, get tapMode() { return tapMode; }, setTap: v => { tapMode = v; if (S) render(S); } };
 (async () => {
   if (!me) { chooser(); return; } loadAssets(); await Net.init(); Net.hb(me); Net.onState(render); setInterval(updateBanner, 1000); addEventListener('online', updateBanner); addEventListener('offline', updateBanner);
   window.__play = { get S() { return S; }, get role() { return role; } }; window.ready = true;
