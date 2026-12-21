@@ -152,7 +152,7 @@ for i, ((t, sub), x) in enumerate(zip(steps, bx)):
         d.ellipse(P(cx - 6, cy - 6, cx + 6, cy + 6), fill=GREEN)
     if i < 4: arrow(x + 172, 1475, x + 190, 1475, INK, 3)
 text(540, 1612, '沒有標準答案　不配對　每張牌都標「某某組員的選擇」', 21, INK, 'ma')
-text(540, 1650, '提示靠畫面與聲音（人偶轉頭、紙線、環境聲），不靠震動（iPhone 網頁沒有）', 19, GREY, 'ma')
+text(540, 1650, '提示靠畫面與聲音（人偶轉頭、邊緣光、環境聲），不靠震動（iPhone 網頁沒有）', 19, GREY, 'ma')
 text(540, 1684, '備案：拖不動 → 改點目的地人偶自己走　　斷線 → 系統預錄代走', 19, GREY, 'ma')
 text(540, 1718, '用到：手指拖曳（主）・傾斜（選配）・Web Audio 聲音・MediaPipe 骨架（選配）', 19, GREY, 'ma')
 

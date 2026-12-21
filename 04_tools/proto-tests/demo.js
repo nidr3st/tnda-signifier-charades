@@ -47,7 +47,7 @@ const U='http://localhost:8791/tools/demo-frame.html', OUT='/tmp/demo/'; require
  await cap('兩邊都放了：兩張牌一起翻開，兩支手機都出現同一個場景。訪客看到「早餐店前有人在等你」，在地人看到「有人要來找你」（不寫「要走到一起」）');
  await playPhaseIntro();
  async function playPhaseIntro(){ await sl(6500); }
- await cap('同框演 10 秒：大拇指在下面的條上左右拖，人偶就走。兩人越近，紙線越緊、邊緣的光越亮，人偶轉向對方');
+ await cap('同框演 10 秒：大拇指在下面的條上左右拖，人偶就走。兩人越近，邊緣的光越亮（無連接線），人偶轉向對方');
  const rr=await playPhase(true,false); console.log('phase1',rr,await G('JSON.stringify({pt:__stage.G.c.pt,h:__stage.G.c.handed,rv:__stage.G.c.rV,rl:__stage.G.c.rL,d:__stage.G.c.done,log:__mlog.slice(-8)})')); if(process.env.STOP1){await ctx.close();await b.close();return;}
  await cap('定格：兩人靠近了。遞過去的咖啡＝訪客「帶著咖啡」，下一段在地人手上多一張牌。畫面停住，不自動跳'); await sl(9000);
  await cap('主持在控台按「下一段：中午」，才進第二段'); await fr('host').locator('#nx').click(); await sl(3500);

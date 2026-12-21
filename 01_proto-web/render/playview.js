@@ -1,4 +1,4 @@
-// 同框場景（大螢幕與兩支手機共用）：場景＋兩個化身＋紙線＋遞東西＋邊緣光。輸入是一個純資料物件 v，兩端畫出來一樣。
+// 同框場景（大螢幕與兩支手機共用）：場景＋兩個化身（兩人之間不畫連接線）＋遞東西＋邊緣光。輸入是一個純資料物件 v，兩端畫出來一樣。
 // v = {city,visitor,tint,x,lx,wv,wl,phv,phl,rv,rl,item:{x,y}|null,itemImg,handed,prox,t,clips,cos,prop,fx}
 (function (g) {
   function who(ctx, v, isV) {
@@ -14,10 +14,9 @@
   function draw(ctx, v) {
     ctx.drawImage(Scene.bg(v.city, v.tint), 0, 0);
     const hl = who(ctx, v, false), hv = who(ctx, v, true);
-    if (v.fx !== false) Rope.draw(ctx, hv, hl, v.prox >= 1 ? 1 : v.prox || 0, v.t);
     if (v.itemImg) { if (v.handed) ctx.drawImage(v.itemImg, hv[0] - 5, hv[1] - 70, 90, 90); else if (v.item) ctx.drawImage(v.itemImg, v.item.x - 50, v.item.y - 50, 100, 100); else if (v.rl) ctx.drawImage(v.itemImg, hl[0] - 60, hl[1] - 60, 90, 90); }
     Scene.near(ctx, v.city); if (v.tint === '半夜') { ctx.fillStyle = 'rgba(20,10,70,.5)'; ctx.fillRect(0, 0, 1600, 900); } else Scene.tint(ctx, v.tint);
-    if (v.fx !== false) Rope.glow(ctx, 1600, 900, v.prox || 0);
+    if (v.fx !== false) EdgeGlow.glow(ctx, 1600, 900, v.prox || 0);
     return { hv, hl };
   }
   g.PlayView = { draw };

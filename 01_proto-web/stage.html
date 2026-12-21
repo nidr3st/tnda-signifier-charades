@@ -4,7 +4,7 @@
 <canvas id=cv width=1280 height=720></canvas><button id=nx onclick="advance()">下一步</button>
 <script src="core/qrcode.js"></script><script src="core/skeleton.js"></script><script src="vendor/peerjs/peerjs.min.js"></script><script src="core/net.js"></script>
 <script src="render/collage_kit.js"></script><script src="render/avatar.js"></script><script src="render/skin_collage.js"></script>
-<script src="render/doll.js"></script><script src="render/scene.js"></script><script src="render/rope.js"></script><script src="render/playview.js"></script>
+<script src="render/doll.js"></script><script src="render/scene.js"></script><script src="render/edgeglow.js"></script><script src="render/playview.js"></script>
 <script>
 // 大螢幕頁＝遊戲狀態的唯一權威（規格 v6）。其他頁只送訊息。沒有分數、沒有成功失敗、沒有排名，只顯示「共同進度」。
 // 流程：開場 → 邊 A（訪客去對方城市走四格）→ 抵達的一刻（海報撕開，露出對岸拼貼鏡頭；沒有就預錄示意）→ 換邊 → 邊 B → 兩張海報。
@@ -52,7 +52,7 @@ function moveInput(who) { // 回傳 {src, dx}：dx＝-1..1（往左／往右）
   return { src: absent ? 'prerec' : 'wait', dx: 0 };
 }
 const nearNow = () => G.c && Math.abs(G.c.lx - G.c.x) <= T.nearDist;
-const walkP = () => { const c = G.c; if (!c) return 0; return cl(1 - (Math.max(0, Math.abs(c.lx - c.x) - T.nearDist)) / Math.max(1, c.dist0 - T.nearDist)); }; // 靠近程度 0..1（只用在紙線與邊緣光，不顯示數字）
+const walkP = () => { const c = G.c; if (!c) return 0; return cl(1 - (Math.max(0, Math.abs(c.lx - c.x) - T.nearDist)) / Math.max(1, c.dist0 - T.nearDist)); }; // 靠近程度 0..1（只用在邊緣光，不顯示數字）
 function nextCell() { if (G.cell >= nCells() - 1) { G.phase = 'arrival'; G.at = 0; G.tearAt = null; G.snap = false; G.frame = null; makePoster(); } else { G.cell++; startCell(); } }
 const bothAbsent = () => G.forcePre || (!(G.age.local < T.hbStale) && !(G.age.visitor < T.hbStale));
 // 一段：放牌 → 翻開（briefing：看到場景與情境句）→ 同框演 playSec 秒（兩人各自走、靠近、遞與接）→ 定格（靠近了／晚到的版本）→ 停住等主持

@@ -131,3 +131,8 @@
 2. `00_docs/STATUS.md`（已定、未定、進行中）。
 3. `00_docs/HANDOFF.md`、`HANDOFF-ART.md`。
 4. 舊稱或版本號不同處，以 `VERSIONS.md` 與本檔為準。
+
+## 待重出（圖內嵌的連接線描述）
+- 流程圖 v9.2 第 6、7 頁（S5、S5b）及模擬圖 18–20 的圖內仍有「紙線」或打結的畫面與文字，文字已在 CHANGES.md 與劇本改成「無連接線」，圖片等 v9.3 重出。
+- `00_docs/OVERVIEW-tech-and-flow` 的概覽 PNG 內若有「紙線」字樣，待依 `04_tools/overview/make_overview_png.py`（已改字）重出。
+- 聲音：舊紙線／打結音已在聲音串移除，`04_tools/sound-v1/src/synth.py` 內的紙線函式只剩歷史，不接入。
